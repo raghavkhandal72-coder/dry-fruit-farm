@@ -30,12 +30,29 @@
 
   <link rel="icon" type="image/png" href="assets/dff_logo.png">
   
-  <!-- Fonts -->
+  <!-- Non-blocking Fonts + Resilient CSS & Asset Failover -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet">
-  
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet"></noscript>
+
+  <link id="dffMainCss" rel="stylesheet" href="style.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/style.css';">
+  <script>
+    (function () {
+      if (!location.hostname.endsWith('github.io')) return;
+      var cdnBase = 'https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/';
+      document.addEventListener('error', function (ev) {
+        var el = ev.target;
+        if (!el || el.tagName !== 'IMG' || el.dataset.cdnTried) return;
+        var src = el.getAttribute('src') || '';
+        if (src.startsWith('assets/')) {
+          el.dataset.cdnTried = '1';
+          el.src = cdnBase + src;
+        }
+      }, true);
+    })();
+  </script>
   
   <!-- Google PWA & Mobile App Install Directives (100% Free) -->
   <link rel="manifest" href="manifest.json">
@@ -336,7 +353,7 @@
 
       <!-- Center: Brand Seal Logo -->
       <a href="#hero" class="site-nav__seal" aria-label="Dry Fruit Farm Home">
-        <img src="assets/dff_logo.png" alt="Dry Fruit Farm" width="44" height="44">
+        <img src="assets/dff_logo.webp" alt="Dry Fruit Farm" width="44" height="44" decoding="async">
         <div class="site-nav__seal-text">
           <span class="site-nav__seal-name">DRY FRUIT <span>FARM</span></span>
           <span class="site-nav__seal-tag">EAT NATURAL • LIVE HEALTHY</span>
@@ -761,7 +778,7 @@
       <!-- Animated Tractor Beam Visual -->
       <div class="ufo__beam-wrap" aria-hidden="true">
         <div class="ufo__beam"></div>
-        <img class="ufo__spot" src="assets/spot-ellipse.png" alt="">
+        <img class="ufo__spot" src="assets/spot-ellipse.png" alt="" loading="lazy" decoding="async">
       </div>
 
       <!-- 3D Stage Carousel -->
@@ -777,7 +794,7 @@
         <div class="ufo__bags" id="ufoBags">
           <!-- 0: Pistachio Iranian -->
           <div class="ufo__bag is-active" data-index="0" data-id="pistachio-iranian" data-name="Pistachio Iranian" data-price="429" data-mrp="600" data-notes="Crunchy · Aromatic · Heart Healthy" data-img="assets/pistachio_iranian.webp">
-            <img src="assets/pistachio_iranian.webp" alt="Pistachio Iranian">
+            <img src="assets/pistachio_iranian.webp" alt="Pistachio Iranian" loading="lazy" decoding="async">
             <div class="ufo__pricetag">
               <div class="ufo__pricetag-pill">
                 <div class="ufo__pricetag-l">Special Price</div>
@@ -788,7 +805,7 @@
 
           <!-- 1: Walnut Giri -->
           <div class="ufo__bag is-next" data-index="1" data-id="walnut-giri" data-name="Walnut Giri Chilean" data-price="499" data-mrp="800" data-notes="Rich Earthy · Brain Boosting · Omega-3" data-img="assets/walnut_giri.webp">
-            <img src="assets/walnut_giri.webp" alt="Walnut Giri">
+            <img src="assets/walnut_giri.webp" alt="Walnut Giri" loading="lazy" decoding="async">
             <div class="ufo__pricetag">
               <div class="ufo__pricetag-pill">
                 <div class="ufo__pricetag-l">Special Price</div>
@@ -799,7 +816,7 @@
 
           <!-- 2: Pumpkin Seeds -->
           <div class="ufo__bag" data-index="2" data-id="pumpkin-seeds" data-name="Pumpkin Seeds Raw" data-price="220" data-mrp="400" data-notes="Zinc Rich · Protein Packed · Immunity" data-img="assets/pumpkin_seeds.webp">
-            <img src="assets/pumpkin_seeds.webp" alt="Pumpkin Seeds">
+            <img src="assets/pumpkin_seeds.webp" alt="Pumpkin Seeds" loading="lazy" decoding="async">
             <div class="ufo__pricetag">
               <div class="ufo__pricetag-pill">
                 <div class="ufo__pricetag-l">Special Price</div>
@@ -810,7 +827,7 @@
 
           <!-- 3: Melon Seeds -->
           <div class="ufo__bag" data-index="3" data-id="melon-seeds" data-name="Melon Seeds" data-price="289" data-mrp="350" data-notes="Plant Protein · Rich Minerals · Crisp" data-img="assets/melon_seeds.webp">
-            <img src="assets/melon_seeds.webp" alt="Melon Seeds">
+            <img src="assets/melon_seeds.webp" alt="Melon Seeds" loading="lazy" decoding="async">
             <div class="ufo__pricetag">
               <div class="ufo__pricetag-pill">
                 <div class="ufo__pricetag-l">Special Price</div>
@@ -821,7 +838,7 @@
 
           <!-- 4: Sunflower Seeds -->
           <div class="ufo__bag is-prev" data-index="4" data-id="sunflower-seeds" data-name="Sunflower Seeds" data-price="149" data-mrp="200" data-notes="Mild Nutty · Vitamin E · Skin Glow" data-img="assets/sunflower_seeds.webp">
-            <img src="assets/sunflower_seeds.webp" alt="Sunflower Seeds">
+            <img src="assets/sunflower_seeds.webp" alt="Sunflower Seeds" loading="lazy" decoding="async">
             <div class="ufo__pricetag">
               <div class="ufo__pricetag-pill">
                 <div class="ufo__pricetag-l">Special Price</div>
@@ -874,7 +891,7 @@
             </button>
           </div>
           <div style="border-radius:24px;overflow:hidden;border:2px solid var(--ac);height:360px;">
-            <img src="assets/gift_boxes_banner.jpg" alt="Luxury Gift Boxes" style="width:100%;height:100%;object-fit:cover;">
+            <img src="assets/gift_boxes_banner.jpg" alt="Luxury Gift Boxes" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
           </div>
         </div>
       </div>
@@ -994,13 +1011,13 @@
           <article class="loc-card" data-city="jodhpur">
             <div>
               <div class="loc-card__media">
-                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-068683.webp" alt="Dry Fruit Farm Shastri Nagar, Jodhpur" class="loc-card__main-img" loading="eager">
+                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-068683.webp" alt="Dry Fruit Farm Shastri Nagar, Jodhpur" class="loc-card__main-img" loading="lazy" decoding="async">
                 <div class="loc-card__overlay">
                   <span class="loc-card__badge-tl">📍 Flagship Experience</span>
                   <span class="loc-card__rating-tr">★ 4.9 · 512</span>
                 </div>
               </div>
-              <div class="loc-card__thumbs" aria-label="Store gallery photos"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-068683.webp" alt="Shastri Nagar, Jodhpur view 1" class="loc-card__thumb is-active" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-068683.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-067965.webp" alt="Shastri Nagar, Jodhpur view 2" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-067965.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-066969.webp" alt="Shastri Nagar, Jodhpur view 3" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-066969.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-066273.webp" alt="Shastri Nagar, Jodhpur view 4" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-066273.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-065503.webp" alt="Shastri Nagar, Jodhpur view 5" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-065503.webp"></div>
+              <div class="loc-card__thumbs" aria-label="Store gallery photos"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-068683.webp" alt="Shastri Nagar, Jodhpur view 1" class="loc-card__thumb is-active" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-068683.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-067965.webp" alt="Shastri Nagar, Jodhpur view 2" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-067965.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-066969.webp" alt="Shastri Nagar, Jodhpur view 3" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-066969.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-066273.webp" alt="Shastri Nagar, Jodhpur view 4" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-066273.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-065503.webp" alt="Shastri Nagar, Jodhpur view 5" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-shastri-nagar-jodhpur-065503.webp"></div>
               <h3>Shastri Nagar, Jodhpur</h3>
               <p>
                 <b>Address:</b> Jaljog Circle, Sindhi Colony, Sector-E, Shastri Nagar, Jodhpur, Rajasthan 344001<br>
@@ -1028,13 +1045,13 @@
           <article class="loc-card" data-city="jaipur">
             <div>
               <div class="loc-card__media">
-                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/stores/dry-fruit-shop-tonk-road-jaipur/1786509550646_Dry_Fruit_Shop___Tonk_Road__Jaipur.webp" alt="Dry Fruit Farm Tonk Road, Jaipur" class="loc-card__main-img" loading="eager">
+                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/stores/dry-fruit-shop-tonk-road-jaipur/1786509550646_Dry_Fruit_Shop___Tonk_Road__Jaipur.webp" alt="Dry Fruit Farm Tonk Road, Jaipur" class="loc-card__main-img" loading="lazy" decoding="async">
                 <div class="loc-card__overlay">
                   <span class="loc-card__badge-tl">📍 Express Experience</span>
                   <span class="loc-card__rating-tr">★ 4.9 · 342</span>
                 </div>
               </div>
-              <div class="loc-card__thumbs" aria-label="Store gallery photos"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/stores/dry-fruit-shop-tonk-road-jaipur/1786509550646_Dry_Fruit_Shop___Tonk_Road__Jaipur.webp" alt="Tonk Road, Jaipur view 1" class="loc-card__thumb is-active" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/stores/dry-fruit-shop-tonk-road-jaipur/1786509550646_Dry_Fruit_Shop___Tonk_Road__Jaipur.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-585879.webp" alt="Tonk Road, Jaipur view 2" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-585879.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-587012.webp" alt="Tonk Road, Jaipur view 3" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-587012.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-587928.webp" alt="Tonk Road, Jaipur view 4" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-587928.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-588846.webp" alt="Tonk Road, Jaipur view 5" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-588846.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-589978.webp" alt="Tonk Road, Jaipur view 6" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-589978.webp"></div>
+              <div class="loc-card__thumbs" aria-label="Store gallery photos"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/stores/dry-fruit-shop-tonk-road-jaipur/1786509550646_Dry_Fruit_Shop___Tonk_Road__Jaipur.webp" alt="Tonk Road, Jaipur view 1" class="loc-card__thumb is-active" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/stores/dry-fruit-shop-tonk-road-jaipur/1786509550646_Dry_Fruit_Shop___Tonk_Road__Jaipur.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-585879.webp" alt="Tonk Road, Jaipur view 2" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-585879.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-587012.webp" alt="Tonk Road, Jaipur view 3" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-587012.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-587928.webp" alt="Tonk Road, Jaipur view 4" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-587928.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-588846.webp" alt="Tonk Road, Jaipur view 5" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-588846.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-589978.webp" alt="Tonk Road, Jaipur view 6" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-tonk-road-jaipur-589978.webp"></div>
               <h3>Tonk Road, Jaipur</h3>
               <p>
                 <b>Address:</b> Shop No. 56-57, Gopalpura Mod, Plot No. AA-16A, Tonk Rd, below Ishwa IVF, near Gopalpura, Jai Ambey Nagar, Jaipur, Rajasthan 302018<br>
@@ -1062,13 +1079,13 @@
           <article class="loc-card" data-city="jaipur">
             <div>
               <div class="loc-card__media">
-                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-694512.webp" alt="Dry Fruit Farm Vaishali Nagar, Jaipur" class="loc-card__main-img" loading="eager">
+                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-694512.webp" alt="Dry Fruit Farm Vaishali Nagar, Jaipur" class="loc-card__main-img" loading="lazy" decoding="async">
                 <div class="loc-card__overlay">
                   <span class="loc-card__badge-tl">📍 Premium Store</span>
                   <span class="loc-card__rating-tr">★ 4.8 · 289</span>
                 </div>
               </div>
-              <div class="loc-card__thumbs" aria-label="Store gallery photos"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-694512.webp" alt="Vaishali Nagar, Jaipur view 1" class="loc-card__thumb is-active" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-694512.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-693389.webp" alt="Vaishali Nagar, Jaipur view 2" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-693389.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-691748.webp" alt="Vaishali Nagar, Jaipur view 3" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-691748.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-690620.webp" alt="Vaishali Nagar, Jaipur view 4" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-690620.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-689312.webp" alt="Vaishali Nagar, Jaipur view 5" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-689312.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-688154.webp" alt="Vaishali Nagar, Jaipur view 6" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-688154.webp"></div>
+              <div class="loc-card__thumbs" aria-label="Store gallery photos"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-694512.webp" alt="Vaishali Nagar, Jaipur view 1" class="loc-card__thumb is-active" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-694512.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-693389.webp" alt="Vaishali Nagar, Jaipur view 2" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-693389.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-691748.webp" alt="Vaishali Nagar, Jaipur view 3" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-691748.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-690620.webp" alt="Vaishali Nagar, Jaipur view 4" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-690620.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-689312.webp" alt="Vaishali Nagar, Jaipur view 5" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-689312.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-688154.webp" alt="Vaishali Nagar, Jaipur view 6" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-vaishali-nagar-jaipur-688154.webp"></div>
               <h3>Vaishali Nagar, Jaipur</h3>
               <p>
                 <b>Address:</b> Plot No. 4 A 5, Gandhi Path Rd, Acharya Vinoba Bhave Nagar, Nemi Nagar, Vaishali Nagar, Jaipur, Rajasthan 302021<br>
@@ -1096,13 +1113,13 @@
           <article class="loc-card" data-city="jodhpur">
             <div>
               <div class="loc-card__media">
-                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-434362.webp" alt="Dry Fruit Farm Ratanada, Jodhpur" class="loc-card__main-img" loading="eager">
+                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-434362.webp" alt="Dry Fruit Farm Ratanada, Jodhpur" class="loc-card__main-img" loading="lazy" decoding="async">
                 <div class="loc-card__overlay">
                   <span class="loc-card__badge-tl">📍 Premium Store</span>
                   <span class="loc-card__rating-tr">★ 4.8 · 215</span>
                 </div>
               </div>
-              <div class="loc-card__thumbs" aria-label="Store gallery photos"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-434362.webp" alt="Ratanada, Jodhpur view 1" class="loc-card__thumb is-active" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-434362.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-433413.webp" alt="Ratanada, Jodhpur view 2" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-433413.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-426562.webp" alt="Ratanada, Jodhpur view 3" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-426562.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-432262.webp" alt="Ratanada, Jodhpur view 4" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-432262.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-431363.webp" alt="Ratanada, Jodhpur view 5" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-431363.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-430121.webp" alt="Ratanada, Jodhpur view 6" class="loc-card__thumb" loading="eager" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-430121.webp"></div>
+              <div class="loc-card__thumbs" aria-label="Store gallery photos"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-434362.webp" alt="Ratanada, Jodhpur view 1" class="loc-card__thumb is-active" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-434362.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-433413.webp" alt="Ratanada, Jodhpur view 2" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-433413.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-426562.webp" alt="Ratanada, Jodhpur view 3" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-426562.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-432262.webp" alt="Ratanada, Jodhpur view 4" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-432262.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-431363.webp" alt="Ratanada, Jodhpur view 5" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-431363.webp"><img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-430121.webp" alt="Ratanada, Jodhpur view 6" class="loc-card__thumb" loading="lazy" decoding="async" data-full="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/dry-fruit-shop-ratanada-jodhpur-430121.webp"></div>
               <h3>Ratanada, Jodhpur</h3>
               <p>
                 <b>Address:</b> Dry Fruit Farm, Circuit House Rd, opp. LIC, Hanwant Nagar, Ratanada, Jodhpur, Rajasthan 342001<br>
@@ -1130,7 +1147,7 @@
           <article class="loc-card" data-city="jaipur">
             <div>
               <div class="loc-card__media">
-                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/1792501616480_unnamed__5_.webp" alt="Dry Fruit Farm Mansarovar, Jaipur" class="loc-card__main-img" loading="eager">
+                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/1792501616480_unnamed__5_.webp" alt="Dry Fruit Farm Mansarovar, Jaipur" class="loc-card__main-img" loading="lazy" decoding="async">
                 <div class="loc-card__overlay">
                   <span class="loc-card__badge-tl">📍 Flagship Store</span>
                   <span class="loc-card__rating-tr">★ 4.9 · 340</span>
@@ -1164,7 +1181,7 @@
           <article class="loc-card" data-city="jaipur">
             <div>
               <div class="loc-card__media">
-                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/stores/dry-fruit-shop-nirman-nagar-jodhpur/1792501466937_unnamed__4_.webp" alt="Dry Fruit Farm Nirman Nagar, Jaipur" class="loc-card__main-img" loading="eager">
+                <img src="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/stores/dry-fruit-shop-nirman-nagar-jodhpur/1792501466937_unnamed__4_.webp" alt="Dry Fruit Farm Nirman Nagar, Jaipur" class="loc-card__main-img" loading="lazy" decoding="async">
                 <div class="loc-card__overlay">
                   <span class="loc-card__badge-tl">📍 Flagship Store</span>
                   <span class="loc-card__rating-tr">★ 4.9 · 340</span>
@@ -1260,7 +1277,7 @@
         <!-- Brand Col -->
         <div class="footer-brand">
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
-            <img src="assets/dff_logo.png" alt="Dry Fruit Farm Logo" width="54" height="54" style="border-radius:50%;background:#fff;padding:2px;border:2px solid var(--ac);">
+            <img src="assets/dff_logo.webp" alt="Dry Fruit Farm Logo" width="54" height="54" loading="lazy" decoding="async" style="border-radius:50%;background:#fff;padding:2px;border:2px solid var(--ac);">
             <div>
               <div style="font-family:var(--font-serif);font-size:1.3rem;font-weight:900;color:#fff;">DRY FRUIT <span style="color:var(--ac)">FARM</span></div>
               <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--ac);letter-spacing:0.12em;">EAT NATURAL • LIVE HEALTHY</div>
@@ -1529,7 +1546,7 @@
         <div id="upiDetailsBox">
           <div class="upi-qr-box">
             <div style="font-weight:800;font-size:0.9rem;margin-bottom:8px;color:#281006;">SCAN TO PAY VIA ANY UPI APP</div>
-            <img id="dynamicUpiQr" src="assets/user_upi_qr.png" alt="UPI QR Code" style="width:190px;height:190px;object-fit:contain;border-radius:12px;display:block;margin:0 auto 10px;border:1px solid #ddd;">
+            <img id="dynamicUpiQr" src="assets/user_upi_qr.png" alt="UPI QR Code" loading="lazy" decoding="async" style="width:190px;height:190px;object-fit:contain;border-radius:12px;display:block;margin:0 auto 10px;border:1px solid #ddd;">
             <div style="font-family:var(--font-mono);font-size:0.78rem;color:#333;">Merchant VPA: <b style="color:#281006;word-break:break-all;">dryfruitfarm179351.rzp@rxairtel</b></div>
             <div style="font-size:1.2rem;font-weight:900;color:#823513;margin-top:4px;" id="qrAmountDisplay">₹0</div>
           </div>
@@ -1666,6 +1683,6 @@
   <!-- Interactive Toast Notification -->
   <div class="ac-toast" id="acToast">Item added to your bag!</div>
 
-  <script src="script.js"></script>
+  <script src="script.js" onerror="this.onerror=null;if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/script.js';document.body.appendChild(s);}"></script>
 </body>
 </html>
