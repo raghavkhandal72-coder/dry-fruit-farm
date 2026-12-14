@@ -28,17 +28,41 @@
 <link id="dffMainCss" rel="stylesheet" href="style.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/style.css';">
 <script>
 (function () {
-if (!location.hostname.endsWith('github.io')) return;
+var isGh = location.hostname.endsWith('github.io');
 var cdnBase = 'https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/';
-document.addEventListener('error', function (ev) {
-var el = ev.target;
-if (!el || el.tagName !== 'IMG' || el.dataset.cdnTried) return;
+function promoteFallback(el) {
+if (!el || el.tagName !== 'IMG') return;
 var src = el.getAttribute('src') || '';
-if (src.startsWith('assets/')) {
+if (isGh && !el.dataset.cdnTried && src.startsWith('assets/')) {
 el.dataset.cdnTried = '1';
 el.src = cdnBase + src;
+return;
 }
-}, true);
+if (!el.dataset.fbTried && el.dataset.fallback && el.src !== el.dataset.fallback) {
+el.dataset.fbTried = '1';
+el.src = el.dataset.fallback;
+}
+}
+document.addEventListener('error', function (ev) { promoteFallback(ev.target); }, true);
+if (isGh) {
+window.addEventListener('DOMContentLoaded', function () {
+function checkStalled() {
+var vh = window.innerHeight || 900;
+document.querySelectorAll('img[src^="assets/"], img[data-cdn-tried="1"]').forEach(function (img) {
+if (img.complete && img.naturalWidth > 0) return;
+if (img.loading === 'lazy') {
+var r = img.getBoundingClientRect();
+if ((r.width === 0 && r.height === 0) || r.top > vh + 600 || r.bottom < -600) return;
+}
+promoteFallback(img);
+});
+}
+setTimeout(checkStalled, 2400);
+setTimeout(checkStalled, 6000);
+var scrollT;
+window.addEventListener('scroll', function () { clearTimeout(scrollT); scrollT = setTimeout(checkStalled, 1800); }, { passive: true });
+});
+}
 })();
 </script>
 <link rel="manifest" href="manifest.json">
@@ -214,36 +238,36 @@ Handpicked, hygienically graded walnuts, almonds, cashews, raisins, seeds, berri
 <div class="hero__pour-backdrop" aria-hidden="true"></div>
 <div class="hero__trio is-active" id="heroTrio0">
 <a class="hero__bag hero__bag--l quick-add-trigger" data-product="pistachio-iranian" style="--lc:#0A3B2C" title="Pistachio Iranian (200g · ₹429)">
-<img src="assets/pistachio_hero.webp" alt="Pistachio Iranian Pouch" loading="eager">
+<img src="assets/pistachio_hero.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pistachio-iranian-671583.webp" alt="Pistachio Iranian Pouch" loading="eager" decoding="async">
 </a>
 <a class="hero__bag hero__bag--r quick-add-trigger" data-product="walnut-giri" style="--lc:#F3C668" title="Walnut Giri (200g · ₹499)">
-<img src="assets/walnut_hero.webp" alt="Walnut Giri Pouch" loading="eager">
+<img src="assets/walnut_hero.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/walnut-giri-331613.webp" alt="Walnut Giri Pouch" loading="eager" decoding="async">
 </a>
 <a id="heroPourPacket" class="hero__bag hero__bag--c hero__bag--pour quick-add-trigger" data-product="almonds-california" style="--lc:#F3C668" title="Almonds California 200g Pack (₹270)">
 <span id="almondSpoutAnchor" aria-hidden="true" style="position:absolute;left:18%;top:13%;width:2px;height:2px;pointer-events:none;"></span>
-<img src="assets/dff_almond_packet.webp" alt="Dry Fruit Farm California Almonds 200g Packet" loading="eager">
+<img src="assets/dff_almond_packet.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/almonds-california-624172.webp" alt="Dry Fruit Farm California Almonds 200g Packet" loading="eager" decoding="async">
 </a>
 </div>
 <div class="hero__trio" id="heroTrio1">
 <a class="hero__bag hero__bag--l quick-add-trigger" data-product="pumpkin-seeds" style="--lc:#0A3B2C" title="Pumpkin Seeds (200g · ₹220)">
-<img src="assets/pumpkin_seeds.webp" alt="Pumpkin Seeds" loading="lazy">
+<img src="assets/pumpkin_seeds.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pumpkin-seeds-990462.webp" alt="Pumpkin Seeds" loading="eager" decoding="async">
 </a>
 <a class="hero__bag hero__bag--r quick-add-trigger" data-product="sunflower-seeds" style="--lc:#F3C668" title="Sunflower Seeds (200g · ₹149)">
-<img src="assets/sunflower_seeds.webp" alt="Sunflower Seeds" loading="lazy">
+<img src="assets/sunflower_seeds.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/sunflower-seeds-160791.webp" alt="Sunflower Seeds" loading="eager" decoding="async">
 </a>
 <a class="hero__bag hero__bag--c quick-add-trigger" data-product="melon-seeds" style="--lc:#F3C668" title="Melon Seeds (200g · ₹289)">
-<img src="assets/melon_seeds.webp" alt="Melon Seeds" loading="lazy">
+<img src="assets/melon_seeds.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/melon-seeds-502391.webp" alt="Melon Seeds" loading="eager" decoding="async">
 </a>
 </div>
 <div class="hero__trio" id="heroTrio2">
 <a class="hero__bag hero__bag--l quick-add-trigger" data-product="afghani-raisins" style="--lc:#F3C668" title="Afghani Raisins (200g · ₹400)">
-<img src="assets/cat_dryfruits.png" alt="Afghani Raisins" loading="lazy">
+<img src="assets/cat_dryfruits.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/e8db2e51-efd7-434a-918a-04dbe40d22a6/1786189494484_0.webp" alt="Afghani Raisins" loading="eager" decoding="async">
 </a>
 <a class="hero__bag hero__bag--r quick-add-trigger" data-product="imported-dates" style="--lc:#0A3B2C" title="Imported Dates (200g · ₹299)">
-<img src="assets/cat_dates.png" alt="Imported Dates" loading="lazy">
+<img src="assets/cat_dates.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-6-jar-gift-box-blue-925335.webp" alt="Imported Dates" loading="eager" decoding="async">
 </a>
 <a class="hero__bag hero__bag--c quick-add-trigger" data-product="luxury-gift-hamper" style="--lc:#F3C668" title="MDF 6-JAR Gift Box Blue (1.2kg · ₹2,299)">
-<img src="assets/gift_boxes_banner.jpg" alt="Luxury Gift Hamper" loading="lazy">
+<img src="assets/gift_boxes_banner.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-6-jar-gift-box-blue-925335.webp" alt="Luxury Gift Hamper" loading="eager" decoding="async">
 </a>
 </div>
 <div class="hero__bundle">
@@ -383,7 +407,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 <div class="benefits-grid">
 <div class="benefit-card">
 <div class="benefit-card__img-wrap">
-<img src="assets/cat_almonds.jpg" alt="Boosts Immunity" loading="lazy">
+<img src="assets/cat_almonds.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/almonds-california-624172.webp" alt="Boosts Immunity" loading="lazy" decoding="async">
 </div>
 <div class="benefit-card__badge">🌿</div>
 <div class="benefit-card__content">
@@ -393,7 +417,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 <div class="benefit-card">
 <div class="benefit-card__img-wrap">
-<img src="assets/cat_cashews.jpg" alt="Improves Heart Health" loading="lazy">
+<img src="assets/cat_cashews.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/307d6a7f-38b9-4cd9-95d1-d06429a5e8bc/1785561583234_0.webp" alt="Improves Heart Health" loading="lazy" decoding="async">
 </div>
 <div class="benefit-card__badge">❤️</div>
 <div class="benefit-card__content">
@@ -403,7 +427,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 <div class="benefit-card">
 <div class="benefit-card__img-wrap">
-<img src="assets/cat_pistachios.jpg" alt="Good for Brain" loading="lazy">
+<img src="assets/cat_pistachios.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pistachio-iranian-671583.webp" alt="Good for Brain" loading="lazy" decoding="async">
 </div>
 <div class="benefit-card__badge">🧠</div>
 <div class="benefit-card__content">
@@ -413,7 +437,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 <div class="benefit-card">
 <div class="benefit-card__img-wrap">
-<img src="assets/cat_dates_thumb.jpg" alt="Healthy & Energetic" loading="lazy">
+<img src="assets/cat_dates_thumb.webp" alt="Healthy & Energetic" loading="lazy" decoding="async">
 </div>
 <div class="benefit-card__badge">⚡</div>
 <div class="benefit-card__content">
@@ -431,7 +455,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 <div class="ufo__beam-wrap" aria-hidden="true">
 <div class="ufo__beam"></div>
-<img class="ufo__spot" src="assets/spot-ellipse.png" alt="" loading="lazy" decoding="async">
+<img class="ufo__spot" src="assets/spot-ellipse.png" alt="" loading="eager" decoding="async">
 </div>
 <div class="ufo__stage">
 <button type="button" class="arrow-btn ufo__arrow--l" id="ufoPrevBtn" aria-label="Previous Item">
@@ -442,7 +466,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </button>
 <div class="ufo__bags" id="ufoBags">
 <div class="ufo__bag is-active" data-index="0" data-id="pistachio-iranian" data-name="Pistachio Iranian" data-price="429" data-mrp="600" data-notes="Crunchy · Aromatic · Heart Healthy" data-img="assets/pistachio_iranian.webp">
-<img src="assets/pistachio_iranian.webp" alt="Pistachio Iranian" loading="lazy" decoding="async">
+<img src="assets/pistachio_iranian.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pistachio-iranian-671583.webp" alt="Pistachio Iranian" width="520" height="520" loading="eager" decoding="async">
 <div class="ufo__pricetag">
 <div class="ufo__pricetag-pill">
 <div class="ufo__pricetag-l">Special Price</div>
@@ -451,7 +475,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 </div>
 <div class="ufo__bag is-next" data-index="1" data-id="walnut-giri" data-name="Walnut Giri Chilean" data-price="499" data-mrp="800" data-notes="Rich Earthy · Brain Boosting · Omega-3" data-img="assets/walnut_giri.webp">
-<img src="assets/walnut_giri.webp" alt="Walnut Giri" loading="lazy" decoding="async">
+<img src="assets/walnut_giri.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/walnut-giri-331613.webp" alt="Walnut Giri" width="520" height="520" loading="eager" decoding="async">
 <div class="ufo__pricetag">
 <div class="ufo__pricetag-pill">
 <div class="ufo__pricetag-l">Special Price</div>
@@ -460,7 +484,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 </div>
 <div class="ufo__bag" data-index="2" data-id="pumpkin-seeds" data-name="Pumpkin Seeds Raw" data-price="220" data-mrp="400" data-notes="Zinc Rich · Protein Packed · Immunity" data-img="assets/pumpkin_seeds.webp">
-<img src="assets/pumpkin_seeds.webp" alt="Pumpkin Seeds" loading="lazy" decoding="async">
+<img src="assets/pumpkin_seeds.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pumpkin-seeds-990462.webp" alt="Pumpkin Seeds" width="520" height="520" loading="eager" decoding="async">
 <div class="ufo__pricetag">
 <div class="ufo__pricetag-pill">
 <div class="ufo__pricetag-l">Special Price</div>
@@ -469,7 +493,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 </div>
 <div class="ufo__bag" data-index="3" data-id="melon-seeds" data-name="Melon Seeds" data-price="289" data-mrp="350" data-notes="Plant Protein · Rich Minerals · Crisp" data-img="assets/melon_seeds.webp">
-<img src="assets/melon_seeds.webp" alt="Melon Seeds" loading="lazy" decoding="async">
+<img src="assets/melon_seeds.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/melon-seeds-502391.webp" alt="Melon Seeds" width="520" height="520" loading="eager" decoding="async">
 <div class="ufo__pricetag">
 <div class="ufo__pricetag-pill">
 <div class="ufo__pricetag-l">Special Price</div>
@@ -478,7 +502,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 </div>
 <div class="ufo__bag is-prev" data-index="4" data-id="sunflower-seeds" data-name="Sunflower Seeds" data-price="149" data-mrp="200" data-notes="Mild Nutty · Vitamin E · Skin Glow" data-img="assets/sunflower_seeds.webp">
-<img src="assets/sunflower_seeds.webp" alt="Sunflower Seeds" loading="lazy" decoding="async">
+<img src="assets/sunflower_seeds.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/sunflower-seeds-160791.webp" alt="Sunflower Seeds" width="520" height="520" loading="eager" decoding="async">
 <div class="ufo__pricetag">
 <div class="ufo__pricetag-pill">
 <div class="ufo__pricetag-l">Special Price</div>
@@ -527,7 +551,7 @@ Make your festivals, corporate milestones, weddings &amp; celebrations unforgett
 </button>
 </div>
 <div style="border-radius:24px;overflow:hidden;border:2px solid var(--ac);height:360px;">
-<img src="assets/gift_boxes_banner.jpg" alt="Luxury Gift Boxes" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;">
+<img src="assets/gift_boxes_banner.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-6-jar-gift-box-blue-925335.webp" alt="Luxury Gift Boxes" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover;">
 </div>
 </div>
 </div>
@@ -652,22 +676,22 @@ Custom laser-engraved wooden hampers, festive wholesale supply &amp; priority Pa
 </div>
 <div class="insta-grid">
 <a href="https://www.instagram.com/dryfruitfarm_india/" target="_blank" rel="noopener" class="insta-tile">
-<img src="assets/cat_almonds.jpg" alt="DFF Instagram Almonds" loading="lazy">
+<img src="assets/cat_almonds.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/almonds-california-624172.webp" alt="DFF Instagram Almonds" loading="lazy" decoding="async">
 </a>
 <a href="https://www.instagram.com/dryfruitfarm_india/" target="_blank" rel="noopener" class="insta-tile">
-<img src="assets/cat_cashews.jpg" alt="DFF Instagram Cashews" loading="lazy">
+<img src="assets/cat_cashews.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/307d6a7f-38b9-4cd9-95d1-d06429a5e8bc/1785561583234_0.webp" alt="DFF Instagram Cashews" loading="lazy" decoding="async">
 </a>
 <a href="https://www.instagram.com/dryfruitfarm_india/" target="_blank" rel="noopener" class="insta-tile">
-<img src="assets/cat_pistachios.jpg" alt="DFF Instagram Pistachios" loading="lazy">
+<img src="assets/cat_pistachios.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pistachio-iranian-671583.webp" alt="DFF Instagram Pistachios" loading="lazy" decoding="async">
 </a>
 <a href="https://www.instagram.com/dryfruitfarm_india/" target="_blank" rel="noopener" class="insta-tile">
-<img src="assets/cat_dates_thumb.jpg" alt="DFF Instagram Dates" loading="lazy">
+<img src="assets/cat_dates_thumb.webp" alt="DFF Instagram Dates" loading="lazy" decoding="async">
 </a>
 <a href="https://www.instagram.com/dryfruitfarm_india/" target="_blank" rel="noopener" class="insta-tile">
-<img src="assets/corp_gift_hero.jpg" alt="DFF Instagram Gifting" loading="lazy">
+<img src="assets/corp_gift_hero.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/6-part-gift-box-077025.webp" alt="DFF Instagram Gifting" loading="lazy" decoding="async">
 </a>
 <a href="https://www.instagram.com/dryfruitfarm_india/" target="_blank" rel="noopener" class="insta-tile">
-<img src="assets/newsletter_dryfruit_bowl.jpg" alt="DFF Instagram Bowl" loading="lazy">
+<img src="assets/newsletter_dryfruit_bowl.webp" alt="DFF Instagram Bowl" loading="lazy" decoding="async">
 </a>
 </div>
 </div>
