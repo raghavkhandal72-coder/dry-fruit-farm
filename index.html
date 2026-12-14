@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet"></noscript>
-<link id="dffMainCss" rel="stylesheet" href="style.css?v=20261215s" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/style.css?v=20261215s';">
+<link id="dffMainCss" rel="stylesheet" href="style.css?v=20261215t" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/style.css?v=20261215t';">
 <script>
 (function () {
 var isGh = location.hostname.endsWith('github.io');
@@ -71,7 +71,8 @@ window.addEventListener('scroll', function () { clearTimeout(scrollT); scrollT =
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dry Fruit Farm">
 <link rel="apple-touch-icon" href="assets/dff_logo.webp">
-<script defer src="script.js?v=20261215s" onerror="this.onerror=null;if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/script.js?v=20261215s';document.head.appendChild(s);}"></script>
+<script defer src="integrations.js?v=20261215t"></script>
+<script defer src="script.js?v=20261215t" onerror="this.onerror=null;if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/script.js?v=20261215t';document.head.appendChild(s);}"></script>
 </head>
 <body data-menu-status="closed" data-cart-status="closed">
 <div class="top-announcement-bar" aria-label="Announcements">
@@ -106,7 +107,10 @@ window.addEventListener('scroll', function () { clearTimeout(scrollT); scrollT =
 <span class="site-nav__seal-tag">EAT NATURAL • LIVE HEALTHY</span>
 </div>
 </a>
-<div class="site-nav__right" style="display:flex;align-items:center;gap:10px;">
+<div class="site-nav__right" style="display:flex;align-items:center;gap:8px;">
+<button type="button" class="button-039 nav-orders-btn" id="navOrdersBtn" onclick="window.DFF.openOrdersModal()" title="Track My Orders" style="padding:7px 11px;font-size:0.75rem;font-weight:700;display:flex;align-items:center;gap:5px;">
+<span>📦</span><span class="nav-orders-label">Orders</span>
+</button>
 <button type="button" class="button-039" id="langToggleBtn" title="Switch English / हिंदी" style="padding:8px 12px;font-size:0.75rem;font-weight:700;display:flex;align-items:center;gap:4px;">
 <span>🌐 <span id="currentLangLabel">हिं / EN</span></span>
 </button>
@@ -181,6 +185,12 @@ window.addEventListener('scroll', function () { clearTimeout(scrollT); scrollT =
 </a>
 <button type="button" class="button-039" data-theme="dark" id="menuDrawerCartBtn">
 <span>View Cart (<span class="drawer-cart-count">0</span>)</span>
+</button>
+<button type="button" class="button-039" onclick="window.DFF.openOrdersModal()">
+<span>📦 Track My Orders</span>
+</button>
+<button type="button" class="button-039" data-theme="dark" onclick="window.DFF.openB2bModal()">
+<span>🏢 Bulk / Corporate Quote</span>
 </button>
 </div>
 <div class="underlay-nav__bottom" style="display:flex;gap:40px;flex-wrap:wrap;border-top:2px dashed rgba(14,27,46,0.18);padding-top:20px;">
@@ -546,9 +556,14 @@ Make your festivals, corporate milestones, weddings &amp; celebrations unforgett
 <div>✔ Handpicked Grade-A Dry Fruits</div>
 <div>✔ Safe Pan-India Doorstep Shipping</div>
 </div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
 <button type="button" class="button-039" onclick="window.DFF.addCustomGiftBox()">
 <span>Order Luxury Hamper (₹2,299)</span>
 </button>
+<button type="button" class="button-039" data-theme="dark" onclick="window.DFF.openB2bModal()">
+<span>🏢 Bulk / Corporate Quote (50+ Boxes)</span>
+</button>
+</div>
 </div>
 <div style="border-radius:24px;overflow:hidden;border:2px solid var(--ac);height:360px;">
 <img src="assets/gift_boxes_banner.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-6-jar-gift-box-blue-925335.webp" alt="Luxury Gift Boxes" loading="eager" decoding="async" style="width:100%;height:100%;object-fit:cover;">
@@ -574,6 +589,12 @@ Freshly packed, lab-tested nuts, dry fruits, seeds, berries, gift hampers &amp; 
 </button>
 </div>
 <div id="voiceStatus" style="font-family:var(--font-mono);font-size:0.75rem;color:var(--ac);text-align:center;margin-top:6px;min-height:18px;display:none;"></div>
+<div class="shop-pin-bar">
+<span class="shop-pin-bar__lbl">🚚 Delivery Speed Check:</span>
+<input type="text" id="shopPinInput" class="shop-pin-bar__input" placeholder="6-digit Pincode (e.g. 302015)" maxlength="6" inputmode="numeric" onkeydown="if(event.key==='Enter'){event.preventDefault();window.DFF.checkShopPincode();}">
+<button type="button" class="shop-pin-bar__btn" id="shopPinBtn" onclick="window.DFF.checkShopPincode()">Check ETA</button>
+</div>
+<div id="shopPinResult" class="shop-pin-result" style="display:none;"></div>
 </div>
 <div class="shop-filter-bar">
 <button type="button" class="shop-filter-btn active" data-filter="all">All Products (48)</button>
@@ -656,9 +677,9 @@ Corporate &amp; Bulk Gifting Division
 Custom laser-engraved wooden hampers, festive wholesale supply &amp; priority Pan-India doorstep dispatch across 20+ partner outlets · <a href="mailto:info@dryfruitfarm.com" style="color:var(--ac);text-decoration:underline;">info@dryfruitfarm.com</a>
 </p>
 </div>
-<a href="https://wa.me/919460812233?text=Hello%20Dry%20Fruit%20Farm,%20I%20need%20a%20quote%20for%20Corporate%20Gifting%20Hampers." target="_blank" rel="noopener" class="button-039">
+<button type="button" class="button-039" onclick="window.DFF.openB2bModal()">
 <span>Request Corporate Quote →</span>
-</a>
+</button>
 </div>
 </div>
 </section>
@@ -916,8 +937,25 @@ GMP Quality
 </div>
 <div class="checkout-input-group">
 <label for="custPincode">Pincode *</label>
-<input type="text" id="custPincode" class="checkout-input" placeholder="6-digit Pincode" pattern="[0-9]{6}" required autocomplete="postal-code">
+<input type="text" id="custPincode" class="checkout-input" placeholder="6-digit Pincode" pattern="[0-9]{6}" maxlength="6" required autocomplete="postal-code" oninput="window.DFF.updateCheckoutPincodeEta()">
 </div>
+</div>
+<div id="pinEtaBadge" class="chk-pin-eta" style="display:none;"></div>
+<div class="chk-grid-2" style="align-items:end;">
+<div class="checkout-input-group">
+<label for="custEmail">Email for E-Receipt (Optional)</label>
+<input type="email" id="custEmail" class="checkout-input" placeholder="name@example.com" autocomplete="email">
+</div>
+<div class="checkout-input-group">
+<label class="chk-gift-toggle">
+<input type="checkbox" id="giftNoteToggle" onchange="window.DFF.toggleGiftNoteField()">
+<span>🎁 Add Gift Card Message (Free)</span>
+</label>
+</div>
+</div>
+<div class="checkout-input-group" id="giftNoteWrap" style="display:none;">
+<label for="custGiftNote">Personal Greeting / Festive Wish (Printed on Gift Card)</label>
+<input type="text" id="custGiftNote" class="checkout-input" placeholder="e.g. Wishing you & your family health & prosperity!" maxlength="140">
 </div>
 <button type="submit" class="chk-btn-primary" style="width:100%;margin-top:6px;">
 <span>Continue to Payment</span>
@@ -1023,6 +1061,24 @@ GMP Quality
 </div>
 </div>
 
+<div class="payment-option-card" id="optRazorpay" style="display:none;">
+<label class="payment-option-header">
+<span class="payment-option-header__left">
+<input type="radio" name="payMethod" value="RAZORPAY" class="payment-option-radio">
+<span>
+<span class="pay-mode-title">Cards, NetBanking &amp; Auto-UPI (Razorpay)</span>
+<span class="pay-mode-sub">Visa, Mastercard, RuPay, Wallets &amp; Instant Verified UPI</span>
+</span>
+</span>
+<span class="payment-option-header__right">
+<span class="pay-mode-tag pay-mode-tag--green">AUTO VERIFIED</span>
+</span>
+</label>
+<div id="razorpayDetailsBox" class="pay-extra-box" style="display:none;">
+Opens the official 256-bit Razorpay Checkout window. Supports Visa/Mastercard/RuPay Cards, NetBanking &amp; Instant Verified UPI with automatic PAID confirmation.
+</div>
+</div>
+
 <div class="payment-option-card" id="optCod">
 <label class="payment-option-header">
 <span class="payment-option-header__left">
@@ -1122,9 +1178,13 @@ Freshly vacuum-packed batches dispatch within 24 hours from Jodhpur. Inspect sea
 <span>Contact &amp; Dispatch</span>
 <b id="confirmedCustPhone">+91</b>
 </div>
+<div class="chk-conf-row" id="confirmedGiftRow" style="display:none;">
+<span>Gift Card Note</span>
+<b id="confirmedGiftNote" style="text-align:right;max-width:64%;">—</b>
+</div>
 <div class="chk-conf-row" style="border-bottom:none;padding-bottom:0;">
 <span>Estimated Delivery</span>
-<b>3 – 5 Working Days</b>
+<b id="confirmedEtaText">3 – 5 Working Days</b>
 </div>
 </div>
 
@@ -1213,6 +1273,175 @@ Freshly vacuum-packed batches dispatch within 24 hours from Jodhpur. Inspect sea
 </div>
 </div>
 </div>
+<div class="checkout-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+<div class="checkout-box qv-box">
+<div class="checkout-brand-bar">
+<div class="checkout-brand-id">
+<img src="assets/dff_logo.webp" alt="Dry Fruit Farm" width="32" height="32">
+<div>
+<div class="checkout-brand-name">DRY FRUIT <span>FARM</span></div>
+<div class="checkout-brand-sub"><span>Farm-Fresh Harvest · Nutrition &amp; Origin</span></div>
+</div>
+</div>
+<button type="button" class="checkout-box__close" onclick="window.DFF.closeQuickView()" aria-label="Close">✕</button>
+</div>
+<div class="qv-grid">
+<div class="qv-media-col">
+<div class="qv-img-frame">
+<img id="qvImg" src="assets/dff_logo.webp" alt="Product" width="260" height="260">
+</div>
+<div class="qv-trust-pills">
+<span class="qv-pill" id="qvOriginBadge">🌍 Harvest Origin</span>
+<span class="qv-pill">🔬 Lab Tested Purity</span>
+<span class="qv-pill">🛡️ Vacuum Nitrogen Pack</span>
+</div>
+</div>
+<div class="qv-info-col">
+<div class="qv-meta-top">
+<span class="qv-cat-pill" id="qvCategoryBadge">NUTS</span>
+<span class="qv-rating" id="qvRatingRow">★★★★★ (1,250)</span>
+</div>
+<h3 id="qvTitle">Product Name</h3>
+<p id="qvDesc" class="qv-desc">Description</p>
+<div class="qv-nutri-card">
+<div class="qv-nutri-title">Nutritional Profile (Per 100g Approx.)</div>
+<div class="qv-nutri-grid" id="qvNutritionGrid"></div>
+</div>
+<div class="qv-var-label">Select Pack Size:</div>
+<div class="qv-weights" id="qvWeights"></div>
+<div class="qv-price-row">
+<span class="qv-price" id="qvPrice">₹0</span>
+<span class="qv-mrp" id="qvMrp">₹0</span>
+<span class="qv-off" id="qvOff">0% OFF</span>
+</div>
+<div class="qv-pin-row">
+<input type="text" id="qvPinInput" class="checkout-input" placeholder="Check Pincode ETA (e.g. 302015)" maxlength="6" inputmode="numeric" style="padding:7px 10px;font-size:0.78rem;" onkeydown="if(event.key==='Enter'){event.preventDefault();window.DFF.checkQvPincode();}">
+<button type="button" class="chk-btn-outline" style="padding:7px 12px;font-size:0.76rem;white-space:nowrap;" onclick="window.DFF.checkQvPincode()">Check ETA</button>
+</div>
+<div id="qvPinResult" class="qv-pin-result" style="display:none;"></div>
+<button type="button" class="chk-btn-primary" id="qvAddBtn" style="width:100%;margin-top:8px;">+ Add to Bag</button>
+</div>
+</div>
+</div>
+</div>
+
+<div class="checkout-modal" id="ordersModal" role="dialog" aria-modal="true" aria-labelledby="ordersTitle">
+<div class="checkout-box orders-box">
+<div class="checkout-brand-bar">
+<div class="checkout-brand-id">
+<img src="assets/dff_logo.webp" alt="Dry Fruit Farm" width="32" height="32">
+<div>
+<div class="checkout-brand-name" id="ordersTitle">MY ORDERS <span>&amp; TRACKER</span></div>
+<div class="checkout-brand-sub"><span>Saved Order History, Dispatch Status &amp; Reorder</span></div>
+</div>
+</div>
+<button type="button" class="checkout-box__close" onclick="window.DFF.closeOrdersModal()" aria-label="Close">✕</button>
+</div>
+<div class="orders-body">
+<div class="orders-lookup-row">
+<input type="text" id="ordersLookupInput" class="checkout-input" placeholder="Search Order ID (e.g. DFF-2026-...) or Mobile No." oninput="window.DFF.renderOrdersList()">
+<button type="button" class="chk-btn-outline" onclick="window.DFF.renderOrdersList()">Track</button>
+</div>
+<div id="ordersListWrap" class="orders-list-wrap"></div>
+</div>
+</div>
+</div>
+
+<div class="checkout-modal" id="b2bModal" role="dialog" aria-modal="true" aria-labelledby="b2bTitle">
+<div class="checkout-box b2b-box">
+<div class="checkout-brand-bar">
+<div class="checkout-brand-id">
+<img src="assets/dff_logo.webp" alt="Dry Fruit Farm" width="32" height="32">
+<div>
+<div class="checkout-brand-name" id="b2bTitle">CORPORATE &amp; <span>BULK GIFTING</span></div>
+<div class="checkout-brand-sub"><span>Custom Laser Engraving, GST Billing &amp; Pan-India Delivery</span></div>
+</div>
+</div>
+<button type="button" class="checkout-box__close" onclick="window.DFF.closeB2bModal()" aria-label="Close">✕</button>
+</div>
+<div class="b2b-body">
+<form id="b2bQuoteForm" onsubmit="event.preventDefault(); window.DFF.submitB2bQuote();">
+<div class="chk-grid-2">
+<div class="checkout-input-group">
+<label for="b2bCompany">Company / Organization *</label>
+<input type="text" id="b2bCompany" class="checkout-input" placeholder="e.g. Horizon Tech Solutions" required>
+</div>
+<div class="checkout-input-group">
+<label for="b2bContact">Contact Person *</label>
+<input type="text" id="b2bContact" class="checkout-input" placeholder="e.g. Rohan Mehta" required>
+</div>
+</div>
+<div class="chk-grid-2">
+<div class="checkout-input-group">
+<label for="b2bPhone">Mobile / WhatsApp *</label>
+<input type="tel" id="b2bPhone" class="checkout-input" placeholder="10-digit mobile number" pattern="[0-9]{10}" required>
+</div>
+<div class="checkout-input-group">
+<label for="b2bCity">Delivery City *</label>
+<input type="text" id="b2bCity" class="checkout-input" placeholder="e.g. Mumbai / Bengaluru" required>
+</div>
+</div>
+<div class="chk-grid-2">
+<div class="checkout-input-group">
+<label for="b2bQtyTier">Estimated Box Quantity</label>
+<select id="b2bQtyTier" class="checkout-input">
+<option value="25 - 50 Boxes">25 – 50 Boxes</option>
+<option value="50 - 150 Boxes" selected>50 – 150 Boxes</option>
+<option value="150 - 500 Boxes">150 – 500 Boxes</option>
+<option value="500+ Boxes (Wholesale)">500+ Boxes (Wholesale)</option>
+</select>
+</div>
+<div class="checkout-input-group">
+<label for="b2bBudgetTier">Target Budget / Box</label>
+<select id="b2bBudgetTier" class="checkout-input">
+<option value="₹599 - ₹999">₹599 – ₹999</option>
+<option value="₹1,000 - ₹1,799" selected>₹1,000 – ₹1,799</option>
+<option value="₹1,800 - ₹2,999">₹1,800 – ₹2,999</option>
+<option value="₹3,000+ Luxury Trunks">₹3,000+ Luxury Trunks</option>
+</select>
+</div>
+</div>
+<div class="chk-grid-2">
+<div class="checkout-input-group">
+<label for="b2bOccasion">Gifting Occasion</label>
+<select id="b2bOccasion" class="checkout-input">
+<option value="Diwali / Festive">Diwali / Festive</option>
+<option value="Corporate Employee / Client Gift">Corporate Employee / Client Gift</option>
+<option value="Wedding / Family Hamper">Wedding / Family Hamper</option>
+<option value="Conference / Event">Conference / Event</option>
+</select>
+</div>
+<div class="checkout-input-group">
+<label for="b2bNotes">Custom Requirement (Optional)</label>
+<input type="text" id="b2bNotes" class="checkout-input" placeholder="e.g. Custom logo card + delivery date">
+</div>
+</div>
+<div class="b2b-checks-row">
+<label class="chk-gift-toggle"><input type="checkbox" id="b2bBranding" checked> <span>Custom Company Logo Engraving / Ribbon</span></label>
+<label class="chk-gift-toggle"><input type="checkbox" id="b2bGst" checked> <span>GST Input Tax Invoice Required</span></label>
+</div>
+<button type="submit" class="chk-btn-primary" style="width:100%;margin-top:8px;">Generate Instant Corporate Quote →</button>
+</form>
+<div id="b2bConfirmedBox" style="display:none;">
+<div class="chk-step3-hero">
+<div class="chk-success-icon">✓</div>
+<div>
+<h3>Corporate Quote Ready!</h3>
+<p>Reference <span class="chk-order-pill" id="b2bQuoteIdDisplay">DFF-B2B-1024</span></p>
+</div>
+</div>
+<div class="chk-notify-bar" style="margin-bottom:12px;">
+<span>Your quotation summary has been prepared for our B2B Desk (+91 94608 12233).</span>
+</div>
+<div class="chk-grid-2" style="grid-template-columns:1.6fr 1fr;">
+<button type="button" class="chk-btn-wa" id="b2bWaBtn"><span>Send Quote on WhatsApp</span></button>
+<button type="button" class="chk-btn-outline" onclick="window.DFF.resetB2bModal()">New Quote</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
 <div class="receipt-modal" id="receiptModal">
 <div class="receipt-paper" id="receiptPaper">
 <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:8px;margin-bottom:8px;">

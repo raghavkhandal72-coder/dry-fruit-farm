@@ -1111,13 +1111,14 @@
       return `
         <div class="prod-card" id="card_${p.id}">
           <span class="chip" style="position:absolute;top:16px;left:16px;font-size:0.7rem;padding:4px 10px;background:#E53935;color:#fff;border-color:#fff;z-index:2;">${badgeLabel}</span>
-          <div class="prod-card__img-wrap">
+          <div class="prod-card__img-wrap" style="cursor:pointer;position:relative;" onclick="window.DFF.openQuickView('${escAttr(p.id)}')" title="Click for Nutrition Facts &amp; Origin">
             <img src="${p.img}" alt="${escHtml(p.name)}" loading="lazy">
+            <span class="prod-card__quick-hint">Nutrition · Info</span>
           </div>
           <div style="font-size:0.75rem;color:#F3C668;margin-bottom:4px;font-weight:700;letter-spacing:1px;">
             ★★★★★ <span style="color:var(--cream-dim);letter-spacing:0;font-weight:600;">(${p.reviewCount})</span>
           </div>
-          <h3 class="prod-card__title">${escHtml(p.name)}</h3>
+          <h3 class="prod-card__title" style="cursor:pointer;" onclick="window.DFF.openQuickView('${escAttr(p.id)}')">${escHtml(p.name)}</h3>
           <div class="prod-card__notes">${escHtml(p.description)}</div>
           
           <!-- Weight / Variant selector pills -->
@@ -1418,9 +1419,12 @@
   let customerDetails = {
     name: '',
     phone: '',
+    email: '',
     address: '',
     city: '',
     pincode: '',
+    etaText: '3 – 5 Working Days',
+    giftNote: '',
     paymentMode: 'UPI',
     utr: '',
     companyName: '',
@@ -1429,6 +1433,73 @@
     couponCode: '',
     discount: 0
   };
+
+  function getIntegrationsConfig() {
+    return (typeof window !== 'undefined' && window.DFF_INTEGRATIONS) ? window.DFF_INTEGRATIONS : {};
+  }
+
+  function evaluateIndianPincode(pinRaw) {
+    const pin = String(pinRaw || '').replace(/\D/g, '');
+    if (pin.length !== 6) {
+      return { valid: false, etaText: '3 – 5 Working Days', message: 'Enter a valid 6-digit Indian Pincode (e.g. 302015)' };
+    }
+    const p3 = pin.slice(0, 3);
+    const p2 = parseInt(pin.slice(0, 2), 10);
+    if (p2 < 11 || p2 > 85) {
+      return { valid: false, etaText: '3 – 5 Working Days', message: 'Serviceable across India (11xxxx–85xxxx Pincodes only)' };
+    }
+    if (p3 === '302') {
+      return { valid: true, etaText: '1 – 2 Days (Jaipur Express)', message: `⚡ ${pin} · Jaipur Express Store Dispatch — Same / Next-Day Delivery` };
+    }
+    if (p3 === '342') {
+      return { valid: true, etaText: 'Same / Next-Day (Jodhpur Hub)', message: `⚡ ${pin} · Direct from Jodhpur Orchard Flagship — Fastest Same/Next-Day` };
+    }
+    if (p2 >= 30 && p2 <= 34) {
+      return { valid: true, etaText: '1 – 3 Working Days (Rajasthan)', message: `🚚 ${pin} · Rajasthan Priority Dispatch — Delivery in 1–3 Working Days` };
+    }
+    if ([11, 12, 20, 38, 40, 41, 50, 56, 60, 70].includes(p2)) {
+      return { valid: true, etaText: '2 – 3 Working Days (Metro Air)', message: `✈️ ${pin} · Express Air Hub — Estimated Delivery in 2–3 Working Days` };
+    }
+    return { valid: true, etaText: '3 – 5 Working Days (Pan-India)', message: `🚚 ${pin} · Tracked Courier Dispatch — Delivery in 3–5 Working Days` };
+  }
+
+  function checkShopPincode() {
+    const inp = document.getElementById('shopPinInput');
+    const out = document.getElementById('shopPinResult');
+    if (!inp || !out) return;
+    const res = evaluateIndianPincode(inp.value);
+    out.style.display = 'block';
+    out.classList.toggle('is-err', !res.valid);
+    out.textContent = res.message;
+  }
+
+  function updateCheckoutPincodeEta() {
+    const pinEl = document.getElementById('custPincode');
+    const badge = document.getElementById('pinEtaBadge');
+    if (!pinEl || !badge) return;
+    const raw = pinEl.value.replace(/\D/g, '');
+    if (raw.length < 6) {
+      badge.style.display = 'none';
+      customerDetails.etaText = '3 – 5 Working Days';
+      return;
+    }
+    const res = evaluateIndianPincode(raw);
+    badge.style.display = 'block';
+    badge.classList.toggle('is-err', !res.valid);
+    badge.textContent = res.message;
+    customerDetails.etaText = res.etaText;
+  }
+
+  function toggleGiftNoteField() {
+    const chk = document.getElementById('giftNoteToggle');
+    const wrap = document.getElementById('giftNoteWrap');
+    if (!chk || !wrap) return;
+    wrap.style.display = chk.checked ? 'block' : 'none';
+    if (!chk.checked) {
+      const inp = document.getElementById('custGiftNote');
+      if (inp) inp.value = '';
+    }
+  }
 
   function getPayableAmounts(mode = customerDetails.paymentMode, overrideOrder = null) {
     if (overrideOrder) {
@@ -1549,6 +1620,7 @@
     }
     if (btnText && !overrideOrder) {
       if (mode === 'UPI') btnText.textContent = `Complete UPI Order · ${finalFmt} →`;
+      else if (mode === 'RAZORPAY') btnText.textContent = `Pay Securely via Razorpay · ${finalFmt} →`;
       else if (mode === 'COD') btnText.textContent = `Confirm COD Order · ${finalFmt} →`;
       else btnText.textContent = `Request GST Proforma · ${finalFmt} →`;
     }
@@ -1606,9 +1678,18 @@
         if (savedCust.address) document.getElementById('custAddress').value = savedCust.address;
         if (savedCust.city) document.getElementById('custCity').value = savedCust.city;
         if (savedCust.pincode) document.getElementById('custPincode').value = savedCust.pincode;
+        if (savedCust.email && document.getElementById('custEmail')) document.getElementById('custEmail').value = savedCust.email;
         hasSaved = true;
       }
     } catch (e) {}
+
+    updateCheckoutPincodeEta();
+
+    const optRzp = document.getElementById('optRazorpay');
+    const cfg = getIntegrationsConfig();
+    if (optRzp) {
+      optRzp.style.display = (cfg.razorpayKeyId && cfg.razorpayKeyId.startsWith('rzp_')) ? 'block' : 'none';
+    }
 
     const savedBanner = document.getElementById('savedCustBanner');
     if (savedBanner) savedBanner.style.display = hasSaved ? 'inline-flex' : 'none';
@@ -1617,6 +1698,13 @@
 
     const statusEl = document.getElementById('upiLaunchStatus');
     if (statusEl) statusEl.style.display = 'none';
+    const giftChk = document.getElementById('giftNoteToggle');
+    const giftWrap = document.getElementById('giftNoteWrap');
+    const giftInp = document.getElementById('custGiftNote');
+    if (giftChk) giftChk.checked = false;
+    if (giftWrap) giftWrap.style.display = 'none';
+    if (giftInp) giftInp.value = '';
+    customerDetails.giftNote = '';
 
     showStep(1);
     if (checkoutModal) checkoutModal.classList.add('open');
@@ -1624,10 +1712,11 @@
 
   function clearSavedAddress() {
     try { localStorage.removeItem(SAVED_CUST_KEY); } catch (e) {}
-    ['custName', 'custPhone', 'custAddress', 'custCity', 'custPincode'].forEach(id => {
+    ['custName', 'custPhone', 'custAddress', 'custCity', 'custPincode', 'custEmail'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
+    updateCheckoutPincodeEta();
     const savedBanner = document.getElementById('savedCustBanner');
     if (savedBanner) savedBanner.style.display = 'none';
     showToast('Saved address cleared');
@@ -1673,10 +1762,12 @@
   function applyPaymentModeUI(mode, shouldScroll = false) {
     customerDetails.paymentMode = mode;
     const upiBox = document.getElementById('upiDetailsBox');
+    const rzpBox = document.getElementById('razorpayDetailsBox');
     const codBox = document.getElementById('codDetailsBox');
     const corpBox = document.getElementById('corpDetailsBox');
 
     if (upiBox) upiBox.style.display = mode === 'UPI' ? 'block' : 'none';
+    if (rzpBox) rzpBox.style.display = mode === 'RAZORPAY' ? 'block' : 'none';
     if (codBox) codBox.style.display = mode === 'COD' ? 'block' : 'none';
     if (corpBox) corpBox.style.display = mode === 'CORPORATE' ? 'block' : 'none';
 
@@ -1715,23 +1806,30 @@
   function goToPayment() {
     const name = document.getElementById('custName')?.value.trim();
     const phone = document.getElementById('custPhone')?.value.trim();
+    const email = document.getElementById('custEmail')?.value.trim() || '';
     const address = document.getElementById('custAddress')?.value.trim();
     const city = document.getElementById('custCity')?.value.trim();
     const pincode = document.getElementById('custPincode')?.value.trim();
+    const giftEnabled = document.getElementById('giftNoteToggle')?.checked;
+    const giftNote = giftEnabled ? (document.getElementById('custGiftNote')?.value.trim() || '') : '';
 
     if (!name || !phone || !address || !city || !pincode) {
       showToast('Please fill in all delivery details.');
       return;
     }
 
+    const pinRes = evaluateIndianPincode(pincode);
     customerDetails.name = name;
     customerDetails.phone = phone;
+    customerDetails.email = email;
     customerDetails.address = address;
     customerDetails.city = city;
     customerDetails.pincode = pincode;
+    customerDetails.etaText = pinRes.etaText;
+    customerDetails.giftNote = giftNote;
 
     try {
-      localStorage.setItem(SAVED_CUST_KEY, JSON.stringify({ name, phone, address, city, pincode }));
+      localStorage.setItem(SAVED_CUST_KEY, JSON.stringify({ name, phone, email, address, city, pincode }));
     } catch (e) {}
 
     showStep(2);
@@ -1870,113 +1968,532 @@
     showToast(`⭐ Thank you for your ${stars}/5 feedback!`);
   }
 
+  function loadRazorpaySdkAndPay(rzpKey, finalTotal, onPaid, onCancel) {
+    const startCheckout = () => {
+      try {
+        const rzp = new window.Razorpay({
+          key: rzpKey,
+          amount: finalTotal * 100,
+          currency: 'INR',
+          name: 'Dry Fruit Farm',
+          description: `${cart.length} item(s) · Eat Natural • Live Healthy`,
+          prefill: {
+            name: customerDetails.name,
+            email: customerDetails.email || 'orders@dryfruitfarm.com',
+            contact: customerDetails.phone
+          },
+          notes: {
+            city: customerDetails.city,
+            pincode: customerDetails.pincode,
+            giftNote: customerDetails.giftNote || 'None'
+          },
+          theme: { color: '#0E1B2E' },
+          handler: function (resp) {
+            onPaid(resp.razorpay_payment_id || '');
+          },
+          modal: {
+            ondismiss: function () {
+              if (onCancel) onCancel();
+            }
+          }
+        });
+        rzp.open();
+      } catch (e) {
+        if (onCancel) onCancel();
+      }
+    };
+
+    if (typeof window.Razorpay === 'function') {
+      startCheckout();
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    s.onload = startCheckout;
+    s.onerror = () => { if (onCancel) onCancel(); };
+    document.head.appendChild(s);
+  }
+
+  function finalizeConfirmedOrder(razorpayPayId = '') {
+    const { subtotal: grossTotal, discount, finalTotal } = getPayableAmounts();
+    const couponCode = discount > 0 ? 'PREPAID5' : '';
+    customerDetails.discount = discount;
+    customerDetails.couponCode = couponCode;
+    if (razorpayPayId) {
+      customerDetails.utr = razorpayPayId;
+      customerDetails.selectedUpiApp = 'Razorpay';
+    }
+
+    const orderId = `DFF-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    currentOrder = {
+      orderId,
+      date: new Date(),
+      customer: { ...customerDetails },
+      items: [...cart],
+      grossTotal,
+      discount,
+      couponCode,
+      subtotal: finalTotal,
+      etaText: customerDetails.etaText || '3 – 5 Working Days'
+    };
+
+    try {
+      const hist = JSON.parse(localStorage.getItem(SAVED_ORDERS_KEY) || '[]');
+      hist.unshift({
+        orderId,
+        date: currentOrder.date.toISOString(),
+        total: finalTotal,
+        grossTotal,
+        discount,
+        couponCode,
+        paymentMode: customerDetails.paymentMode,
+        etaText: currentOrder.etaText,
+        itemsCount: currentOrder.items.length,
+        items: currentOrder.items,
+        customer: currentOrder.customer
+      });
+      localStorage.setItem(SAVED_ORDERS_KEY, JSON.stringify(hist.slice(0, 12)));
+    } catch (e) {}
+
+    const confirmedCustName = document.getElementById('confirmedCustName');
+    const confirmedCustPhone = document.getElementById('confirmedCustPhone');
+    const confirmedAddressLine = document.getElementById('confirmedAddressLine');
+    const confirmedOrderId = document.getElementById('confirmedOrderId');
+    const confirmedPaymentStatus = document.getElementById('confirmedPaymentStatus');
+    const confirmedTotal = document.getElementById('confirmedTotal');
+    const confirmedGiftRow = document.getElementById('confirmedGiftRow');
+    const confirmedGiftNote = document.getElementById('confirmedGiftNote');
+    const confirmedEtaText = document.getElementById('confirmedEtaText');
+    const notifyStatusNote = document.getElementById('notifyStatusNote');
+
+    if (confirmedCustName) confirmedCustName.textContent = customerDetails.name;
+    if (confirmedCustPhone) confirmedCustPhone.textContent = `+91 ${customerDetails.phone}`;
+    if (confirmedAddressLine) {
+      confirmedAddressLine.textContent = `${customerDetails.address}, ${customerDetails.city} - ${customerDetails.pincode}`;
+    }
+    if (confirmedOrderId) confirmedOrderId.textContent = orderId;
+    if (confirmedPaymentStatus) {
+      if (customerDetails.paymentMode === 'RAZORPAY') {
+        confirmedPaymentStatus.textContent = `PAID (Razorpay · ${razorpayPayId || 'Verified'})`;
+      } else if (customerDetails.paymentMode === 'UPI') {
+        confirmedPaymentStatus.textContent = customerDetails.utr
+          ? `PAID (UPI · Ref ${customerDetails.utr})`
+          : `PAID (UPI${customerDetails.selectedUpiApp ? ' · ' + customerDetails.selectedUpiApp : ' Confirmed'})`;
+      } else if (customerDetails.paymentMode === 'CORPORATE') {
+        confirmedPaymentStatus.textContent = 'CORPORATE GST PROFORMA REQUESTED';
+      } else {
+        confirmedPaymentStatus.textContent = 'CASH / UPI ON DELIVERY';
+      }
+    }
+    if (confirmedTotal) {
+      confirmedTotal.textContent = discount > 0
+        ? `₹${finalTotal.toLocaleString('en-IN')} (Saved ₹${discount})`
+        : `₹${finalTotal.toLocaleString('en-IN')}`;
+    }
+    if (confirmedGiftRow && confirmedGiftNote) {
+      if (customerDetails.giftNote) {
+        confirmedGiftRow.style.display = 'flex';
+        confirmedGiftNote.textContent = `"${customerDetails.giftNote}"`;
+      } else {
+        confirmedGiftRow.style.display = 'none';
+      }
+    }
+    if (confirmedEtaText) confirmedEtaText.textContent = currentOrder.etaText;
+    if (notifyStatusNote) {
+      notifyStatusNote.textContent = currentLang === 'hi'
+        ? `ऑर्डर (${orderId}) सेव हो गया है। डिस्पैच सहायता: +91 94608 12233`
+        : `Order ${orderId} saved cleanly on this device. Express Dispatch Desk: +91 94608 12233.`;
+    }
+
+    document.querySelectorAll('#rateStarsWrap .rate-star-btn').forEach(b => b.classList.remove('is-active'));
+    const rp = document.getElementById('ratePromptText');
+    if (rp) rp.textContent = 'Rate your checkout experience:';
+
+    const cfg = getIntegrationsConfig();
+    if (cfg.googleSheetWebhook) {
+      try {
+        fetch(cfg.googleSheetWebhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type: 'ORDER', order: currentOrder })
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    const notifyHook = cfg.notifyWorkerUrl || window.DFF_NOTIFY_WEBHOOK || window.DFF_WA_WEBHOOK;
+    if (notifyHook) {
+      try {
+        fetch(notifyHook, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ order: currentOrder })
+        }).then(res => {
+          if (res && res.ok && notifyStatusNote) {
+            notifyStatusNote.textContent = `✓ Confirmation SMS/WhatsApp triggered for +91 ${customerDetails.phone}.`;
+          }
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    cart = [];
+    saveCart();
+    refreshPaymentAmountsUI(currentOrder);
+
+    showStep(3);
+    showToast(`Order ${orderId} Confirmed! Thank you, ${customerDetails.name}!`);
+  }
+
   function completePayment() {
     const btn = document.getElementById('confirmPayBtn');
     const btnText = document.getElementById('confirmPayBtnText');
     const prevLabel = btnText ? btnText.textContent : '';
-    if (btn) btn.disabled = true;
-    if (btnText) btnText.textContent = 'Processing & Confirming...';
 
     customerDetails.utr = document.getElementById('custUtrInput')?.value.trim() || '';
     customerDetails.companyName = document.getElementById('custCompanyName')?.value.trim() || '';
     customerDetails.companyGst = document.getElementById('custCompanyGst')?.value.trim() || '';
 
+    const cfg = getIntegrationsConfig();
+    if (customerDetails.paymentMode === 'RAZORPAY' && cfg.razorpayKeyId) {
+      const { finalTotal } = getPayableAmounts('RAZORPAY');
+      if (btn) btn.disabled = true;
+      if (btnText) btnText.textContent = 'Opening Razorpay...';
+      loadRazorpaySdkAndPay(
+        cfg.razorpayKeyId,
+        finalTotal,
+        (payId) => {
+          if (btn) btn.disabled = false;
+          if (btnText) btnText.textContent = prevLabel || 'Verify & Place Order';
+          finalizeConfirmedOrder(payId);
+        },
+        () => {
+          if (btn) btn.disabled = false;
+          if (btnText) btnText.textContent = prevLabel || 'Verify & Place Order';
+          showToast('Razorpay window closed — no charge made.');
+        }
+      );
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    if (btnText) btnText.textContent = 'Processing & Confirming...';
     setTimeout(() => {
       if (btn) btn.disabled = false;
       if (btnText) btnText.textContent = prevLabel || 'Verify & Place Order';
-
-      const { subtotal: grossTotal, discount, finalTotal } = getPayableAmounts();
-      const couponCode = discount > 0 ? 'PREPAID5' : '';
-      customerDetails.discount = discount;
-      customerDetails.couponCode = couponCode;
-
-      const orderId = `DFF-2026-${Math.floor(1000 + Math.random() * 9000)}`;
-
-      currentOrder = {
-        orderId,
-        date: new Date(),
-        customer: { ...customerDetails },
-        items: [...cart],
-        grossTotal,
-        discount,
-        couponCode,
-        subtotal: finalTotal
-      };
-
-      try {
-        const hist = JSON.parse(localStorage.getItem(SAVED_ORDERS_KEY) || '[]');
-        hist.unshift({
-          orderId,
-          date: currentOrder.date.toISOString(),
-          total: finalTotal,
-          paymentMode: customerDetails.paymentMode,
-          itemsCount: currentOrder.items.length
-        });
-        localStorage.setItem(SAVED_ORDERS_KEY, JSON.stringify(hist.slice(0, 10)));
-      } catch (e) {}
-
-      const confirmedCustName = document.getElementById('confirmedCustName');
-      const confirmedCustPhone = document.getElementById('confirmedCustPhone');
-      const confirmedAddressLine = document.getElementById('confirmedAddressLine');
-      const confirmedOrderId = document.getElementById('confirmedOrderId');
-      const confirmedPaymentStatus = document.getElementById('confirmedPaymentStatus');
-      const confirmedTotal = document.getElementById('confirmedTotal');
-      const notifyStatusNote = document.getElementById('notifyStatusNote');
-
-      if (confirmedCustName) confirmedCustName.textContent = customerDetails.name;
-      if (confirmedCustPhone) confirmedCustPhone.textContent = `+91 ${customerDetails.phone}`;
-      if (confirmedAddressLine) {
-        confirmedAddressLine.textContent = `${customerDetails.address}, ${customerDetails.city} - ${customerDetails.pincode}`;
-      }
-      if (confirmedOrderId) confirmedOrderId.textContent = orderId;
-      if (confirmedPaymentStatus) {
-        if (customerDetails.paymentMode === 'UPI') {
-          confirmedPaymentStatus.textContent = customerDetails.utr
-            ? `PAID (UPI · Ref ${customerDetails.utr})`
-            : `PAID (UPI${customerDetails.selectedUpiApp ? ' · ' + customerDetails.selectedUpiApp : ' Confirmed'})`;
-        } else if (customerDetails.paymentMode === 'CORPORATE') {
-          confirmedPaymentStatus.textContent = 'CORPORATE GST PROFORMA REQUESTED';
-        } else {
-          confirmedPaymentStatus.textContent = 'CASH / UPI ON DELIVERY';
-        }
-      }
-      if (confirmedTotal) {
-        confirmedTotal.textContent = discount > 0
-          ? `₹${finalTotal.toLocaleString('en-IN')} (Saved ₹${discount})`
-          : `₹${finalTotal.toLocaleString('en-IN')}`;
-      }
-      if (notifyStatusNote) {
-        notifyStatusNote.textContent = currentLang === 'hi'
-          ? `ऑर्डर (${orderId}) सेव हो गया है। डिस्पैच सहायता: +91 94608 12233`
-          : `Order ${orderId} saved cleanly on this device. Express Dispatch Desk: +91 94608 12233.`;
-      }
-
-      document.querySelectorAll('#rateStarsWrap .rate-star-btn').forEach(b => b.classList.remove('is-active'));
-      const rp = document.getElementById('ratePromptText');
-      if (rp) rp.textContent = 'Rate your checkout experience:';
-
-      const notifyHook = window.DFF_NOTIFY_WEBHOOK || window.DFF_WA_WEBHOOK;
-      if (notifyHook) {
-        try {
-          fetch(notifyHook, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ order: currentOrder })
-          }).then(res => {
-            if (res && res.ok && notifyStatusNote) {
-              notifyStatusNote.textContent = `✓ Confirmation SMS/WhatsApp triggered for +91 ${customerDetails.phone}.`;
-            }
-          }).catch(() => {});
-        } catch (e) {}
-      }
-
-      cart = [];
-      saveCart();
-      refreshPaymentAmountsUI(currentOrder);
-
-      showStep(3);
-      showToast(`Order ${orderId} Confirmed! Thank you, ${customerDetails.name}!`);
+      finalizeConfirmedOrder();
     }, 650);
+  }
+
+  /* --------------------------------------------------------------------------
+     10B. PRODUCT QUICK-VIEW, ORDERS TRACKER & CORPORATE B2B QUOTE MODALS
+     -------------------------------------------------------------------------- */
+  let qvProductId = null;
+  let qvSelectedWeight = null;
+
+  function inferProductOrigin(prod) {
+    const n = (prod.name || '').toLowerCase();
+    if (n.includes('california') || n.includes('cranberry') || n.includes('blueberry')) return '🌱 California / Americas Harvest';
+    if (n.includes('iran') || n.includes('akhabri') || n.includes('mamra') || n.includes('afghan') || n.includes('anj')) return '🌿 Premium Iran / Afghan Orchards';
+    if (n.includes('chilean') || n.includes('walnut')) return '🏔️ Chilean / Kashmiri Valleys';
+    if (n.includes('date') || n.includes('khajoor')) return '🌴 Arabian Imported Crop';
+    if (prod.category === 'hampers' || prod.category === 'combos') return '🎁 Handcrafted in Jodhpur, India';
+    return '🌾 Select Indian & Global Farms';
+  }
+
+  function getNutritionStats(prod) {
+    if (prod.category === 'seeds') return [['560 kcal', 'Energy'], ['24g', 'Protein'], ['44g', 'Good Fats'], ['12g', 'Fiber']];
+    if (prod.category === 'dryfruits' || prod.category === 'berries') return [['290 kcal', 'Energy'], ['3g', 'Protein'], ['0.5g', 'Fat'], ['8g', 'Fiber']];
+    if (prod.category === 'hampers' || prod.category === 'combos') return [['Mixed', 'Assorted'], ['18g', 'Protein'], ['Zero', 'Cholesterol'], ['100%', 'Natural']];
+    return [['585 kcal', 'Energy'], ['20g', 'Protein'], ['49g', 'Good Fats'], ['10g', 'Fiber']];
+  }
+
+  function renderQvVariantState(prod) {
+    const keys = Object.keys(prod.variants);
+    const w = prod.variants[qvSelectedWeight] ? qvSelectedWeight : keys[0];
+    qvSelectedWeight = w;
+    const v = prod.variants[w];
+
+    const weightsWrap = document.getElementById('qvWeights');
+    if (weightsWrap) {
+      weightsWrap.innerHTML = keys.map(k => `
+        <button type="button" class="qv-weight-btn ${k === w ? 'active' : ''}" onclick="window.DFF.selectQvWeight('${escAttr(k)}')">${escHtml(k)}</button>
+      `).join('');
+    }
+    const qvPrice = document.getElementById('qvPrice');
+    const qvMrp = document.getElementById('qvMrp');
+    const qvOff = document.getElementById('qvOff');
+    const qvAddBtn = document.getElementById('qvAddBtn');
+
+    if (qvPrice) qvPrice.textContent = `₹${v.price.toLocaleString('en-IN')}`;
+    if (qvMrp) qvMrp.textContent = `₹${v.mrp.toLocaleString('en-IN')}`;
+    if (qvOff) qvOff.textContent = v.discount || 'VALUE PACK';
+    if (qvAddBtn) {
+      qvAddBtn.textContent = `+ Add ${w} to Bag · ₹${v.price.toLocaleString('en-IN')}`;
+      qvAddBtn.onclick = () => {
+        selectedWeights[prod.id] = w;
+        addToCart(prod.id, w);
+        closeQuickView();
+      };
+    }
+  }
+
+  function openQuickView(productId) {
+    const resolvedId = idAliases[productId] || productId;
+    const prod = products.find(p => p.id === resolvedId) || legacyQuickAddItems[resolvedId];
+    if (!prod) return;
+    closeMenu();
+    qvProductId = prod.id;
+    qvSelectedWeight = selectedWeights[prod.id] || Object.keys(prod.variants)[0];
+
+    const qvImg = document.getElementById('qvImg');
+    const qvTitle = document.getElementById('qvTitle');
+    const qvDesc = document.getElementById('qvDesc');
+    const qvCat = document.getElementById('qvCategoryBadge');
+    const qvRate = document.getElementById('qvRatingRow');
+    const qvOrigin = document.getElementById('qvOriginBadge');
+    const qvNutri = document.getElementById('qvNutritionGrid');
+    const qvPinOut = document.getElementById('qvPinResult');
+
+    if (qvImg) {
+      qvImg.alt = prod.name;
+      qvImg.src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+      qvImg.onerror = function () { this.onerror = null; this.src = 'assets/dff_logo.webp'; };
+      qvImg.src = prod.img;
+    }
+    if (qvTitle) qvTitle.textContent = prod.name;
+    if (qvDesc) qvDesc.textContent = prod.description;
+    if (qvCat) qvCat.textContent = (prod.category || 'DRY FRUITS').toUpperCase();
+    if (qvRate) qvRate.textContent = `★★★★★ (${prod.reviewCount || '1,200+'})`;
+    if (qvOrigin) qvOrigin.textContent = inferProductOrigin(prod);
+    if (qvPinOut) qvPinOut.style.display = 'none';
+
+    if (qvNutri) {
+      qvNutri.innerHTML = getNutritionStats(prod).map(([val, lbl]) => `
+        <div class="qv-nutri-cell"><b>${escHtml(val)}</b><span>${escHtml(lbl)}</span></div>
+      `).join('');
+    }
+    renderQvVariantState(prod);
+    document.getElementById('quickViewModal')?.classList.add('open');
+  }
+
+  function closeQuickView() {
+    document.getElementById('quickViewModal')?.classList.remove('open');
+  }
+
+  function selectQvWeight(weight) {
+    const prod = products.find(p => p.id === qvProductId) || legacyQuickAddItems[qvProductId];
+    if (!prod || !prod.variants[weight]) return;
+    qvSelectedWeight = weight;
+    renderQvVariantState(prod);
+  }
+
+  function checkQvPincode() {
+    const inp = document.getElementById('qvPinInput');
+    const out = document.getElementById('qvPinResult');
+    if (!inp || !out) return;
+    const res = evaluateIndianPincode(inp.value);
+    out.style.display = 'block';
+    out.style.color = res.valid ? '#065F46' : '#991B1B';
+    out.style.background = res.valid ? '#ECFDF5' : '#FEF2F2';
+    out.style.borderColor = res.valid ? '#A7F3D0' : '#FECACA';
+    out.textContent = res.message;
+  }
+
+  function openOrdersModal() {
+    closeMenu();
+    closeCart();
+    renderOrdersList();
+    document.getElementById('ordersModal')?.classList.add('open');
+  }
+
+  function closeOrdersModal() {
+    document.getElementById('ordersModal')?.classList.remove('open');
+  }
+
+  function renderOrdersList() {
+    const wrap = document.getElementById('ordersListWrap');
+    if (!wrap) return;
+    const query = (document.getElementById('ordersLookupInput')?.value || '').trim().toLowerCase();
+    let hist = [];
+    try {
+      hist = JSON.parse(localStorage.getItem(SAVED_ORDERS_KEY) || '[]');
+    } catch (e) {}
+
+    if (query) {
+      hist = hist.filter(o =>
+        (o.orderId || '').toLowerCase().includes(query) ||
+        (o.customer?.phone || '').includes(query) ||
+        (o.customer?.name || '').toLowerCase().includes(query)
+      );
+    }
+
+    if (hist.length === 0) {
+      wrap.innerHTML = `
+        <div style="text-align:center;padding:28px 16px;background:#FAF7F2;border:1px solid #E2D9C8;border-radius:12px;">
+          <div style="font-size:2rem;margin-bottom:6px;">📦</div>
+          <div style="font-weight:800;color:#0E1B2E;margin-bottom:4px;">${query ? `No matching order found for "${escHtml(query)}" on this device` : 'No saved orders on this browser yet'}</div>
+          <p style="font-size:0.78rem;color:#64748B;margin-bottom:12px;">
+            Orders placed from this browser appear here automatically with live dispatch status &amp; PDF invoice. For orders placed on another phone, contact our Express Desk.
+          </p>
+          <a href="https://wa.me/919460812233?text=${encodeURIComponent('Hello Dry Fruit Farm, I want live tracking update for my order' + (query ? ': ' + query : '.'))}" target="_blank" rel="noopener" class="chk-btn-wa" style="max-width:340px;margin:0 auto;">
+            <span>Track via WhatsApp Desk (+91 94608 12233)</span>
+          </a>
+        </div>
+      `;
+      return;
+    }
+
+    wrap.innerHTML = hist.map((o, idx) => {
+      const dt = o.date ? new Date(o.date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '';
+      const itemSummary = (o.items && o.items.length)
+        ? o.items.map(it => `${escHtml(it.name)} (${escHtml(it.weight)}) ×${it.qty}`).join(', ')
+        : `${o.itemsCount || 1} Pack(s)`;
+      return `
+        <div class="order-hist-card">
+          <div class="order-hist-head">
+            <div>
+              <span class="chk-order-pill">${escHtml(o.orderId)}</span>
+              <span style="font-size:0.72rem;color:#64748B;margin-left:6px;">${escHtml(dt)} · ${escHtml(o.paymentMode || 'UPI')}</span>
+            </div>
+            <b style="font-family:var(--font-mono);color:#0E1B2E;">₹${(o.total || 0).toLocaleString('en-IN')}</b>
+          </div>
+          <div class="order-hist-meta">
+            <div><b>Items:</b> ${itemSummary}</div>
+            <div><b>Status:</b> <span style="color:#15803D;font-weight:700;">Placed ✓ → Fresh Packing (Jodhpur)</span> · ETA: ${escHtml(o.etaText || '3–5 Working Days')}</div>
+            ${o.customer?.giftNote ? `<div><b>🎁 Gift Note:</b> "${escHtml(o.customer.giftNote)}"</div>` : ''}
+          </div>
+          <div class="order-hist-actions">
+            ${(o.items && o.items.length) ? `
+              <button type="button" class="chk-btn-primary" onclick="window.DFF.viewHistoryReceipt(${idx}, true)">Invoice PDF</button>
+              <button type="button" class="chk-btn-outline" onclick="window.DFF.viewHistoryReceipt(${idx}, false)">78mm Slip</button>
+              <button type="button" class="chk-btn-outline" onclick="window.DFF.reorderHistory(${idx})">↻ Reorder</button>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function viewHistoryReceipt(idx, asPdf) {
+    let hist = [];
+    try { hist = JSON.parse(localStorage.getItem(SAVED_ORDERS_KEY) || '[]'); } catch (e) {}
+    const o = hist[idx];
+    if (!o || !o.items || !o.items.length) return;
+    currentOrder = {
+      orderId: o.orderId,
+      date: new Date(o.date || Date.now()),
+      customer: o.customer || { paymentMode: o.paymentMode || 'UPI' },
+      items: o.items,
+      grossTotal: o.grossTotal || o.total,
+      discount: o.discount || 0,
+      couponCode: o.couponCode || '',
+      subtotal: o.total,
+      etaText: o.etaText || '3 – 5 Working Days'
+    };
+    closeOrdersModal();
+    if (asPdf) downloadReceiptPDF();
+    else openReceiptModal(currentOrder);
+  }
+
+  function reorderHistory(idx) {
+    let hist = [];
+    try { hist = JSON.parse(localStorage.getItem(SAVED_ORDERS_KEY) || '[]'); } catch (e) {}
+    const o = hist[idx];
+    if (!o || !o.items || !o.items.length) return;
+    o.items.forEach(it => addToCart(it.id, it.weight));
+    closeOrdersModal();
+    openCart();
+    showToast(`Added items from ${o.orderId} back to your bag!`);
+  }
+
+  function openB2bModal() {
+    closeMenu();
+    resetB2bModal();
+    document.getElementById('b2bModal')?.classList.add('open');
+  }
+
+  function closeB2bModal() {
+    document.getElementById('b2bModal')?.classList.remove('open');
+  }
+
+  function resetB2bModal() {
+    const f = document.getElementById('b2bQuoteForm');
+    const c = document.getElementById('b2bConfirmedBox');
+    if (f) f.style.display = 'block';
+    if (c) c.style.display = 'none';
+  }
+
+  function submitB2bQuote() {
+    const company = document.getElementById('b2bCompany')?.value.trim();
+    const contactName = document.getElementById('b2bContact')?.value.trim();
+    const phone = document.getElementById('b2bPhone')?.value.trim();
+    const city = document.getElementById('b2bCity')?.value.trim();
+    const qtyTier = document.getElementById('b2bQtyTier')?.value || '50 - 150 Boxes';
+    const budgetTier = document.getElementById('b2bBudgetTier')?.value || '₹1,000 - ₹1,799';
+    const occasion = document.getElementById('b2bOccasion')?.value || 'Corporate Gifting';
+    const notes = document.getElementById('b2bNotes')?.value.trim() || '';
+    const branding = !!document.getElementById('b2bBranding')?.checked;
+    const gst = !!document.getElementById('b2bGst')?.checked;
+
+    if (!company || !contactName || !phone || !city) {
+      showToast('Please fill all required corporate details.');
+      return;
+    }
+
+    const quoteId = `DFF-B2B-${Math.floor(1000 + Math.random() * 9000)}`;
+    const payload = {
+      type: 'B2B_QUOTE',
+      quoteId,
+      company,
+      contactName,
+      phone,
+      city,
+      qtyTier,
+      budgetTier,
+      occasion,
+      branding,
+      gst,
+      notes
+    };
+
+    const cfg = getIntegrationsConfig();
+    if (cfg.googleSheetWebhook) {
+      try {
+        fetch(cfg.googleSheetWebhook, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    const msg = [
+      `🏢 *CORPORATE & BULK QUOTE REQUEST (${quoteId})*`,
+      `Company: ${company}`,
+      `Contact: ${contactName} (+91 ${phone})`,
+      `City: ${city}`,
+      `Quantity Tier: ${qtyTier}`,
+      `Budget / Box: ${budgetTier}`,
+      `Occasion: ${occasion}`,
+      `Custom Branding: ${branding ? 'Yes' : 'No'} | GST Invoice: ${gst ? 'Yes' : 'No'}`,
+      notes ? `Notes: ${notes}` : '',
+      `\nPlease share curated catalog PDF & B2B pricing.`
+    ].filter(Boolean).join('\n');
+
+    const waBtn = document.getElementById('b2bWaBtn');
+    if (waBtn) {
+      waBtn.onclick = () => window.open(`https://wa.me/919460812233?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    const qidEl = document.getElementById('b2bQuoteIdDisplay');
+    if (qidEl) qidEl.textContent = quoteId;
+    const f = document.getElementById('b2bQuoteForm');
+    const c = document.getElementById('b2bConfirmedBox');
+    if (f) f.style.display = 'none';
+    if (c) c.style.display = 'block';
+    showToast(`Corporate Quote ${quoteId} Ready!`);
   }
 
   function sendOrderToWhatsApp() {
@@ -2000,7 +2517,11 @@
     msg += `ORDER ID: ${ord.orderId}\n`;
     msg += `CUSTOMER: ${ord.customer.name || 'Valued Customer'} (${ord.customer.phone || 'N/A'})\n`;
     msg += `ADDRESS: ${ord.customer.address || 'N/A'}, ${ord.customer.city || ''} - ${ord.customer.pincode || ''}\n`;
-    msg += `PAYMENT: ${ord.customer.paymentMode}${ord.customer.selectedUpiApp ? ' (' + ord.customer.selectedUpiApp + ')' : ''}${ord.customer.utr ? ' | UTR: ' + ord.customer.utr : ''}${corpMeta ? ' | ' + corpMeta : ''}\n\n`;
+    msg += `PAYMENT: ${ord.customer.paymentMode}${ord.customer.selectedUpiApp ? ' (' + ord.customer.selectedUpiApp + ')' : ''}${ord.customer.utr ? ' | UTR: ' + ord.customer.utr : ''}${corpMeta ? ' | ' + corpMeta : ''}\n`;
+    if (ord.customer.giftNote) {
+      msg += `🎁 GIFT CARD NOTE: "${ord.customer.giftNote}"\n`;
+    }
+    msg += '\n';
     msg += 'ITEMS IN ORDER:\n';
     ord.items.forEach((it, idx) => {
       msg += `${idx + 1}. ${it.name} [${it.weight}] × ${it.qty} = ₹${it.price * it.qty}\n`;
@@ -2054,7 +2575,7 @@
             <div style="font-weight:700;">₹${item.qty * item.price}</div>
           </div>
         </div>
-      `).join('');
+      `).join('') + (orderObj?.customer?.giftNote ? `<div style="margin-top:6px;padding-top:4px;border-top:1px dashed #999;font-size:8.5px;"><b>Gift Card Note:</b> "${escHtml(orderObj.customer.giftNote)}"</div>` : '');
     }
 
     if (receiptSubtotal) receiptSubtotal.textContent = `₹${(subtotal - tax).toLocaleString('en-IN')}`;
@@ -2102,6 +2623,9 @@
     if (currentOrder && currentOrder.customer && currentOrder.customer.name) {
       text += ` Customer: ${currentOrder.customer.name} (${currentOrder.customer.phone || ''})\n`;
       text += ` Address: ${currentOrder.customer.address}, ${currentOrder.customer.city} - ${currentOrder.customer.pincode}\n`;
+      if (currentOrder.customer.giftNote) {
+        text += ` Gift Note: ${currentOrder.customer.giftNote}\n`;
+      }
     }
     text += '----------------------------------------\n';
     text += 'ITEM (WEIGHT)          QTY    PRICE     \n';
@@ -2144,6 +2668,14 @@
   }
 
   if (waOrderBtn) waOrderBtn.addEventListener('click', sendOrderToWhatsApp);
+  ['quickViewModal', 'ordersModal', 'b2bModal', 'checkoutModal'].forEach(id => {
+    const m = document.getElementById(id);
+    if (m) {
+      m.addEventListener('click', (e) => {
+        if (e.target === m) m.classList.remove('open');
+      });
+    }
+  });
 
   /* --------------------------------------------------------------------------
      11. GLOBAL PUBLIC INTERFACE
@@ -2169,6 +2701,22 @@
     closeCheckoutModal,
     clearSavedAddress,
     toggleSummaryMobile,
+    toggleGiftNoteField,
+    updateCheckoutPincodeEta,
+    checkShopPincode,
+    openQuickView,
+    closeQuickView,
+    selectQvWeight,
+    checkQvPincode,
+    openOrdersModal,
+    closeOrdersModal,
+    renderOrdersList,
+    viewHistoryReceipt,
+    reorderHistory,
+    openB2bModal,
+    closeB2bModal,
+    resetB2bModal,
+    submitB2bQuote,
     goToPayment,
     backToStep1,
     completePayment,
