@@ -1501,6 +1501,44 @@
     }
   }
 
+  function isValidUpiUtr(raw) {
+    const digits = String(raw || '').replace(/\D/g, '');
+    if (digits.length !== 12) return { ok: false, digits, reason: `Enter 12-digit numeric UTR from PhonePe / GPay / Paytm (${digits.length}/12)` };
+    if (/^(\d)\1{11}$/.test(digits) || ['123456789012', '012345678901', '987654321098', '987654321012'].includes(digits)) {
+      return { ok: false, digits, reason: 'Please enter the genuine 12-digit UTR number from your UPI receipt' };
+    }
+    return { ok: true, digits, reason: `✓ Verified 12-digit UPI UTR (${digits}) — ready to confirm!` };
+  }
+
+  function validateUtrInput() {
+    const inp = document.getElementById('custUtrInput');
+    const st = document.getElementById('utrLiveStatus');
+    if (!inp) return { ok: false, digits: '' };
+    const clean = inp.value.replace(/\D/g, '').slice(0, 12);
+    if (inp.value !== clean) inp.value = clean;
+    const res = isValidUpiUtr(clean);
+
+    inp.classList.remove('is-error', 'is-valid');
+    if (st) {
+      st.classList.remove('is-error', 'is-valid');
+      if (clean.length === 0) {
+        st.textContent = 'Pay via QR / App above, then enter 12-digit UTR to unlock order (0/12)';
+      } else if (res.ok) {
+        inp.classList.add('is-valid');
+        st.classList.add('is-valid');
+        st.textContent = res.reason;
+      } else {
+        st.textContent = res.reason;
+        if (clean.length === 12) {
+          inp.classList.add('is-error');
+          st.classList.add('is-error');
+        }
+      }
+    }
+    refreshPaymentAmountsUI();
+    return res;
+  }
+
   function getPayableAmounts(mode = customerDetails.paymentMode, overrideOrder = null) {
     if (overrideOrder) {
       return {
@@ -1619,10 +1657,18 @@
       couponBtn.textContent = activeCoupon ? `Applied ✓ (-₹${discount})` : 'Apply';
     }
     if (btnText && !overrideOrder) {
-      if (mode === 'UPI') btnText.textContent = `Complete UPI Order · ${finalFmt} →`;
-      else if (mode === 'RAZORPAY') btnText.textContent = `Pay Securely via Razorpay · ${finalFmt} →`;
-      else if (mode === 'COD') btnText.textContent = `Confirm COD Order · ${finalFmt} →`;
-      else btnText.textContent = `Request GST Proforma · ${finalFmt} →`;
+      const utrOk = isValidUpiUtr(document.getElementById('custUtrInput')?.value || '').ok;
+      if (mode === 'UPI') {
+        btnText.textContent = utrOk
+          ? `Verify UTR & Confirm Order · ${finalFmt} →`
+          : `Enter 12-Digit UTR After Paying · ${finalFmt}`;
+      } else if (mode === 'RAZORPAY') {
+        btnText.textContent = `Pay Securely via Razorpay · ${finalFmt} →`;
+      } else if (mode === 'COD') {
+        btnText.textContent = `Confirm COD Order · ${finalFmt} →`;
+      } else {
+        btnText.textContent = `Request GST Proforma · ${finalFmt} →`;
+      }
     }
 
     if (!overrideOrder) {
@@ -1698,6 +1744,16 @@
 
     const statusEl = document.getElementById('upiLaunchStatus');
     if (statusEl) statusEl.style.display = 'none';
+    const utrInp = document.getElementById('custUtrInput');
+    const utrSt = document.getElementById('utrLiveStatus');
+    if (utrInp) {
+      utrInp.value = '';
+      utrInp.classList.remove('is-error', 'is-valid');
+    }
+    if (utrSt) {
+      utrSt.classList.remove('is-error', 'is-valid');
+      utrSt.textContent = 'Pay via QR / App above, then enter 12-digit UTR to unlock order (0/12)';
+    }
     const giftChk = document.getElementById('giftNoteToggle');
     const giftWrap = document.getElementById('giftNoteWrap');
     const giftInp = document.getElementById('custGiftNote');
@@ -2077,9 +2133,7 @@
       if (customerDetails.paymentMode === 'RAZORPAY') {
         confirmedPaymentStatus.textContent = `PAID (Razorpay · ${razorpayPayId || 'Verified'})`;
       } else if (customerDetails.paymentMode === 'UPI') {
-        confirmedPaymentStatus.textContent = customerDetails.utr
-          ? `PAID (UPI · Ref ${customerDetails.utr})`
-          : `PAID (UPI${customerDetails.selectedUpiApp ? ' · ' + customerDetails.selectedUpiApp : ' Confirmed'})`;
+        confirmedPaymentStatus.textContent = `UPI REF SUBMITTED · VERIFYING (${customerDetails.utr})`;
       } else if (customerDetails.paymentMode === 'CORPORATE') {
         confirmedPaymentStatus.textContent = 'CORPORATE GST PROFORMA REQUESTED';
       } else {
@@ -2150,7 +2204,7 @@
     const btnText = document.getElementById('confirmPayBtnText');
     const prevLabel = btnText ? btnText.textContent : '';
 
-    customerDetails.utr = document.getElementById('custUtrInput')?.value.trim() || '';
+    const rawUtr = document.getElementById('custUtrInput')?.value.trim() || '';
     customerDetails.companyName = document.getElementById('custCompanyName')?.value.trim() || '';
     customerDetails.companyGst = document.getElementById('custCompanyGst')?.value.trim() || '';
 
@@ -2174,6 +2228,35 @@
         }
       );
       return;
+    }
+
+    if (customerDetails.paymentMode === 'UPI') {
+      const utrCheck = isValidUpiUtr(rawUtr);
+      if (!utrCheck.ok) {
+        const inp = document.getElementById('custUtrInput');
+        const st = document.getElementById('utrLiveStatus');
+        const launchEl = document.getElementById('upiLaunchStatus');
+        if (inp) {
+          inp.classList.remove('is-valid', 'is-error');
+          void inp.offsetWidth;
+          inp.classList.add('is-error');
+          inp.focus();
+        }
+        if (st) {
+          st.classList.remove('is-valid');
+          st.classList.add('is-error');
+          st.textContent = utrCheck.reason;
+        }
+        if (launchEl) {
+          launchEl.style.display = 'block';
+          launchEl.textContent = 'UPI payment verify nahi hui! Pehle QR scan ya PhonePe/GPay/Paytm se pay karein aur 12-digit UTR daalein (ya COD chunein).';
+        }
+        showToast('Pay via UPI first & enter valid 12-digit UTR to continue!');
+        return;
+      }
+      customerDetails.utr = utrCheck.digits;
+    } else {
+      customerDetails.utr = rawUtr;
     }
 
     if (btn) btn.disabled = true;
@@ -2723,6 +2806,7 @@
     copyUpiId,
     downloadUpiQr,
     togglePrepaidCoupon,
+    validateUtrInput,
     rateCheckout,
     launchUpiApp,
     sendOrderToWhatsApp,
@@ -2801,6 +2885,10 @@
 
     const trioLeft = document.querySelector('#heroTrio0 .hero__bag--l');
     const trioRight = document.querySelector('#heroTrio0 .hero__bag--r');
+    const tearTop = document.getElementById('pouchTearTopImg');
+    const mouthGap = document.getElementById('pouchMouthGap');
+    const cutSeam = document.getElementById('pouchCutSeam');
+    const scissor = document.getElementById('pouchScissor');
     const siteNav = document.querySelector('.site-nav');
     const topBar = document.querySelector('.top-announcement-bar');
 
@@ -2813,12 +2901,16 @@
       }
 
       const heroRect = hero.getBoundingClientRect();
-      const scrollDistance = Math.max(360, hero.offsetHeight * 0.82);
+      const scrollDistance = Math.max(380, hero.offsetHeight * 0.88);
       const rawScroll = window.scrollY || window.pageYOffset || 0;
-      const progress = Math.max(0, Math.min(1.35, rawScroll / scrollDistance));
+      const progress = Math.max(0, Math.min(1.42, rawScroll / scrollDistance));
 
       if (prefersReduced || heroRect.bottom < -120 || !document.getElementById('heroTrio0')?.classList.contains('is-active')) {
         packet.style.transform = '';
+        if (tearTop) { tearTop.style.transform = ''; tearTop.style.opacity = ''; }
+        if (mouthGap) { mouthGap.style.opacity = '0'; }
+        if (cutSeam) { cutSeam.style.opacity = '0'; cutSeam.style.transform = 'scaleX(0)'; }
+        if (scissor) { scissor.style.left = '2%'; scissor.style.opacity = '0.92'; scissor.style.transform = 'translate(-25%, -50%)'; }
         if (trioLeft) trioLeft.style.opacity = '';
         if (trioRight) trioRight.style.opacity = '';
         particles.forEach(p => { p.el.style.opacity = '0'; });
@@ -2828,10 +2920,16 @@
       const vw = window.innerWidth;
       const isMobile = vw <= 767;
       const isSplit = vw > 767 && vw <= 1120;
-      // Hungry Tiger smooth tilt (-5deg -> -76deg) + sticky follow-through down hero stage
-      const tiltEase = Math.min(1, progress * 1.45);
+
+      // Stage 1 (progress 0 -> 0.28): Scissor slices cleanly across the printed 14.5% tear notch
+      const cutPct = Math.max(0, Math.min(1, progress / 0.28));
+      // Stage 2 (progress 0.22 -> 0.42): Cut pouch top strip peels off & opening appears
+      const peelPct = Math.max(0, Math.min(1, (progress - 0.22) / 0.20));
+      // Stage 3 (progress 0.30 -> 1.42): Pouch tilts deeply & almonds pour out of the newly cut mouth
+      const tiltEase = Math.max(0, Math.min(1, (progress - 0.28) / 0.68));
       const arc = Math.sin(tiltEase * Math.PI * 0.5);
-      const angle = -5 - arc * 71;
+      const preTilt = Math.min(1, progress / 0.28) * -6;
+      const angle = preTilt - arc * 70;
       const shiftX = -arc * (isMobile ? 10 : isSplit ? 16 : 22);
       const shiftY = isMobile
         ? Math.min(42, Math.max(0, rawScroll) * 0.12)
@@ -2841,11 +2939,36 @@
       const scale = 1 - arc * 0.05;
       packet.style.transform = `translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
 
+      if (scissor) {
+        const sLeft = 2 + cutPct * 92;
+        const snipAng = progress > 0.01 && cutPct < 1 ? Math.sin(cutPct * Math.PI * 8) * 14 : 0;
+        const sOp = progress <= 0.28 ? 0.96 : Math.max(0, 1 - (progress - 0.28) / 0.08);
+        scissor.style.left = `${sLeft.toFixed(1)}%`;
+        scissor.style.opacity = String(sOp);
+        scissor.style.transform = `translate(-25%, -50%) rotate(${snipAng.toFixed(1)}deg)`;
+      }
+      if (cutSeam) {
+        const seamOp = progress > 0.01 && progress < 0.42 ? Math.min(1, cutPct * 1.4) * (1 - peelPct * 0.8) : 0;
+        cutSeam.style.opacity = String(Math.max(0, seamOp));
+        cutSeam.style.transform = `scaleX(${cutPct.toFixed(3)})`;
+      }
+      if (tearTop) {
+        const tx = peelPct * 24;
+        const ty = -peelPct * 54;
+        const trot = peelPct * 18;
+        tearTop.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${trot.toFixed(1)}deg)`;
+        tearTop.style.opacity = String(Math.max(0, 1 - peelPct * 1.18));
+      }
+      if (mouthGap) {
+        mouthGap.style.opacity = String(peelPct.toFixed(2));
+        mouthGap.style.transform = `scaleY(${(0.2 + peelPct * 1.05).toFixed(2)})`;
+      }
+
       const sideFade = Math.max(0.22, 1 - tiltEase * 0.82);
       if (trioLeft) trioLeft.style.opacity = String(sideFade);
       if (trioRight) trioRight.style.opacity = String(sideFade);
 
-      // Exact rotated coordinates of the pouch scissor-tear opening via child anchor
+      // Exact rotated coordinates of the freshly cut pouch opening
       let mouthX, mouthY;
       if (spoutAnchor) {
         const sRect = spoutAnchor.getBoundingClientRect();
@@ -2853,15 +2976,15 @@
         mouthY = sRect.top - heroRect.top;
       } else {
         const pRect = packet.getBoundingClientRect();
-        mouthX = (pRect.left - heroRect.left) + pRect.width * 0.18;
-        mouthY = (pRect.top - heroRect.top) + pRect.height * 0.36;
+        mouthX = (pRect.left - heroRect.left) + pRect.width * 0.24;
+        mouthY = (pRect.top - heroRect.top) + pRect.height * 0.28;
       }
       const spreadScale = isMobile ? 0.56 : isSplit ? 0.78 : 1;
       const dropScale = isMobile ? 0.52 : isSplit ? 0.75 : 1;
+      const pourPhase = Math.max(0, (progress - 0.34) * 2.15);
 
       particles.forEach(p => {
-        // Continuous waterfall loop driven cleanly by scroll position
-        const stream = progress * 1.85 - p.offset;
+        const stream = pourPhase - p.offset;
         if (stream <= 0.01) {
           p.el.style.opacity = '0';
           return;

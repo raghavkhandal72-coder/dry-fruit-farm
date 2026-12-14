@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet"></noscript>
-<link id="dffMainCss" rel="stylesheet" href="style.css?v=20261215t" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/style.css?v=20261215t';">
+<link id="dffMainCss" rel="stylesheet" href="style.css?v=20261215u" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/style.css?v=20261215u';">
 <script>
 (function () {
 var isGh = location.hostname.endsWith('github.io');
@@ -71,8 +71,8 @@ window.addEventListener('scroll', function () { clearTimeout(scrollT); scrollT =
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dry Fruit Farm">
 <link rel="apple-touch-icon" href="assets/dff_logo.webp">
-<script defer src="integrations.js?v=20261215t"></script>
-<script defer src="script.js?v=20261215t" onerror="this.onerror=null;if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/script.js?v=20261215t';document.head.appendChild(s);}"></script>
+<script defer src="integrations.js?v=20261215u"></script>
+<script defer src="script.js?v=20261215u" onerror="this.onerror=null;if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/script.js?v=20261215u';document.head.appendChild(s);}"></script>
 </head>
 <body data-menu-status="closed" data-cart-status="closed">
 <div class="top-announcement-bar" aria-label="Announcements">
@@ -253,9 +253,23 @@ Handpicked, hygienically graded walnuts, almonds, cashews, raisins, seeds, berri
 <a class="hero__bag hero__bag--r quick-add-trigger" data-product="walnut-giri" style="--lc:#F3C668" title="Walnut Giri (200g · ₹499)">
 <img src="assets/walnut_hero.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/walnut-giri-331613.webp" alt="Walnut Giri Pouch" loading="eager" decoding="async">
 </a>
-<a id="heroPourPacket" class="hero__bag hero__bag--c hero__bag--pour quick-add-trigger" data-product="almonds-california" style="--lc:#F3C668" title="Almonds California 200g Pack (₹270)">
-<span id="almondSpoutAnchor" aria-hidden="true" style="position:absolute;left:18%;top:13%;width:2px;height:2px;pointer-events:none;"></span>
-<img src="assets/dff_almond_packet.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/almonds-california-624172.webp" alt="Dry Fruit Farm California Almonds 200g Packet" loading="eager" decoding="async">
+<a id="heroPourPacket" class="hero__bag hero__bag--c hero__bag--pour quick-add-trigger" data-product="almonds-california" style="--lc:#F3C668" title="Almonds California 200g Pack (₹270) — Scroll to Cut & Pour">
+<span class="pouch-cut-wrap">
+<span id="almondSpoutAnchor" aria-hidden="true" style="position:absolute;left:26%;top:14.5%;width:2px;height:2px;pointer-events:none;"></span>
+<span class="pouch-mouth-gap" id="pouchMouthGap" aria-hidden="true"></span>
+<img id="pouchBodyImg" class="pouch-layer pouch-layer--body" src="assets/dff_almond_packet.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/almonds-california-624172.webp" alt="Dry Fruit Farm California Almonds 200g Packet" loading="eager" decoding="async">
+<img id="pouchTearTopImg" class="pouch-layer pouch-layer--top" src="assets/dff_almond_packet.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/almonds-california-624172.webp" alt="" aria-hidden="true" loading="eager" decoding="async">
+<span class="pouch-cut-seam" id="pouchCutSeam" aria-hidden="true"></span>
+<span class="pouch-scissor" id="pouchScissor" aria-hidden="true">
+<svg viewBox="0 0 36 28" width="32" height="25" fill="none">
+<path d="M13 11L33 5M13 17L33 23" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M13 11L33 5M13 17L33 23" stroke="#0E1B2E" stroke-width="0.9" stroke-linecap="round" opacity="0.45"/>
+<circle cx="8" cy="8.5" r="4.8" fill="#FAF7F2" stroke="#D4A228" stroke-width="2.4"/>
+<circle cx="8" cy="19.5" r="4.8" fill="#FAF7F2" stroke="#D4A228" stroke-width="2.4"/>
+<circle cx="15.5" cy="14" r="1.9" fill="#D4A228"/>
+</svg>
+</span>
+</span>
 </a>
 </div>
 <div class="hero__trio" id="heroTrio1">
@@ -1053,8 +1067,9 @@ GMP Quality
 <div id="upiLaunchStatus" class="upi-launch-note"></div>
 </div>
 <div class="upi-utr-box">
-<label for="custUtrInput">Already paid? 12-Digit UPI UTR / Ref No. (Optional)</label>
-<input type="text" id="custUtrInput" class="upi-utr-input" placeholder="e.g. 432198765432" maxlength="24">
+<label for="custUtrInput">12-Digit UPI UTR / Ref No. * <span style="font-weight:500;color:#64748B;">(Required after paying)</span></label>
+<input type="text" id="custUtrInput" class="upi-utr-input" placeholder="Pay above &amp; enter 12-digit UTR (e.g. 419827364510)" maxlength="12" inputmode="numeric" oninput="window.DFF.validateUtrInput()">
+<div id="utrLiveStatus" class="upi-utr-status">Pay via QR / App above, then enter 12-digit UTR to unlock order (0/12)</div>
 </div>
 </div>
 </div>
