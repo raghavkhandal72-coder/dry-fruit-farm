@@ -920,11 +920,19 @@ GMP Quality
 <span class="chip" style="padding:2px 8px;font-size:0.65rem;background:#0E1B2E;color:var(--ac);border-color:var(--ac);">INSTANT · 0% FEE</span>
 </div>
 <div style="font-size:0.78rem;color:var(--cream-dim);margin-top:2px;">First scan live QR code or open Google Pay, PhonePe &amp; Paytm directly</div>
-<div class="pay-app-badges">
-<span class="pay-app-pill">GPay</span>
-<span class="pay-app-pill">PhonePe</span>
-<span class="pay-app-pill">Paytm</span>
-<span class="pay-app-pill">BHIM UPI</span>
+<div class="pay-app-badges" aria-label="Supported UPI Apps">
+<span class="pay-app-pill" title="Google Pay">
+<svg viewBox="0 0 74 24" aria-label="Google Pay"><path d="M18.2 12.2c0-.6-.1-1.2-.2-1.8H11v3.4h4c-.2.9-.7 1.7-1.5 2.2v1.8h2.4c1.4-1.3 2.3-3.2 2.3-5.6z" fill="#4285F4"/><path d="M11 19.5c2 0 3.7-.7 4.9-1.8l-2.4-1.8c-.7.4-1.5.7-2.5.7-1.9 0-3.6-1.3-4.2-3.1H4.3v1.9c1.2 2.4 3.7 4.1 6.7 4.1z" fill="#34A853"/><path d="M6.8 13.5c-.2-.5-.2-1-.2-1.5s.1-1 .2-1.5V8.6H4.3C3.8 9.6 3.5 10.8 3.5 12s.3 2.4.8 3.4l2.5-1.9z" fill="#FBBC05"/><path d="M11 7.4c1.1 0 2.1.4 2.9 1.1l2.1-2.1C14.7 5.2 13 4.5 11 4.5c-3 0-5.5 1.7-6.7 4.1l2.5 1.9c.6-1.8 2.3-3.1 4.2-3.1z" fill="#EA4335"/><text x="23" y="16" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#3C4043">G Pay</text></svg>
+</span>
+<span class="pay-app-pill" title="Paytm">
+<svg viewBox="0 0 70 24" aria-label="Paytm"><text x="4" y="16.5" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#002970">Pay</text><text x="29" y="16.5" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#00BAF2">tm</text><rect x="29" y="18.5" width="18" height="2" rx="1" fill="#00BAF2"/></svg>
+</span>
+<span class="pay-app-pill" title="PhonePe">
+<svg viewBox="0 0 88 24" aria-label="PhonePe"><circle cx="11" cy="12" r="9.5" fill="#5F259F"/><text x="11" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#FFFFFF">पे</text><text x="24" y="16" font-family="Arial, sans-serif" font-weight="700" font-size="11.5" fill="#5F259F">PhonePe</text></svg>
+</span>
+<span class="pay-app-pill" title="BHIM UPI">
+<svg viewBox="0 0 64 24" aria-label="BHIM UPI"><path d="M16 4L22 12L14 20H9L16 12L11 4H16Z" fill="#ED752E"/><path d="M22 4L28 12L20 20H15L22 12L17 4H22Z" fill="#097939"/><text x="31" y="16.5" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#0E1B2E">UPI</text></svg>
+</span>
 </div>
 </div>
 </label>
@@ -961,16 +969,40 @@ GMP Quality
 <div style="font-weight:800;font-size:0.76rem;color:#475569;margin-top:14px;text-transform:uppercase;letter-spacing:0.05em;">Step 2: Or Tap App Directly to Pay</div>
 <div class="upi-apps-grid">
 <a id="upiBtnGpay" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('gpay', event)">
-<span class="upi-app-dot" style="background:#1A73E8;"></span><span>Google Pay</span>
+<span class="upi-app-btn__left">
+<span class="upi-app-logo">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4c-.2 1.2-.9 2.2-2 2.9v2.4h3.2c1.9-1.7 3-4.3 3-7.2z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.4c-.9.6-2 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H3v2.5C4.7 19.8 8.1 22 12 22z" fill="#34A853"/><path d="M6.3 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.5H3C2.4 8.9 2 10.4 2 12s.4 3.1 1 4.5L6.3 14z" fill="#FBBC05"/><path d="M12 5.8c1.5 0 2.8.5 3.9 1.5l2.9-2.9C17 2.8 14.7 2 12 2 8.1 2 4.7 4.2 3 7.5L6.3 10c.8-2.4 3.1-4.2 5.7-4.2z" fill="#EA4335"/></svg>
+</span>
+<span>Google Pay</span>
+</span>
+<span class="upi-app-btn__arrow">›</span>
 </a>
 <a id="upiBtnPaytm" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('paytm', event)">
-<span class="upi-app-dot" style="background:#00BAF2;"></span><span>Paytm</span>
+<span class="upi-app-btn__left">
+<span class="upi-app-logo" style="background:#002970;border-color:#002970;">
+<svg width="24" height="14" viewBox="0 0 50 18" aria-hidden="true"><text x="2" y="13" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#FFFFFF">Pay</text><text x="24" y="13" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#00BAF2">tm</text><rect x="24" y="15" width="16" height="2" rx="1" fill="#00BAF2"/></svg>
+</span>
+<span>Paytm</span>
+</span>
+<span class="upi-app-btn__arrow">›</span>
 </a>
 <a id="upiBtnPhonepe" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('phonepe', event)">
-<span class="upi-app-dot" style="background:#5F259F;"></span><span>PhonePe</span>
+<span class="upi-app-btn__left">
+<span class="upi-app-logo" style="background:#5F259F;border-color:#5F259F;">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF">पे</text></svg>
+</span>
+<span>PhonePe</span>
+</span>
+<span class="upi-app-btn__arrow">›</span>
 </a>
 <a id="upiBtnAny" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('any', event)">
-<span class="upi-app-dot" style="background:#16A34A;"></span><span>BHIM / Any UPI</span>
+<span class="upi-app-btn__left">
+<span class="upi-app-logo">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L15 12L7 20H3L9 12L5 4H9Z" fill="#ED752E"/><path d="M15 4L21 12L13 20H9L15 12L11 4H15Z" fill="#097939"/></svg>
+</span>
+<span>BHIM / Any UPI</span>
+</span>
+<span class="upi-app-btn__arrow">›</span>
 </a>
 </div>
 <div id="upiLaunchStatus" style="font-size:0.74rem;color:#0E1B2E;font-weight:600;display:none;background:#FEF3C7;border-radius:8px;padding:6px 10px;margin-top:6px;"></div>
