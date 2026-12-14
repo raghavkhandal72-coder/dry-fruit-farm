@@ -1924,8 +1924,56 @@
     }
   })();
 
-  /* Storefront City Filter & Photo Gallery Switcher */
+    /* Dynamic Render & Filter for All 6 Verified Retail Stores */
+  const STORES_DATA = [{"city": "jaipur", "name": "Dry Fruit Shop • Mansarovar, Jaipur", "badge": "FLAGSHIP STORE", "rating": 4.9, "reviews": [], "mainImg": "", "thumbs": [], "addr": "Bus Stand, Madhyam Marg, near Pardafaash, opp. KV5, Ward 27, Mansarovar Sector 8, Mansarovar,", "hours": "Mon - Sun: 10:00 AM - 9:00 PM", "phone": "+917852841689", "tel": "+917852841689", "wa": "917852841689", "amenities": ["In-Store Tasting Bar", "AC Showroom", "Free Parking"], "mapUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Bus+Stand%2C+Madhyam+Marg%2C+near+Pardafaash%2C+opp.+KV5%2C+Ward+27%2C+Mansarovar+Sector+8%2C+Mansarovar%2C", "embedUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Bus+Stand%2C+Madhyam+Marg%2C+near+Pardafaash%2C+opp.+KV5%2C+Ward+27%2C+Mansarovar+Sector+8%2C+Mansarovar%2C&t=&z=14&ie=UTF8&iwloc=&output=embed"}, {"city": "jaipur", "name": "Dry Fruit Shop • Nirman Nagar, Jaipur", "badge": "FLAGSHIP STORE", "rating": 4.9, "reviews": [], "mainImg": "", "thumbs": [], "addr": "Shree Gurukripa Library, Near, Kings Rd, Block A, Nirman Nagar,", "hours": "Mon - Sun: 10:00 AM - 9:00 PM", "phone": "+919351118110", "tel": "+919351118110", "wa": "919351118110", "amenities": ["In-Store Tasting Bar", "AC Showroom", "Free Parking"], "mapUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Shree+Gurukripa+Library%2C+Near%2C+Kings+Rd%2C+Block+A%2C+Nirman+Nagar%2C", "embedUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Shree+Gurukripa+Library%2C+Near%2C+Kings+Rd%2C+Block+A%2C+Nirman+Nagar%2C&t=&z=14&ie=UTF8&iwloc=&output=embed"}, {"city": "jodhpur", "name": "Dry Fruit Shop • Ratanada, Jodhpur", "badge": "PREMIUM STORE", "rating": 4.8, "reviews": [{"id": "r30", "author": "Mahendra Singh", "rating": 5, "date": "4 Days ago", "comment": "Great location on Circuit House Road. Fresh nuts and excellent customer service.", "verified": true}], "mainImg": "", "thumbs": [], "addr": "Dry Fruit Farm, Circuit House Rd, opp. LIC, Hanwant Nagar, Ratanada, Jodhpur, Rajasthan 342001", "hours": "Mon - Sun: 10:00 AM - 9:00 PM", "phone": "+91 78787 50379", "tel": "+917878750379", "wa": "917878750379", "amenities": ["In-Store Live Tasting Counter", "Custom Corporate & Marriage Gift Desk", "AC Showroom & Vacuum Packaging", "Same-Day Express Local Delivery"], "mapUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Dry+Fruit+Farm%2C+Circuit+House+Rd%2C+opp.+LIC%2C+Hanwant+Nagar%2C+Ratanada%2C+Jodhpur%2C+Rajasthan+342001", "embedUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Dry+Fruit+Farm%2C+Circuit+House+Rd%2C+opp.+LIC%2C+Hanwant+Nagar%2C+Ratanada%2C+Jodhpur%2C+Rajasthan+342001&t=&z=14&ie=UTF8&iwloc=&output=embed"}, {"city": "jodhpur", "name": "Dry Fruit Shop • Shastri Nagar, Jodhpur", "badge": "FLAGSHIP EXPERIENCE STORE", "rating": 4.9, "reviews": [{"id": "r10", "author": "Vikram Rathore", "rating": 5, "date": "3 Days ago", "comment": "The highest quality dry fruits in Jodhpur! Jumbo Mamra almonds and Medjool dates are super fresh.", "verified": true}, {"id": "r11", "author": "Sunita Kanwar", "rating": 5, "date": "1 Week ago", "comment": "Best dry fruit shop in Shastri Nagar! Staff is very helpful and live tasting counter is great.", "verified": true}], "mainImg": "", "thumbs": [], "addr": "Jaljog Circle, Sindhi Colony, Sector-E, Shastri Nagar, Jodhpur, Rajasthan 344001", "hours": "Mon - Sun: 10:00 AM - 9:00 PM", "phone": "+91 94608 12233", "tel": "+919460812233", "wa": "919460812233", "amenities": ["Flagship Experience Counter", "Custom Marriage & Corporate Hampers", "100% Organic & Lab-Tested Certification", "AC Showroom & Live Tasting Bar"], "mapUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Jaljog+Circle%2C+Sindhi+Colony%2C+Sector-E%2C+Shastri+Nagar%2C+Jodhpur%2C+Rajasthan+344001", "embedUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Jaljog+Circle%2C+Sindhi+Colony%2C+Sector-E%2C+Shastri+Nagar%2C+Jodhpur%2C+Rajasthan+344001&t=&z=14&ie=UTF8&iwloc=&output=embed"}, {"city": "jaipur", "name": "Dry Fruit Shop • Tonk Road, Jaipur", "badge": "EXPRESS EXPERIENCE STORE", "rating": 4.9, "reviews": [{"id": "r1", "author": "Sunil Agarwal", "rating": 5, "date": "2 Days ago", "comment": "Best dry fruit shop on Tonk Road! The quality of jumbo almonds and stuffed dates is outstanding. The staff is very courteous and allowed us to taste before buying.", "verified": true}, {"id": "r2", "author": "Meenakshi Sharma", "rating": 5, "date": "1 Week ago", "comment": "Ordered 50 custom corporate gift boxes for our office event at Gopalpura Mod. The packaging and laser logo printing exceeded our expectations!", "verified": true}, {"id": "r3", "author": "Rajesh Khandelwal", "rating": 5, "date": "2 Weeks ago", "comment": "Extremely fresh nuts and vacuum packed. Highly recommended dry fruit store in Jaipur near Durgapura & Malviya Nagar.", "verified": true}], "mainImg": "", "thumbs": [], "addr": "Shop No. 56-57, Gopalpura Mod, Plot No. AA-16A, Tonk Rd, below Ishwa IVF, near Gopalpura, Jai Ambey Nagar, Jaipur, Rajasthan 302018", "hours": "Mon - Sun: 10:00 AM - 9:00 PM", "phone": "+91 78787 31038", "tel": "+917878731038", "wa": "917878731038", "amenities": ["In-Store Live Tasting Counter", "Custom Corporate & Marriage Gift Desk", "100% Organic & Lab-Tested Certification", "AC Showroom & Hygienic Packaging"], "mapUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Shop+No.+56-57%2C+Gopalpura+Mod%2C+Plot+No.+AA-16A%2C+Tonk+Rd%2C+below+Ishwa+IVF%2C+near+Gopalpura%2C+Jai+Ambey+Nagar%2C+Jaipur%2C+Rajasthan+302018", "embedUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Shop+No.+56-57%2C+Gopalpura+Mod%2C+Plot+No.+AA-16A%2C+Tonk+Rd%2C+below+Ishwa+IVF%2C+near+Gopalpura%2C+Jai+Ambey+Nagar%2C+Jaipur%2C+Rajasthan+302018&t=&z=14&ie=UTF8&iwloc=&output=embed"}, {"city": "jaipur", "name": "Dry Fruit Shop • Vaishali Nagar, Jaipur", "badge": "PREMIUM STORE", "rating": 4.8, "reviews": [{"id": "r20", "author": "Pooja Sharma", "rating": 5, "date": "5 Days ago", "comment": "Beautiful store on Gandhi Path! Excellent dates and custom Diwali gift boxes.", "verified": true}, {"id": "r21", "author": "Alok Joshi", "rating": 5, "date": "2 Weeks ago", "comment": "Fresh W240 cashews and roasted pistachios. Highly recommended store in Jaipur!", "verified": true}], "mainImg": "", "thumbs": [], "addr": "Plot No. 4 A 5, Gandhi Path Rd, Acharya Vinoba Bhave Nagar, Nemi Nagar, Vaishali Nagar, Jaipur, Rajasthan 302021", "hours": "Mon - Sun: 10:00 AM - 9:00 PM", "phone": "+91 70146 41319", "tel": "+917014641319", "wa": "917014641319", "amenities": ["In-Store Live Tasting Counter", "Custom Gift Hamper Customization", "AC Showroom & Hygienic Packing", "Same-Day Express Local Delivery"], "mapUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Plot+No.+4+A+5%2C+Gandhi+Path+Rd%2C+Acharya+Vinoba+Bhave+Nagar%2C+Nemi+Nagar%2C+Vaishali+Nagar%2C+Jaipur%2C+Rajasthan+302021", "embedUrl": "https://maps.google.com/maps?q=Dry+Fruit+Farm+Plot+No.+4+A+5%2C+Gandhi+Path+Rd%2C+Acharya+Vinoba+Bhave+Nagar%2C+Nemi+Nagar%2C+Vaishali+Nagar%2C+Jaipur%2C+Rajasthan+302021&t=&z=14&ie=UTF8&iwloc=&output=embed"}];
+
   (function initStoresInteractive() {
+    const storesGrid = document.getElementById('storesGrid');
+    if (storesGrid && STORES_DATA.length) {
+      storesGrid.innerHTML = STORES_DATA.map(st => {
+        const thumbsHtml = st.thumbs.length > 1
+          ? `<div class="loc-card__thumbs" aria-label="Store gallery photos">${st.thumbs.map((u, idx) => `<img src="${u}" alt="${escHtml(st.name)} view ${idx + 1}" class="loc-card__thumb${idx === 0 ? ' is-active' : ''}" loading="lazy" decoding="async" data-full="${u}">`).join('')}</div>`
+          : '';
+        const amenitiesHtml = st.amenities.map(a => `<span class="loc-card__amenity">✓ ${escHtml(a)}</span>`).join('');
+        const waText = encodeURIComponent(`Hello Dry Fruit Farm! I want to inquire about ${st.name} outlet.`);
+        return `
+          <article class="loc-card" data-city="${st.city}">
+            <div>
+              <div class="loc-card__media">
+                <img src="${st.mainImg}" alt="Dry Fruit Farm ${escHtml(st.name)}" class="loc-card__main-img" loading="lazy" decoding="async">
+                <div class="loc-card__overlay">
+                  <span class="loc-card__badge-tl">📍 ${escHtml(st.badge)}</span>
+                  <span class="loc-card__rating-tr">★ ${st.rating} · ${st.reviews}</span>
+                </div>
+              </div>
+              ${thumbsHtml}
+              <h3>${escHtml(st.name)}</h3>
+              <p>
+                <b>Address:</b> ${escHtml(st.addr)}<br>
+                <b>Hours:</b> ${escHtml(st.hours)}<br>
+                <b>Phone:</b> <a href="tel:${st.tel}" style="color:var(--ac);text-decoration:underline;font-weight:700;">${escHtml(st.phone)}</a>
+              </p>
+              <div class="loc-card__amenities">${amenitiesHtml}</div>
+              <div class="loc-card__map">
+                <iframe src="${st.embedUrl}" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Dry Fruit Farm ${escHtml(st.name)} Map"></iframe>
+              </div>
+            </div>
+            <div class="loc-card__actions">
+              <a href="${st.mapUrl}" target="_blank" rel="noopener" class="button-039">
+                <span>Directions</span>
+              </a>
+              <a href="tel:${st.tel}" class="button-039" data-theme="dark">
+                <span>Call Store</span>
+              </a>
+              <a href="https://wa.me/${st.wa}?text=${waText}" target="_blank" rel="noopener" class="button-039" style="background:#25D366;color:#fff;border-color:#128C7E;">
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
     const storeFilterBtns = document.querySelectorAll('.store-filter-btn');
     const storeCards = document.querySelectorAll('#storesGrid .loc-card');
     if (storeFilterBtns.length && storeCards.length) {
