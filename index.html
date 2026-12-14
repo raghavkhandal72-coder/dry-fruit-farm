@@ -29,13 +29,13 @@
 <script>
 (function () {
 var isGh = location.hostname.endsWith('github.io');
-var cdnBase = 'https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/';
+var cdnBase = 'https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@2fa6c0d5e2eba10bdfa0070f93339c2394b04960/';
 function promoteFallback(el) {
 if (!el || el.tagName !== 'IMG') return;
 var src = el.getAttribute('src') || '';
 if (isGh && !el.dataset.cdnTried && src.startsWith('assets/')) {
 el.dataset.cdnTried = '1';
-el.src = cdnBase + src;
+el.src = cdnBase + src.split('?')[0];
 return;
 }
 if (!el.dataset.fbTried && el.dataset.fallback && el.src !== el.dataset.fallback) {
@@ -466,7 +466,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </button>
 <div class="ufo__bags" id="ufoBags">
 <div class="ufo__bag is-active" data-index="0" data-id="pistachio-iranian" data-name="Pistachio Iranian" data-price="429" data-mrp="600" data-notes="Crunchy · Aromatic · Heart Healthy" data-img="assets/pistachio_iranian.webp">
-<img src="assets/pistachio_iranian.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pistachio-iranian-671583.webp" alt="Pistachio Iranian" width="520" height="520" loading="eager" decoding="async">
+<img src="assets/pistachio_iranian.webp?v=2fa6c0d" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pistachio-iranian-671583.webp" alt="Pistachio Iranian" width="520" height="520" loading="eager" decoding="async">
 <div class="ufo__pricetag">
 <div class="ufo__pricetag-pill">
 <div class="ufo__pricetag-l">Special Price</div>
@@ -475,7 +475,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 </div>
 <div class="ufo__bag is-next" data-index="1" data-id="walnut-giri" data-name="Walnut Giri Chilean" data-price="499" data-mrp="800" data-notes="Rich Earthy · Brain Boosting · Omega-3" data-img="assets/walnut_giri.webp">
-<img src="assets/walnut_giri.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/walnut-giri-331613.webp" alt="Walnut Giri" width="520" height="520" loading="eager" decoding="async">
+<img src="assets/walnut_giri.webp?v=2fa6c0d" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/walnut-giri-331613.webp" alt="Walnut Giri" width="520" height="520" loading="eager" decoding="async">
 <div class="ufo__pricetag">
 <div class="ufo__pricetag-pill">
 <div class="ufo__pricetag-l">Special Price</div>
@@ -484,7 +484,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 </div>
 <div class="ufo__bag" data-index="2" data-id="pumpkin-seeds" data-name="Pumpkin Seeds Raw" data-price="220" data-mrp="400" data-notes="Zinc Rich · Protein Packed · Immunity" data-img="assets/pumpkin_seeds.webp">
-<img src="assets/pumpkin_seeds.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pumpkin-seeds-990462.webp" alt="Pumpkin Seeds" width="520" height="520" loading="eager" decoding="async">
+<img src="assets/pumpkin_seeds.webp?v=2fa6c0d" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pumpkin-seeds-990462.webp" alt="Pumpkin Seeds" width="520" height="520" loading="eager" decoding="async">
 <div class="ufo__pricetag">
 <div class="ufo__pricetag-pill">
 <div class="ufo__pricetag-l">Special Price</div>
@@ -493,7 +493,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 </div>
 <div class="ufo__bag" data-index="3" data-id="melon-seeds" data-name="Melon Seeds" data-price="289" data-mrp="350" data-notes="Plant Protein · Rich Minerals · Crisp" data-img="assets/melon_seeds.webp">
-<img src="assets/melon_seeds.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/melon-seeds-502391.webp" alt="Melon Seeds" width="520" height="520" loading="eager" decoding="async">
+<img src="assets/melon_seeds.webp?v=2fa6c0d" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/melon-seeds-502391.webp" alt="Melon Seeds" width="520" height="520" loading="eager" decoding="async">
 <div class="ufo__pricetag">
 <div class="ufo__pricetag-pill">
 <div class="ufo__pricetag-l">Special Price</div>
@@ -502,7 +502,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </div>
 </div>
 <div class="ufo__bag is-prev" data-index="4" data-id="sunflower-seeds" data-name="Sunflower Seeds" data-price="149" data-mrp="200" data-notes="Mild Nutty · Vitamin E · Skin Glow" data-img="assets/sunflower_seeds.webp">
-<img src="assets/sunflower_seeds.webp" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/sunflower-seeds-160791.webp" alt="Sunflower Seeds" width="520" height="520" loading="eager" decoding="async">
+<img src="assets/sunflower_seeds.webp?v=2fa6c0d" data-fallback="https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/sunflower-seeds-160791.webp" alt="Sunflower Seeds" width="520" height="520" loading="eager" decoding="async">
 <div class="ufo__pricetag">
 <div class="ufo__pricetag-pill">
 <div class="ufo__pricetag-l">Special Price</div>
