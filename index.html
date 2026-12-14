@@ -900,56 +900,116 @@ GMP Quality
 </form>
 </div>
 <div id="checkoutStep2" style="display:none;">
-<div style="margin-bottom:18px;">
-<h3 style="font-family:var(--font-serif);font-size:1.8rem;color:#fff;margin-bottom:4px;">Select Payment Mode</h3>
-<p style="font-size:0.85rem;color:var(--cream-dim);">100% Encrypted & Secure Payment Gateway</p>
+<div style="margin-bottom:14px;">
+<h3 style="font-family:var(--font-serif);font-size:1.75rem;color:#fff;margin-bottom:4px;" id="step2Title">Select Payment Mode</h3>
+<p style="font-size:0.84rem;color:var(--cream-dim);" id="step2Subtitle">100% Safe Checkout · Choose UPI QR / Direct App, COD, or Corporate Billing</p>
+</div>
+<div class="checkout-order-strip">
+<div>
+<div style="font-weight:700;color:#fff;" id="payStripItems">Order Summary</div>
+<div style="font-size:0.74rem;color:var(--cream-dim);" id="payStripShip">Free Delivery Unlocked</div>
+</div>
+<div style="font-family:var(--font-display);font-size:1.6rem;color:var(--ac);" id="payStripTotal">₹0</div>
 </div>
 <div class="payment-methods-grid">
 <label class="payment-option-card selected" id="optUpi">
 <input type="radio" name="payMethod" value="UPI" checked class="payment-option-radio">
 <div style="flex:1;">
-<div style="font-weight:700;color:#fff;font-size:1rem;display:flex;align-items:center;gap:8px;">
-<span>📱 UPI / QR Code (Instant)</span>
-<span class="chip" style="padding:2px 8px;font-size:0.65rem;background:#0E1B2E;color:#fff;border-color:var(--ac);">FASTEST</span>
+<div style="font-weight:700;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+<span>📱 UPI / QR Code &amp; Direct Apps</span>
+<span class="chip" style="padding:2px 8px;font-size:0.65rem;background:#0E1B2E;color:var(--ac);border-color:var(--ac);">INSTANT · 0% FEE</span>
 </div>
-<div style="font-size:0.78rem;color:var(--cream-dim);">Google Pay, PhonePe, Paytm, BHIM, Any UPI App</div>
+<div style="font-size:0.78rem;color:var(--cream-dim);margin-top:2px;">First scan live QR code or open Google Pay, PhonePe &amp; Paytm directly</div>
+<div class="pay-app-badges">
+<span class="pay-app-pill">GPay</span>
+<span class="pay-app-pill">PhonePe</span>
+<span class="pay-app-pill">Paytm</span>
+<span class="pay-app-pill">BHIM UPI</span>
+</div>
 </div>
 </label>
 <label class="payment-option-card" id="optCod">
 <input type="radio" name="payMethod" value="COD" class="payment-option-radio">
 <div style="flex:1;">
-<div style="font-weight:700;color:#fff;font-size:1rem;">💵 Cash On Delivery (COD)</div>
-<div style="font-size:0.78rem;color:var(--cream-dim);">Pay cash or UPI upon doorstep delivery</div>
+<div style="font-weight:700;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+<span>💵 Cash / UPI on Delivery (COD)</span>
+<span style="font-size:0.68rem;color:#4ADE80;font-weight:700;">DOORSTEP PAY</span>
+</div>
+<div style="font-size:0.78rem;color:var(--cream-dim);margin-top:2px;">Pay via cash or scan delivery QR when fresh dry fruits arrive</div>
+</div>
+</label>
+<label class="payment-option-card" id="optCorp">
+<input type="radio" name="payMethod" value="CORPORATE" class="payment-option-radio">
+<div style="flex:1;">
+<div style="font-weight:700;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+<span>🏢 Corporate / Bulk Gift GST Order</span>
+<span style="font-size:0.68rem;color:var(--ac);font-weight:700;">GST BILL</span>
+</div>
+<div style="font-size:0.78rem;color:var(--cream-dim);margin-top:2px;">Custom branding, NEFT/RTGS invoice &amp; dedicated dispatch support</div>
 </div>
 </label>
 </div>
 <div id="upiDetailsBox">
 <div class="upi-qr-box">
-<div style="font-weight:800;font-size:0.9rem;margin-bottom:8px;color:#0E1B2E;">SCAN TO PAY VIA ANY UPI APP</div>
-<img id="dynamicUpiQr" src="assets/user_upi_qr.png" alt="UPI QR Code" loading="lazy" decoding="async" style="width:190px;height:190px;object-fit:contain;border-radius:12px;display:block;margin:0 auto 10px;border:1px solid #ddd;">
-<div style="font-family:var(--font-mono);font-size:0.78rem;color:#333;">Merchant VPA: <b style="color:#0E1B2E;word-break:break-all;">dryfruitfarm179351.rzp@rxairtel</b></div>
-<div style="font-size:1.2rem;font-weight:900;color:#0E1B2E;margin-top:4px;" id="qrAmountDisplay">₹0</div>
+<div style="font-weight:800;font-size:0.86rem;letter-spacing:0.04em;margin-bottom:8px;color:#0E1B2E;">STEP 1: SCAN QR CODE IN ANY UPI APP</div>
+<img id="dynamicUpiQr" src="assets/user_upi_qr.png" alt="UPI QR Code" loading="eager" decoding="async" style="width:180px;height:180px;object-fit:contain;border-radius:12px;display:block;margin:0 auto 10px;border:1px solid #ddd;">
+<div style="font-size:1.25rem;font-weight:900;color:#0E1B2E;margin-bottom:4px;" id="qrAmountDisplay">₹0</div>
+<div class="upi-vpa-row">
+<span>UPI ID: <b id="upiMerchantText">dryfruitfarm179351.rzp@rxairtel</b></span>
+<button type="button" class="upi-copy-btn" id="copyUpiBtn" onclick="window.DFF.copyUpiId()">Copy</button>
 </div>
-<a id="upiAppDeepLink" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="button-039" style="width:100%;padding:10px;font-size:1rem;background:#0E1B2E;color:#fff;margin-bottom:12px;display:none;">
-<span>⚡ Open in Google Pay / PhonePe / Paytm</span>
+<div style="font-weight:800;font-size:0.76rem;color:#475569;margin-top:14px;text-transform:uppercase;letter-spacing:0.05em;">Step 2: Or Tap App Directly to Pay</div>
+<div class="upi-apps-grid">
+<a id="upiBtnGpay" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('gpay', event)">
+<span class="upi-app-dot" style="background:#1A73E8;"></span><span>Google Pay</span>
 </a>
+<a id="upiBtnPaytm" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('paytm', event)">
+<span class="upi-app-dot" style="background:#00BAF2;"></span><span>Paytm</span>
+</a>
+<a id="upiBtnPhonepe" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('phonepe', event)">
+<span class="upi-app-dot" style="background:#5F259F;"></span><span>PhonePe</span>
+</a>
+<a id="upiBtnAny" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('any', event)">
+<span class="upi-app-dot" style="background:#16A34A;"></span><span>BHIM / Any UPI</span>
+</a>
+</div>
+<div id="upiLaunchStatus" style="font-size:0.74rem;color:#0E1B2E;font-weight:600;display:none;background:#FEF3C7;border-radius:8px;padding:6px 10px;margin-top:6px;"></div>
+</div>
+<div class="checkout-input-group" style="margin-bottom:14px;">
+<label for="custUtrInput">UPI Ref / 12-Digit UTR No. (Optional — For Faster Verification)</label>
+<input type="text" id="custUtrInput" class="checkout-input" placeholder="e.g. 432198765432 (optional after payment)" maxlength="24">
+</div>
+</div>
+<div id="codDetailsBox" class="pay-extra-box" style="display:none;">
+<b style="color:#fff;">✔ Priority COD Dispatch:</b> Our team dispatches fresh vacuum-packed lots within 24 hours. Pay cash or scan rider UPI QR on delivery.
+</div>
+<div id="corpDetailsBox" class="pay-extra-box" style="display:none;">
+<div class="checkout-input-group" style="margin-bottom:8px;">
+<label for="custCompanyGst">Company Name / GSTIN (Optional)</label>
+<input type="text" id="custCompanyGst" class="checkout-input" placeholder="e.g. Maxima Engineering Corp / 08ABCDE1234F1Z5">
+</div>
+<div>Our Corporate Desk (+91 94608 12233) shares formal GST Proforma Invoice &amp; NEFT/UPI link right away.</div>
 </div>
 <div style="display:flex;gap:10px;">
 <button type="button" class="button-039" data-theme="dark" style="flex:1;padding:12px;" onclick="window.DFF.backToStep1()">
 <span>← Back</span>
 </button>
 <button type="button" class="button-039" style="flex:2;padding:14px;" id="confirmPayBtn" onclick="window.DFF.completePayment()">
-<span id="confirmPayBtnText">I Have Paid via UPI ⚡</span>
+<span id="confirmPayBtnText">I Have Paid — Complete Order ⚡</span>
 </button>
 </div>
 </div>
 <div id="checkoutStep3" style="display:none;text-align:center;">
-<div style="font-size:3.6rem;line-height:1;margin-bottom:12px;">🎉</div>
-<h3 style="font-family:var(--font-serif);font-size:2rem;color:var(--ac);margin-bottom:6px;">Order Confirmed!</h3>
-<p style="font-size:0.9rem;color:var(--cream-dim);margin-bottom:18px;">
-Thank you, <span id="confirmedCustName" style="color:#fff;font-weight:700;">Customer</span>! Your fresh dry fruits are booked.
+<div style="font-size:3.4rem;line-height:1;margin-bottom:10px;">🎉</div>
+<h3 style="font-family:var(--font-serif);font-size:1.95rem;color:var(--ac);margin-bottom:6px;">Order Confirmed!</h3>
+<p style="font-size:0.9rem;color:var(--cream-dim);margin-bottom:14px;">
+Thank you, <span id="confirmedCustName" style="color:#fff;font-weight:700;">Customer</span>! Fresh dry fruits booked for <b id="confirmedCustPhone" style="color:var(--ac);">+91</b>.
 </p>
-<div style="background:var(--dark-card);border:1px solid rgba(229,196,131,0.25);border-radius:18px;padding:16px;text-align:left;margin-bottom:20px;font-family:var(--font-mono);font-size:0.85rem;">
+<div class="thankyou-preview-card" id="thankYouPreviewBox">
+<div style="font-weight:800;color:#4ADE80;margin-bottom:4px;">📩 Thank You Message Prepared for Customer Phone:</div>
+<div id="thankYouMsgText"></div>
+</div>
+<div style="background:var(--dark-card);border:1px solid rgba(229,196,131,0.25);border-radius:18px;padding:14px 16px;text-align:left;margin-bottom:16px;font-family:var(--font-mono);font-size:0.83rem;">
 <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
 <span style="color:var(--cream-dim);">Order ID:</span>
 <b style="color:var(--ac);" id="confirmedOrderId">DFF-2026-9842</b>
@@ -967,14 +1027,17 @@ Thank you, <span id="confirmedCustName" style="color:#fff;font-weight:700;">Cust
 <b style="color:#fff;">3 - 5 Working Days</b>
 </div>
 </div>
-<div style="display:flex;flex-direction:column;gap:10px;">
-<button type="button" class="button-039" style="width:100%;padding:14px;background:#25D366;border-color:#128C7E;color:#fff;" onclick="window.DFF.sendOrderToWhatsApp()">
-<span>Send Receipt to WhatsApp 📲</span>
+<div style="display:flex;flex-direction:column;gap:9px;">
+<button type="button" class="button-039" style="width:100%;padding:13px;background:#25D366;border-color:#128C7E;color:#fff;" id="sendCustomerThankYouBtn" onclick="window.DFF.sendThankYouToCustomer()">
+<span>💬 Send Thank You Msg to Customer No.</span>
+</button>
+<button type="button" class="button-039" style="width:100%;padding:12px;background:#128C7E;border-color:#075E54;color:#fff;" onclick="window.DFF.sendOrderToWhatsApp()">
+<span>📲 Send Order Copy to DFF Store (+91 94608 12233)</span>
 </button>
 <button type="button" class="button-039" style="width:100%;padding:12px;background:#0E1B2E;color:#fff;" onclick="window.DFF.downloadReceiptPDF()">
 <span>🖨️ Download / Print Receipt (PDF)</span>
 </button>
-<button type="button" class="button-039" data-theme="dark" style="width:100%;padding:12px;" onclick="window.DFF.viewReceiptFromOrder()">
+<button type="button" class="button-039" data-theme="dark" style="width:100%;padding:11px;" onclick="window.DFF.viewReceiptFromOrder()">
 <span>📸 View 78mm Thermal Bill</span>
 </button>
 <button type="button" class="button-039" data-theme="link" style="color:var(--cream-dim);" onclick="window.DFF.closeCheckoutModal()">
