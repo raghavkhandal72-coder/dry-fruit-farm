@@ -1523,9 +1523,9 @@
     if (corpBox) corpBox.style.display = mode === 'CORPORATE' ? 'block' : 'none';
 
     if (btnText) {
-      if (mode === 'UPI') btnText.textContent = 'I Have Paid — Complete Order ⚡';
-      else if (mode === 'COD') btnText.textContent = 'Confirm Order (Cash / UPI on Delivery) 💵';
-      else btnText.textContent = 'Request GST Invoice & Confirm 🏢';
+      if (mode === 'UPI') btnText.textContent = 'Verify & Complete Order';
+      else if (mode === 'COD') btnText.textContent = 'Confirm Cash / UPI on Delivery';
+      else btnText.textContent = 'Request GST Invoice & Confirm';
     }
 
     if (shouldScroll && mode === 'UPI' && upiBox) {
