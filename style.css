@@ -921,7 +921,12 @@ body.lang-hi .hero__title {
 
 .ufo__bag {
   position: absolute;
-  height: 90%;
+  width: clamp(210px, 28vw, 360px);
+  height: clamp(210px, 28vw, 360px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: all 0.5s var(--ease);
   opacity: 0;
@@ -935,13 +940,13 @@ body.lang-hi .hero__title {
   z-index: 10;
 }
 .ufo__bag.is-prev {
-  opacity: 0.35;
+  opacity: 0.38;
   transform: scale(0.75) translateX(-260px) translateY(20px);
   pointer-events: auto;
   z-index: 2;
 }
 .ufo__bag.is-next {
-  opacity: 0.35;
+  opacity: 0.38;
   transform: scale(0.75) translateX(260px) translateY(20px);
   pointer-events: auto;
   z-index: 2;
@@ -949,15 +954,15 @@ body.lang-hi .hero__title {
 
 .ufo__bag img {
   height: 100%;
-  width: auto;
+  width: 100%;
   object-fit: contain;
   filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.7));
 }
 
 .ufo__pricetag {
   position: absolute;
-  bottom: 20px;
-  right: -20px;
+  bottom: 14px;
+  right: 4px;
 }
 .ufo__pricetag-pill {
   background: var(--cream);
@@ -978,6 +983,10 @@ body.lang-hi .hero__title {
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--brown);
+}
+@media (max-width: 767px) {
+  .ufo__bag.is-prev { transform: scale(0.7) translateX(-145px) translateY(20px); }
+  .ufo__bag.is-next { transform: scale(0.7) translateX(145px) translateY(20px); }
 }
 
 .arrow-btn {
