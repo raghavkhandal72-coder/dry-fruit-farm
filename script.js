@@ -1287,8 +1287,8 @@
     ['#mobNavHome span', 'होम'],
     ['#mobNavShop span', 'शॉप'],
     ['#mobNavCart span:first-of-type', 'कार्ट'],
-    ['#step2Title', 'भुगतान का तरीका चुनें'],
-    ['#step2Subtitle', '100% सुरक्षित चेकआउट · पहले UPI QR देखें या Paytm / GPay खोलें']
+    ['#step2Title', 'पेमेंट का तरीका चुनें'],
+    ['#step2Subtitle', '256-बिट एन्क्रिप्टेड चेकआउट · UPI, QR, COD व GST बिलिंग']
   ];
 
   const HI_STAT_LABELS = ['खुश ग्राहक', 'भारत भर में स्टोर्स', 'शुद्धता की गारंटी', 'गूगल वेरिफाइड रेटिंग'];
@@ -1408,6 +1408,7 @@
 
   const UPI_MERCHANT_ID = 'dryfruitfarm179351.rzp@rxairtel';
   const SAVED_CUST_KEY = 'dff_saved_cust_v1';
+  const SAVED_ORDERS_KEY = 'dff_order_history_v1';
   let activeUpiParams = '';
   let activeTxnRef = '';
   let prepaidCouponApplied = false;
@@ -1422,13 +1423,21 @@
     pincode: '',
     paymentMode: 'UPI',
     utr: '',
+    companyName: '',
     companyGst: '',
     selectedUpiApp: '',
     couponCode: '',
     discount: 0
   };
 
-  function getPayableAmounts(mode = customerDetails.paymentMode) {
+  function getPayableAmounts(mode = customerDetails.paymentMode, overrideOrder = null) {
+    if (overrideOrder) {
+      return {
+        subtotal: overrideOrder.grossTotal || overrideOrder.subtotal || 0,
+        discount: overrideOrder.discount || 0,
+        finalTotal: overrideOrder.subtotal || 0
+      };
+    }
     const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
     const discount = (prepaidCouponApplied && mode === 'UPI') ? Math.round(subtotal * 0.05) : 0;
     const finalTotal = Math.max(0, subtotal - discount);
@@ -1436,7 +1445,7 @@
   }
 
   function buildUpiQuery(payable, txnRef) {
-    // Standard clean NPCI parameters (avoid un-signed fake mc/tr fields blocked by PhonePe/GPay)
+    // Clean NPCI parameters (avoid unsigned mc/tr values blocked by PhonePe/GPay)
     return `pa=${encodeURIComponent(UPI_MERCHANT_ID)}&pn=${encodeURIComponent('DRY FRUIT FARM')}&am=${payable}&cu=INR&tn=${encodeURIComponent('DFF ' + txnRef)}`;
   }
 
@@ -1474,10 +1483,34 @@
     });
   }
 
-  function refreshPaymentAmountsUI() {
-    const { subtotal, discount, finalTotal } = getPayableAmounts();
-    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  function renderSummaryItems(itemsList) {
+    const listEl = document.getElementById('chkSummaryItemsList');
+    if (!listEl) return;
+    listEl.innerHTML = (itemsList || []).map(item => `
+      <div class="chk-item-row">
+        <img class="chk-item-thumb" src="${escHtml(item.img || 'assets/dff_logo.webp')}" alt="${escHtml(item.name)}" width="38" height="38" onerror="this.onerror=null;this.src='assets/dff_logo.webp';">
+        <div class="chk-item-meta">
+          <div class="chk-item-name">${escHtml(item.name)}</div>
+          <div class="chk-item-pack">${escHtml(item.weight)} × ${item.qty}</div>
+        </div>
+        <div class="chk-item-price">₹${(item.price * item.qty).toLocaleString('en-IN')}</div>
+      </div>
+    `).join('');
+  }
+
+  function refreshPaymentAmountsUI(overrideOrder = null) {
+    const itemsSrc = overrideOrder ? overrideOrder.items : cart;
+    const mode = overrideOrder ? (overrideOrder.customer?.paymentMode || 'UPI') : customerDetails.paymentMode;
+    const { subtotal, discount, finalTotal } = getPayableAmounts(mode, overrideOrder);
+    const totalQty = (itemsSrc || []).reduce((sum, item) => sum + item.qty, 0);
+
+    renderSummaryItems(itemsSrc);
+
+    const checkoutHeaderTotal = document.getElementById('checkoutHeaderTotal');
     const chkSummaryTotal = document.getElementById('chkSummaryTotal');
+    const chkSummaryFinal = document.getElementById('chkSummaryFinal');
+    const chkDiscountRow = document.getElementById('chkDiscountRow');
+    const chkSummaryDiscount = document.getElementById('chkSummaryDiscount');
     const qrAmountDisplay = document.getElementById('qrAmountDisplay');
     const dynamicUpiQr = document.getElementById('dynamicUpiQr');
     const payStripItems = document.getElementById('payStripItems');
@@ -1485,50 +1518,59 @@
     const payStripTotal = document.getElementById('payStripTotal');
     const payDiscountNote = document.getElementById('payDiscountNote');
     const couponBtn = document.getElementById('prepaidCouponBtn');
+    const btnText = document.getElementById('confirmPayBtnText');
 
+    const finalFmt = `₹${finalTotal.toLocaleString('en-IN')}`;
+    if (checkoutHeaderTotal) checkoutHeaderTotal.textContent = finalFmt;
     if (chkSummaryTotal) chkSummaryTotal.textContent = `₹${subtotal.toLocaleString('en-IN')}`;
-    if (qrAmountDisplay) qrAmountDisplay.textContent = `₹${finalTotal.toLocaleString('en-IN')}`;
-    if (payStripItems) payStripItems.textContent = `${totalQty} Pack${totalQty > 1 ? 's' : ''} in Bag`;
-    if (payStripTotal) payStripTotal.textContent = `₹${finalTotal.toLocaleString('en-IN')}`;
+    if (chkSummaryFinal) chkSummaryFinal.textContent = finalFmt;
+    if (qrAmountDisplay) qrAmountDisplay.textContent = finalFmt;
+    if (payStripItems) payStripItems.textContent = `${totalQty} Pack${totalQty === 1 ? '' : 's'} in Bag`;
+    if (payStripTotal) payStripTotal.textContent = finalFmt;
+
     if (payStripShip) {
       payStripShip.textContent = subtotal >= 999
-        ? '✔ Free Express Pan-India Shipping'
-        : `Add ₹${999 - subtotal} more for Free Shipping`;
+        ? 'FREE'
+        : `Free above ₹999 (₹${999 - subtotal} left)`;
+    }
+    if (chkDiscountRow && chkSummaryDiscount) {
+      chkDiscountRow.style.display = discount > 0 ? 'flex' : 'none';
+      chkSummaryDiscount.textContent = `-₹${discount.toLocaleString('en-IN')}`;
     }
     if (payDiscountNote) {
-      if (discount > 0) {
-        payDiscountNote.style.display = 'block';
-        payDiscountNote.textContent = `Saved ₹${discount} (PREPAID5)`;
-      } else {
-        payDiscountNote.style.display = 'none';
-      }
+      payDiscountNote.textContent = discount > 0
+        ? `Saved ₹${discount} with 5% UPI Off`
+        : 'Extra 5% Instant Off on UPI';
     }
     if (couponBtn) {
-      if (prepaidCouponApplied && customerDetails.paymentMode === 'UPI') {
-        couponBtn.classList.add('is-applied');
-        couponBtn.textContent = `PREPAID5 Applied (-₹${discount}) ✕`;
-      } else {
-        couponBtn.classList.remove('is-applied');
-        couponBtn.textContent = 'Apply PREPAID5 (5% UPI Off)';
-      }
+      const activeCoupon = discount > 0 || (prepaidCouponApplied && mode === 'UPI');
+      couponBtn.classList.toggle('is-applied', activeCoupon);
+      couponBtn.textContent = activeCoupon ? `Applied ✓ (-₹${discount})` : 'Apply';
+    }
+    if (btnText && !overrideOrder) {
+      if (mode === 'UPI') btnText.textContent = `Complete UPI Order · ${finalFmt} →`;
+      else if (mode === 'COD') btnText.textContent = `Confirm COD Order · ${finalFmt} →`;
+      else btnText.textContent = `Request GST Proforma · ${finalFmt} →`;
     }
 
-    activeTxnRef = activeTxnRef || `DFF${Date.now().toString().slice(-8)}`;
-    activeUpiParams = buildUpiQuery(finalTotal, activeTxnRef);
-    const upiUri = `upi://pay?${activeUpiParams}`;
+    if (!overrideOrder) {
+      activeTxnRef = activeTxnRef || `DFF${Date.now().toString().slice(-8)}`;
+      activeUpiParams = buildUpiQuery(finalTotal, activeTxnRef);
+      const upiUri = `upi://pay?${activeUpiParams}`;
 
-    if (dynamicUpiQr) {
-      if (!dynamicUpiQr.getAttribute('src') || dynamicUpiQr.getAttribute('src').startsWith('https://api.qrserver.com')) {
-        dynamicUpiQr.src = 'assets/user_upi_qr.png';
+      if (dynamicUpiQr) {
+        if (!dynamicUpiQr.getAttribute('src') || dynamicUpiQr.getAttribute('src').startsWith('https://api.qrserver.com')) {
+          dynamicUpiQr.src = 'assets/user_upi_qr.png';
+        }
+        dynamicUpiQr.dataset.fallback = 'https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@2fa6c0d5e2eba10bdfa0070f93339c2394b04960/assets/user_upi_qr.png';
+        const dynLoader = new Image();
+        dynLoader.onload = () => {
+          if (dynLoader.naturalWidth > 0) dynamicUpiQr.src = dynLoader.src;
+        };
+        dynLoader.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
       }
-      dynamicUpiQr.dataset.fallback = 'https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@2fa6c0d5e2eba10bdfa0070f93339c2394b04960/assets/user_upi_qr.png';
-      const dynLoader = new Image();
-      dynLoader.onload = () => {
-        if (dynLoader.naturalWidth > 0) dynamicUpiQr.src = dynLoader.src;
-      };
-      dynLoader.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
+      syncUpiAppHrefLinks(activeUpiParams);
     }
-    syncUpiAppHrefLinks(activeUpiParams);
   }
 
   function openCheckoutModal() {
@@ -1541,18 +1583,35 @@
     activeTxnRef = `DFF${Date.now().toString().slice(-8)}`;
     prepaidCouponApplied = false;
     customerRating = 0;
+    customerDetails.paymentMode = 'UPI';
+    const upiRadio = document.querySelector('#optUpi input[name="payMethod"]');
+    if (upiRadio) {
+      upiRadio.checked = true;
+      document.querySelectorAll('.payment-option-card').forEach(c => c.classList.remove('selected'));
+      document.getElementById('optUpi')?.classList.add('selected');
+    }
+
+    const summaryCol = document.getElementById('checkoutSummaryCol');
+    if (summaryCol) summaryCol.classList.remove('is-expanded');
+    const toggleIcon = document.getElementById('summaryToggleIcon');
+    if (toggleIcon) toggleIcon.textContent = '▾';
 
     // Pre-fill saved customer shipping details if available
+    let hasSaved = false;
     try {
       const savedCust = JSON.parse(localStorage.getItem(SAVED_CUST_KEY) || 'null');
-      if (savedCust) {
-        if (savedCust.name && !document.getElementById('custName').value) document.getElementById('custName').value = savedCust.name;
-        if (savedCust.phone && !document.getElementById('custPhone').value) document.getElementById('custPhone').value = savedCust.phone;
-        if (savedCust.address && !document.getElementById('custAddress').value) document.getElementById('custAddress').value = savedCust.address;
-        if (savedCust.city && !document.getElementById('custCity').value) document.getElementById('custCity').value = savedCust.city;
-        if (savedCust.pincode && !document.getElementById('custPincode').value) document.getElementById('custPincode').value = savedCust.pincode;
+      if (savedCust && (savedCust.name || savedCust.phone)) {
+        if (savedCust.name) document.getElementById('custName').value = savedCust.name;
+        if (savedCust.phone) document.getElementById('custPhone').value = savedCust.phone;
+        if (savedCust.address) document.getElementById('custAddress').value = savedCust.address;
+        if (savedCust.city) document.getElementById('custCity').value = savedCust.city;
+        if (savedCust.pincode) document.getElementById('custPincode').value = savedCust.pincode;
+        hasSaved = true;
       }
     } catch (e) {}
+
+    const savedBanner = document.getElementById('savedCustBanner');
+    if (savedBanner) savedBanner.style.display = hasSaved ? 'inline-flex' : 'none';
 
     refreshPaymentAmountsUI();
 
@@ -1561,6 +1620,25 @@
 
     showStep(1);
     if (checkoutModal) checkoutModal.classList.add('open');
+  }
+
+  function clearSavedAddress() {
+    try { localStorage.removeItem(SAVED_CUST_KEY); } catch (e) {}
+    ['custName', 'custPhone', 'custAddress', 'custCity', 'custPincode'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    const savedBanner = document.getElementById('savedCustBanner');
+    if (savedBanner) savedBanner.style.display = 'none';
+    showToast('Saved address cleared');
+  }
+
+  function toggleSummaryMobile() {
+    const col = document.getElementById('checkoutSummaryCol');
+    const icon = document.getElementById('summaryToggleIcon');
+    if (!col) return;
+    const expanded = col.classList.toggle('is-expanded');
+    if (icon) icon.textContent = expanded ? '▴' : '▾';
   }
 
   function closeCheckoutModal() {
@@ -1575,14 +1653,21 @@
     const p1 = document.getElementById('pillStep1');
     const p2 = document.getElementById('pillStep2');
     const p3 = document.getElementById('pillStep3');
+    const l1 = document.getElementById('stepLine1');
+    const l2 = document.getElementById('stepLine2');
 
     if (s1) s1.style.display = stepNum === 1 ? 'block' : 'none';
     if (s2) s2.style.display = stepNum === 2 ? 'block' : 'none';
     if (s3) s3.style.display = stepNum === 3 ? 'block' : 'none';
 
-    if (p1) p1.className = `checkout-step-pill ${stepNum >= 1 ? 'active' : ''}`;
-    if (p2) p2.className = `checkout-step-pill ${stepNum >= 2 ? 'active' : ''}`;
-    if (p3) p3.className = `checkout-step-pill ${stepNum >= 3 ? 'active' : ''}`;
+    if (p1) p1.className = `checkout-step-pill ${stepNum > 1 ? 'is-done' : 'active'}`;
+    if (p2) p2.className = `checkout-step-pill ${stepNum > 2 ? 'is-done' : (stepNum === 2 ? 'active' : '')}`;
+    if (p3) p3.className = `checkout-step-pill ${stepNum === 3 ? 'active' : ''}`;
+    if (l1) l1.className = `checkout-step-line ${stepNum > 1 ? 'is-done' : ''}`;
+    if (l2) l2.className = `checkout-step-line ${stepNum > 2 ? 'is-done' : ''}`;
+
+    const mainCol = document.getElementById('checkoutMainCol');
+    if (mainCol) mainCol.scrollTop = 0;
   }
 
   function applyPaymentModeUI(mode, shouldScroll = false) {
@@ -1590,17 +1675,10 @@
     const upiBox = document.getElementById('upiDetailsBox');
     const codBox = document.getElementById('codDetailsBox');
     const corpBox = document.getElementById('corpDetailsBox');
-    const btnText = document.getElementById('confirmPayBtnText');
 
     if (upiBox) upiBox.style.display = mode === 'UPI' ? 'block' : 'none';
     if (codBox) codBox.style.display = mode === 'COD' ? 'block' : 'none';
     if (corpBox) corpBox.style.display = mode === 'CORPORATE' ? 'block' : 'none';
-
-    if (btnText) {
-      if (mode === 'UPI') btnText.textContent = 'Verify & Complete Order';
-      else if (mode === 'COD') btnText.textContent = 'Confirm Cash / UPI on Delivery';
-      else btnText.textContent = 'Request GST Invoice & Confirm';
-    }
 
     refreshPaymentAmountsUI();
 
@@ -1610,8 +1688,11 @@
   }
 
   function togglePrepaidCoupon() {
+    if (currentOrder && document.getElementById('checkoutStep3')?.style.display === 'block') {
+      showToast('Coupon cannot be changed after order placement');
+      return;
+    }
     if (customerDetails.paymentMode !== 'UPI') {
-      // Switch to UPI automatically when user taps 5% Prepaid UPI offer
       const upiRadio = document.querySelector('#optUpi input');
       if (upiRadio) {
         upiRadio.checked = true;
@@ -1655,8 +1736,6 @@
 
     showStep(2);
     applyPaymentModeUI(customerDetails.paymentMode || 'UPI', false);
-    const box = document.getElementById('checkoutBox');
-    if (box) box.scrollTop = 0;
   }
 
   function backToStep1() {
@@ -1693,7 +1772,7 @@
     ctx.fillText('DRY FRUIT FARM', 180, 38);
     ctx.fillStyle = '#FAF7F2';
     ctx.font = '12px monospace';
-    ctx.fillText(`SCAN OR UPLOAD IN PHONEPE / GPAY / PAYTM`, 180, 60);
+    ctx.fillText('SCAN OR UPLOAD IN PHONEPE / GPAY / PAYTM', 180, 60);
 
     const finishDownload = (qrSourceImg) => {
       if (qrSourceImg) {
@@ -1728,7 +1807,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(UPI_MERCHANT_ID).catch(() => {});
     }
-    showToast('⬇ QR Saved! Open PhonePe/GPay → Scan QR → Gallery se select karein');
+    showToast('⬇ QR Saved! Open PhonePe/GPay → Scan QR → Upload from Gallery');
   }
 
   function launchUpiApp(appKey, ev) {
@@ -1749,12 +1828,11 @@
     }
 
     if (isMobile) {
-      // Refresh href immediately with latest amount + platform-specific Android intent / iOS scheme
       const el = ev && ev.currentTarget ? ev.currentTarget : null;
       if (el) el.href = getAppSchemeUrl(appKey, activeUpiParams);
       if (statusEl) {
         statusEl.style.display = 'block';
-        statusEl.textContent = `Opening ${appName}... If app blocks direct web intent, tap "Save QR" & scan from PhonePe Gallery.`;
+        statusEl.textContent = `Opening ${appName}... If your device blocks direct intent, tap "Save QR PNG" & upload from Gallery inside ${appName}.`;
       }
       showToast(`Launching ${appName}...`);
       return true;
@@ -1762,14 +1840,13 @@
       if (ev) ev.preventDefault();
       if (statusEl) {
         statusEl.style.display = 'block';
-        statusEl.textContent = `On PC: Scan the QR code on the left in ${appName} (or click "Save QR" & send to phone). UPI ID copied!`;
+        statusEl.textContent = `Desktop mode: Scan the QR code on the left with ${appName} on your phone (UPI ID copied).`;
       }
-      showToast(`Scan QR with ${appName} on phone (UPI ID copied)`);
+      showToast(`Scan QR with ${appName} on your phone (UPI ID copied)`);
       return false;
     }
   }
 
-  // Payment Option selection (shows QR first for UPI, info for COD/Corporate)
   document.querySelectorAll('input[name="payMethod"]').forEach(radio => {
     radio.addEventListener('change', (e) => {
       document.querySelectorAll('.payment-option-card').forEach(c => c.classList.remove('selected'));
@@ -1787,35 +1864,26 @@
     const promptEl = document.getElementById('ratePromptText');
     if (promptEl) {
       promptEl.textContent = stars >= 4
-        ? `Thank you for ${stars}★ rating!`
-        : `Thank you for ${stars}★ feedback — we’ll improve!`;
+        ? `Thank you for your ${stars}★ feedback!`
+        : `Thank you for rating ${stars}★ — we’ll keep improving!`;
     }
     showToast(`⭐ Thank you for your ${stars}/5 feedback!`);
   }
 
-  function buildCustomerThankYouText(ord) {
-    const cleanItems = ord.items.map(it => `${it.name} (${it.weight}) x${it.qty}`).join(', ');
-    const payLabel = ord.customer.paymentMode === 'UPI'
-      ? `UPI Confirmed${ord.customer.utr ? ' · Ref: ' + ord.customer.utr : ''}`
-      : (ord.customer.paymentMode === 'CORPORATE' ? 'Corporate GST Request' : 'Cash / UPI on Delivery');
-    const discLine = ord.discount > 0 ? `\n🏷️ Prepaid Discount (${ord.couponCode}): -₹${ord.discount}` : '';
-    const rateLine = customerRating > 0 ? `\n⭐ Your Rating: ${customerRating}/5 — Thank you!` : '';
-    if (currentLang === 'hi') {
-      return `नमस्ते ${ord.customer.name} जी 🙏\n\nDry Fruit Farm से ऑर्डर करने के लिए बहुत-बहुत धन्यवाद! आपका ऑर्डर (${ord.orderId}) कन्फर्म हो गया है।\n\n🛍️ आइटम्स: ${cleanItems}${discLine}\n💰 कुल राशि: ₹${ord.subtotal.toLocaleString('en-IN')} (${payLabel})\n📍 डिलीवरी पता: ${ord.customer.address}, ${ord.customer.city} - ${ord.customer.pincode}\n🚚 अनुमानित डिलीवरी: 3–5 कार्य दिवस${rateLine}\n\nकैसा रहा आपका अनुभव? कृपया रिप्लाई में बताएं या कॉल करें: +91 94608 12233\n🌾 Eat Natural • Live Healthy`;
-    }
-    return `Namaste ${ord.customer.name} ji 🙏\n\nThank you so much for shopping with Dry Fruit Farm! Your order (${ord.orderId}) is confirmed.\n\n🛍️ Items: ${cleanItems}${discLine}\n💰 Total Paid/Payable: ₹${ord.subtotal.toLocaleString('en-IN')} (${payLabel})\n📍 Delivery To: ${ord.customer.address}, ${ord.customer.city} - ${ord.customer.pincode}\n🚚 Priority Dispatch: 3–5 Working Days${rateLine}\n\nHow was your experience? Feel free to reply here or call +91 94608 12233.\n🌾 Eat Natural • Live Healthy`;
-  }
-
   function completePayment() {
     const btn = document.getElementById('confirmPayBtn');
+    const btnText = document.getElementById('confirmPayBtnText');
+    const prevLabel = btnText ? btnText.textContent : '';
     if (btn) btn.disabled = true;
-    showToast('Confirming order & preparing thank-you message...');
+    if (btnText) btnText.textContent = 'Processing & Confirming...';
 
     customerDetails.utr = document.getElementById('custUtrInput')?.value.trim() || '';
+    customerDetails.companyName = document.getElementById('custCompanyName')?.value.trim() || '';
     customerDetails.companyGst = document.getElementById('custCompanyGst')?.value.trim() || '';
 
     setTimeout(() => {
       if (btn) btn.disabled = false;
+      if (btnText) btnText.textContent = prevLabel || 'Verify & Place Order';
 
       const { subtotal: grossTotal, discount, finalTotal } = getPayableAmounts();
       const couponCode = discount > 0 ? 'PREPAID5' : '';
@@ -1835,26 +1903,41 @@
         subtotal: finalTotal
       };
 
+      try {
+        const hist = JSON.parse(localStorage.getItem(SAVED_ORDERS_KEY) || '[]');
+        hist.unshift({
+          orderId,
+          date: currentOrder.date.toISOString(),
+          total: finalTotal,
+          paymentMode: customerDetails.paymentMode,
+          itemsCount: currentOrder.items.length
+        });
+        localStorage.setItem(SAVED_ORDERS_KEY, JSON.stringify(hist.slice(0, 10)));
+      } catch (e) {}
+
       const confirmedCustName = document.getElementById('confirmedCustName');
       const confirmedCustPhone = document.getElementById('confirmedCustPhone');
+      const confirmedAddressLine = document.getElementById('confirmedAddressLine');
       const confirmedOrderId = document.getElementById('confirmedOrderId');
       const confirmedPaymentStatus = document.getElementById('confirmedPaymentStatus');
       const confirmedTotal = document.getElementById('confirmedTotal');
-      const thankYouMsgText = document.getElementById('thankYouMsgText');
-      const sendCustBtn = document.getElementById('sendCustomerThankYouBtn');
+      const notifyStatusNote = document.getElementById('notifyStatusNote');
 
       if (confirmedCustName) confirmedCustName.textContent = customerDetails.name;
       if (confirmedCustPhone) confirmedCustPhone.textContent = `+91 ${customerDetails.phone}`;
+      if (confirmedAddressLine) {
+        confirmedAddressLine.textContent = `${customerDetails.address}, ${customerDetails.city} - ${customerDetails.pincode}`;
+      }
       if (confirmedOrderId) confirmedOrderId.textContent = orderId;
       if (confirmedPaymentStatus) {
         if (customerDetails.paymentMode === 'UPI') {
           confirmedPaymentStatus.textContent = customerDetails.utr
             ? `PAID (UPI · Ref ${customerDetails.utr})`
-            : `PAID (UPI${customerDetails.selectedUpiApp ? ' via ' + customerDetails.selectedUpiApp : ' Confirmed'})`;
+            : `PAID (UPI${customerDetails.selectedUpiApp ? ' · ' + customerDetails.selectedUpiApp : ' Confirmed'})`;
         } else if (customerDetails.paymentMode === 'CORPORATE') {
-          confirmedPaymentStatus.textContent = 'CORPORATE GST INVOICE REQUESTED';
+          confirmedPaymentStatus.textContent = 'CORPORATE GST PROFORMA REQUESTED';
         } else {
-          confirmedPaymentStatus.textContent = 'PENDING (Cash / UPI on Delivery)';
+          confirmedPaymentStatus.textContent = 'CASH / UPI ON DELIVERY';
         }
       }
       if (confirmedTotal) {
@@ -1862,50 +1945,38 @@
           ? `₹${finalTotal.toLocaleString('en-IN')} (Saved ₹${discount})`
           : `₹${finalTotal.toLocaleString('en-IN')}`;
       }
-      if (thankYouMsgText) {
-        thankYouMsgText.textContent = currentLang === 'hi'
-          ? `धन्यवाद ${customerDetails.name} जी! ऑर्डर ${orderId} (₹${finalTotal.toLocaleString('en-IN')}) कन्फर्म हो गया — अपडेट्स +91 ${customerDetails.phone} पर भेजें।`
-          : `Thank you ${customerDetails.name} ji! Order ${orderId} (₹${finalTotal.toLocaleString('en-IN')}) confirmed — dispatch updates to +91 ${customerDetails.phone}.`;
+      if (notifyStatusNote) {
+        notifyStatusNote.textContent = currentLang === 'hi'
+          ? `ऑर्डर (${orderId}) सेव हो गया है। डिस्पैच सहायता: +91 94608 12233`
+          : `Order ${orderId} saved cleanly on this device. Express Dispatch Desk: +91 94608 12233.`;
       }
-      if (sendCustBtn) {
-        sendCustBtn.innerHTML = currentLang === 'hi'
-          ? `<span>ग्राहक के नंबर (+91 ${customerDetails.phone}) पर थैंक-यू मैसेज भेजें</span>`
-          : `<span>Send Thank You Msg to +91 ${customerDetails.phone}</span>`;
-      }
+
       document.querySelectorAll('#rateStarsWrap .rate-star-btn').forEach(b => b.classList.remove('is-active'));
       const rp = document.getElementById('ratePromptText');
-      if (rp) rp.textContent = 'How was your experience?';
+      if (rp) rp.textContent = 'Rate your checkout experience:';
 
-      if (window.DFF_WA_WEBHOOK) {
+      const notifyHook = window.DFF_NOTIFY_WEBHOOK || window.DFF_WA_WEBHOOK;
+      if (notifyHook) {
         try {
-          fetch(window.DFF_WA_WEBHOOK, {
+          fetch(notifyHook, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ order: currentOrder, message: buildCustomerThankYouText(currentOrder) })
+            body: JSON.stringify({ order: currentOrder })
+          }).then(res => {
+            if (res && res.ok && notifyStatusNote) {
+              notifyStatusNote.textContent = `✓ Confirmation SMS/WhatsApp triggered for +91 ${customerDetails.phone}.`;
+            }
           }).catch(() => {});
         } catch (e) {}
       }
 
       cart = [];
       saveCart();
+      refreshPaymentAmountsUI(currentOrder);
 
       showStep(3);
-      showToast(`Order Confirmed! Thank you, ${customerDetails.name}!`);
+      showToast(`Order ${orderId} Confirmed! Thank you, ${customerDetails.name}!`);
     }, 650);
-  }
-
-  function sendThankYouToCustomer() {
-    if (!currentOrder) {
-      showToast('No completed order found.');
-      return;
-    }
-    const digits = (currentOrder.customer.phone || '').replace(/\D/g, '').slice(-10);
-    if (digits.length !== 10) {
-      showToast('Valid 10-digit customer phone number required.');
-      return;
-    }
-    const msg = buildCustomerThankYouText(currentOrder);
-    window.open(`https://wa.me/91${digits}?text=${encodeURIComponent(msg)}`, '_blank');
   }
 
   function sendOrderToWhatsApp() {
@@ -1921,6 +1992,7 @@
       subtotal: cart.reduce((sum, item) => sum + (item.price * item.qty), 0)
     };
 
+    const corpMeta = [ord.customer.companyName, ord.customer.companyGst ? `GSTIN: ${ord.customer.companyGst}` : ''].filter(Boolean).join(' | ');
     let msg = '╔════════════════════════════════════╗\n';
     msg += '   🌾 DRY FRUIT FARM (DFF) ORDER\n';
     msg += '     EAT NATURAL • LIVE HEALTHY\n';
@@ -1928,14 +2000,17 @@
     msg += `ORDER ID: ${ord.orderId}\n`;
     msg += `CUSTOMER: ${ord.customer.name || 'Valued Customer'} (${ord.customer.phone || 'N/A'})\n`;
     msg += `ADDRESS: ${ord.customer.address || 'N/A'}, ${ord.customer.city || ''} - ${ord.customer.pincode || ''}\n`;
-    msg += `PAYMENT: ${ord.customer.paymentMode}${ord.customer.selectedUpiApp ? ' (' + ord.customer.selectedUpiApp + ')' : ''}${ord.customer.utr ? ' | UTR: ' + ord.customer.utr : ''}${ord.customer.companyGst ? ' | GST/Co: ' + ord.customer.companyGst : ''}\n\n`;
+    msg += `PAYMENT: ${ord.customer.paymentMode}${ord.customer.selectedUpiApp ? ' (' + ord.customer.selectedUpiApp + ')' : ''}${ord.customer.utr ? ' | UTR: ' + ord.customer.utr : ''}${corpMeta ? ' | ' + corpMeta : ''}\n\n`;
     msg += 'ITEMS IN ORDER:\n';
     ord.items.forEach((it, idx) => {
       msg += `${idx + 1}. ${it.name} [${it.weight}] × ${it.qty} = ₹${it.price * it.qty}\n`;
     });
+    if (ord.discount > 0) {
+      msg += `\nPREPAID5 (5% UPI OFF): -₹${ord.discount.toLocaleString('en-IN')}\n`;
+    }
     msg += `\n────────────────────────────────────\n`;
     msg += `TOTAL AMOUNT: ₹${ord.subtotal.toLocaleString('en-IN')} INR\n\n`;
-    msg += `Kindly confirm shipping and priority tracking details. Thank you!`;
+    msg += `Kindly share priority dispatch & tracking details. Thank you!`;
 
     const waUrl = 'https://wa.me/919460812233?text=' + encodeURIComponent(msg);
     window.open(waUrl, '_blank');
@@ -2092,6 +2167,8 @@
     },
     openCheckoutModal,
     closeCheckoutModal,
+    clearSavedAddress,
+    toggleSummaryMobile,
     goToPayment,
     backToStep1,
     completePayment,
@@ -2100,7 +2177,6 @@
     togglePrepaidCoupon,
     rateCheckout,
     launchUpiApp,
-    sendThankYouToCustomer,
     sendOrderToWhatsApp,
     viewReceiptFromOrder,
     downloadReceiptPDF,
