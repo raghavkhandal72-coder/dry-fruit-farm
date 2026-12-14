@@ -1046,6 +1046,8 @@
     return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  let currentLang = 'en';
+
   function escAttr(str) {
     return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   }
@@ -1138,7 +1140,7 @@
           </div>
 
           <button type="button" class="button-039" style="width:100%;font-size:1.1rem;padding:12px 16px;" onclick="window.DFF.addFromCatalog('${escAttr(p.id)}')">
-            <span>+ Add To Cart</span>
+            <span>${currentLang === 'hi' ? '+ कार्ट में जोड़ें' : '+ Add To Cart'}</span>
           </button>
         </div>
       `;
@@ -1232,27 +1234,139 @@
     });
   }
 
-  /* Language Switcher (EN / हिंदी) */
-  let currentLang = 'en';
+  /* Full-Site Live Language Switcher (English ⇄ हिंदी) */
   const langToggleBtn = document.getElementById('langToggleBtn');
   const currentLangLabel = document.getElementById('currentLangLabel');
 
-  if (langToggleBtn) {
-    langToggleBtn.addEventListener('click', () => {
-      currentLang = currentLang === 'en' ? 'hi' : 'en';
-      if (currentLangLabel) currentLangLabel.textContent = currentLang === 'en' ? 'हिं / EN' : 'EN / हिं';
-      
-      // Update key text
-      const heroTitle = document.querySelector('.hero__trio-title');
-      if (heroTitle) {
-        if (currentLang === 'hi') {
-          showToast('भाषा: हिंदी चुनी गई (Pure Natural Dry Fruits)');
-        } else {
-          showToast('Language: English selected');
-        }
+  const HI_SELECTOR_MAP = [
+    ['.hero__eyebrow', 'स्थापना 2010 · विश्व के सर्वश्रेष्ठ बागानों से सीधे'],
+    ['.hero__title', '<span class="hero__title-script">अब ख़त्म…</span><br>मिलावटी मेवों का दौर।', true],
+    ['.hero__text', 'हाथ से चुने गए प्रीमियम अखरोट, बादाम, काजू, किशमिश, सीड्स, बेरीज़ और लग्ज़री फेस्टिव हैम्पर्स। वैक्यूम-सील ताज़गी और लैब-टेस्टेड शुद्धता के साथ सीधे आपके घर तक।'],
+    ['.hero__ctas a[href="#shop"] span', 'प्रीमियम रेंज खरीदें'],
+    ['.hero__ctas a[href="#gifting"] span', 'कॉर्पोरेट गिफ्टिंग →'],
+    ['.hero__trio-tab[data-trio="0"]', 'बादाम व नट्स (₹270+)'],
+    ['.hero__trio-tab[data-trio="1"]', 'सुपर सीड्स (₹149+)'],
+    ['.hero__trio-tab[data-trio="2"]', 'फेस्टिव हैम्पर्स (₹2,299)'],
+    ['#reviews .section-label', 'ग्राहकों के अनुभव'],
+    ['#reviews .section-title', 'परखा और सराहा गया'],
+    ['#reviews .shell p', 'भारत भर के 1,00,000+ संतुष्ट परिवार Dry Fruit Farm को 4.8 / 5 स्टार रेटिंग देते हैं।'],
+    ['.rvm__note', 'और 1,00,000+ से अधिक ग्राहक यही कहते हैं'],
+    ['#values .section-label', 'Dry Fruit Farm ही क्यों चुनें'],
+    ['#values .section-title', 'हमारी ख़ास पहचान'],
+    ['#benefits .section-label', 'सेहत और ऊर्जा'],
+    ['#benefits .section-title', 'रोज़ाना ड्राई फ्रूट्स के फ़ायदे'],
+    ['#superfoods .section-title', 'सेहत और स्फूर्ति का असली ईंधन'],
+    ['#ufoAddBtn span', '+ बैग में जोड़ें'],
+    ['#gifting h2', 'लग्ज़री गिफ्ट बॉक्स और कॉर्पोरेट हैम्पर्स'],
+    ['#gifting p', 'शादी, त्योहार और कॉर्पोरेट अवसरों को बनाएं यादगार — कस्टम लकड़ी के बॉक्स, जार हैम्पर्स और प्रीमियम ड्राई फ्रूट पैक के साथ।'],
+    ['#gifting button span', 'लग्ज़री हैम्पर ऑर्डर करें (₹2,299)'],
+    ['#shop .section-label', 'शुद्ध फार्म स्टोर'],
+    ['#shop .section-title', 'पूरा कैटलॉग देखें'],
+    ['#shop .shell > div:first-child p', 'ताज़ा पैक किए गए लैब-टेस्टेड नट्स, ड्राई फ्रूट्स, सीड्स, बेरीज़, गिफ्ट हैम्पर्स व कॉम्बो किट। अपनी मनपसंद पैक साइज़ चुनें।'],
+    ['.shop-filter-btn[data-filter="all"]', 'सभी प्रोडक्ट्स (48)'],
+    ['.shop-filter-btn[data-filter="nuts"]', 'मेवे / नट्स (12)'],
+    ['.shop-filter-btn[data-filter="dryfruits"]', 'ड्राई फ्रूट्स (2)'],
+    ['.shop-filter-btn[data-filter="seeds"]', 'सुपर सीड्स (7)'],
+    ['.shop-filter-btn[data-filter="berries"]', 'बेरीज़ (2)'],
+    ['.shop-filter-btn[data-filter="hampers"]', 'गिफ्ट हैम्पर्स (15)'],
+    ['.shop-filter-btn[data-filter="combos"]', 'कॉम्बो किट्स (10)'],
+    ['#story .section-label', 'हमारी विरासत'],
+    ['#story .section-title', 'सीधे बागानों से। पूरी देखभाल के साथ।'],
+    ['#stores .section-label', 'हमारे आउटलेट्स पर पधारें'],
+    ['#stores .section-title', 'राजस्थान भर में हमारे एक्सपीरियंस स्टोर्स'],
+    ['.store-filter-btn[data-store-city="all"]', 'सभी स्टोर्स (6)'],
+    ['.store-filter-btn[data-store-city="jaipur"]', 'जयपुर (4)'],
+    ['.store-filter-btn[data-store-city="jodhpur"]', 'जोधपुर (2)'],
+    ['#instagram .section-title', 'इंस्टाग्राम पर जुड़ें'],
+    ['#instagram a.button-039 span', 'इंस्टाग्राम पर फॉलो करें 📸'],
+    ['.footer-payments__label', 'हम स्वीकार करते हैं'],
+    ['.cart-drawer__header h3', 'आपका न्यूट्रिशन बैग'],
+    ['#checkoutBtn span', 'सुरक्षित चेकआउट करें →'],
+    ['#waOrderBtn span', 'WhatsApp से ऑर्डर करें 📲'],
+    ['#receiptBtn span', 'रसीद प्रिंट / सेव करें 🧾'],
+    ['#mobNavHome span', 'होम'],
+    ['#mobNavShop span', 'शॉप'],
+    ['#mobNavCart span:first-of-type', 'कार्ट']
+  ];
+
+  const HI_STAT_LABELS = ['खुश ग्राहक', 'भारत भर में स्टोर्स', 'शुद्धता की गारंटी', 'गूगल वेरिफाइड रेटिंग'];
+  const HI_NAV_LABELS = ['होम', 'ड्राई फ्रूट्स खरीदें', 'सुपरफूड शोकेस', 'हमारी ख़ासियत', 'लग्ज़री गिफ्ट हैम्पर्स', 'फार्म की कहानी', 'ग्राहक रिव्यू', 'रिटेल स्टोर्स'];
+  const HI_HERO_CHIPS = [
+    '<span class="chip__dot" style="background:#823513"></span>100% प्रमाणित प्राकृतिक',
+    'ताज़ा 2026 फसल',
+    'FSSAI एवं लैब टेस्टेड'
+  ];
+
+  function cacheOrig(el, isHtml) {
+    if (!el) return;
+    if (isHtml && el.dataset.origHtml === undefined) el.dataset.origHtml = el.innerHTML;
+    if (!isHtml && el.dataset.origText === undefined) el.dataset.origText = el.textContent;
+  }
+
+  function applyLanguage(lang, silent = false) {
+    currentLang = lang;
+    const isHi = lang === 'hi';
+    document.body.classList.toggle('lang-hi', isHi);
+    document.documentElement.lang = isHi ? 'hi' : 'en';
+    if (currentLangLabel) currentLangLabel.textContent = isHi ? 'EN / हिं' : 'हिं / EN';
+    if (langToggleBtn) langToggleBtn.classList.toggle('is-hindi-active', isHi);
+
+    HI_SELECTOR_MAP.forEach(([sel, hiVal, isHtml]) => {
+      const el = document.querySelector(sel);
+      if (!el) return;
+      cacheOrig(el, !!isHtml);
+      if (isHi) {
+        if (isHtml) el.innerHTML = hiVal;
+        else el.textContent = hiVal;
+      } else {
+        if (isHtml) el.innerHTML = el.dataset.origHtml;
+        else el.textContent = el.dataset.origText;
       }
     });
+
+    document.querySelectorAll('.hero__chips .chip').forEach((chip, i) => {
+      cacheOrig(chip, true);
+      if (isHi && HI_HERO_CHIPS[i]) chip.innerHTML = HI_HERO_CHIPS[i];
+      else chip.innerHTML = chip.dataset.origHtml;
+    });
+
+    document.querySelectorAll('.stats-grid .stat-label').forEach((lbl, i) => {
+      cacheOrig(lbl, false);
+      if (isHi && HI_STAT_LABELS[i]) lbl.textContent = HI_STAT_LABELS[i];
+      else lbl.textContent = lbl.dataset.origText;
+    });
+
+    document.querySelectorAll('.underlay-nav__link-label').forEach((lbl, i) => {
+      cacheOrig(lbl, false);
+      if (isHi && HI_NAV_LABELS[i]) lbl.textContent = HI_NAV_LABELS[i];
+      else lbl.textContent = lbl.dataset.origText;
+    });
+
+    if (catalogSearchInput) {
+      if (catalogSearchInput.dataset.origPh === undefined) catalogSearchInput.dataset.origPh = catalogSearchInput.placeholder;
+      catalogSearchInput.placeholder = isHi ? 'बादाम, काजू, पिस्ता, हैम्पर खोजें...' : catalogSearchInput.dataset.origPh;
+    }
+
+    const activeFilterBtn = document.querySelector('.shop-filter-btn.active');
+    renderProducts(activeFilterBtn ? (activeFilterBtn.getAttribute('data-filter') || 'all') : 'all', currentSearchQuery);
+
+    try { localStorage.setItem('dff_lang', lang); } catch (e) {}
+    if (!silent) {
+      showToast(isHi ? '🌐 भाषा: हिंदी सक्रिय की गई (Dry Fruit Farm)' : '🌐 Language: English active');
+    }
   }
+
+  if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+      applyLanguage(currentLang === 'en' ? 'hi' : 'en');
+    });
+  }
+
+  try {
+    if (localStorage.getItem('dff_lang') === 'hi') {
+      applyLanguage('hi', true);
+    }
+  } catch (e) {}
 
   /* --------------------------------------------------------------------------
      8. REVIEWS MARQUEE DUPLICATION FOR INFINITE LOOP
@@ -1659,6 +1773,7 @@
   (function initAlmondPourScroll() {
     const hero = document.getElementById('hero');
     const packet = document.getElementById('heroPourPacket');
+    const spoutAnchor = document.getElementById('almondSpoutAnchor');
     const cascade = document.getElementById('almondCascade');
     if (!hero || !packet || !cascade) return;
 
@@ -1672,28 +1787,34 @@
 
     const particles = [];
     const specs = [
-      { delay: 0.00, vx: -58,  vy: 390, rot0: -25, rot1: 260, size: 42 },
-      { delay: 0.02, vx: -135, vy: 430, rot0: 15,  rot1: -300, size: 45 },
-      { delay: 0.04, vx: -18,  vy: 410, rot0: 45,  rot1: 350, size: 38 },
-      { delay: 0.06, vx: -195, vy: 470, rot0: -45, rot1: 280, size: 43 },
-      { delay: 0.08, vx: -92,  vy: 500, rot0: 80,  rot1: -260, size: 40 },
-      { delay: 0.10, vx: 22,   vy: 440, rot0: -10, rot1: 380, size: 36 },
-      { delay: 0.12, vx: -162, vy: 530, rot0: 60,  rot1: -340, size: 43 },
-      { delay: 0.14, vx: -46,  vy: 560, rot0: -70, rot1: 320, size: 41 },
-      { delay: 0.16, vx: -220, vy: 510, rot0: 20,  rot1: -290, size: 39 },
-      { delay: 0.18, vx: -118, vy: 590, rot0: -35, rot1: 390, size: 46 },
-      { delay: 0.20, vx: -8,   vy: 550, rot0: 95,  rot1: -330, size: 39 },
-      { delay: 0.22, vx: -178, vy: 610, rot0: -50, rot1: 280, size: 42 },
-      { delay: 0.24, vx: -82,  vy: 640, rot0: 30,  rot1: -410, size: 38 },
-      { delay: 0.26, vx: -242, vy: 580, rot0: -85, rot1: 340, size: 37 },
-      { delay: 0.28, vx: -145, vy: 670, rot0: 45,  rot1: -290, size: 43 },
-      { delay: 0.30, vx: -38,  vy: 650, rot0: -20, rot1: 420, size: 40 },
-      { delay: 0.32, vx: -202, vy: 690, rot0: 70,  rot1: -350, size: 38 },
-      { delay: 0.34, vx: -98,  vy: 710, rot0: -60, rot1: 310, size: 44 },
-      { delay: 0.36, vx: 8,    vy: 620, rot0: 35,  rot1: -280, size: 37 },
-      { delay: 0.38, vx: -162, vy: 730, rot0: -40, rot1: 360, size: 42 },
-      { delay: 0.40, vx: -64,  vy: 745, rot0: 55,  rot1: -320, size: 40 },
-      { delay: 0.42, vx: -186, vy: 760, rot0: -30, rot1: 380, size: 41 }
+      { offset: 0.00, vx: -22,  vy: 430, rot0: -25, rot1: 280, size: 40 },
+      { offset: 0.04, vx: -96,  vy: 470, rot0: 15,  rot1: -310, size: 43 },
+      { offset: 0.08, vx: 18,   vy: 440, rot0: 45,  rot1: 350, size: 37 },
+      { offset: 0.12, vx: -158, vy: 510, rot0: -45, rot1: 290, size: 42 },
+      { offset: 0.16, vx: -58,  vy: 540, rot0: 80,  rot1: -260, size: 39 },
+      { offset: 0.20, vx: -132, vy: 580, rot0: -10, rot1: 390, size: 38 },
+      { offset: 0.24, vx: -8,   vy: 560, rot0: 60,  rot1: -340, size: 41 },
+      { offset: 0.28, vx: -195, vy: 520, rot0: -70, rot1: 320, size: 38 },
+      { offset: 0.32, vx: -82,  vy: 610, rot0: 20,  rot1: -290, size: 41 },
+      { offset: 0.36, vx: -36,  vy: 640, rot0: -35, rot1: 390, size: 44 },
+      { offset: 0.40, vx: -168, vy: 620, rot0: 95,  rot1: -330, size: 38 },
+      { offset: 0.44, vx: -116, vy: 670, rot0: -50, rot1: 280, size: 41 },
+      { offset: 0.48, vx: 12,   vy: 590, rot0: 30,  rot1: -410, size: 36 },
+      { offset: 0.52, vx: -215, vy: 580, rot0: -85, rot1: 340, size: 36 },
+      { offset: 0.56, vx: -68,  vy: 690, rot0: 45,  rot1: -290, size: 42 },
+      { offset: 0.60, vx: -144, vy: 700, rot0: -20, rot1: 420, size: 39 },
+      { offset: 0.64, vx: -20,  vy: 720, rot0: 70,  rot1: -350, size: 38 },
+      { offset: 0.68, vx: -186, vy: 660, rot0: -60, rot1: 310, size: 42 },
+      { offset: 0.72, vx: -102, vy: 735, rot0: 35,  rot1: -280, size: 39 },
+      { offset: 0.76, vx: -46,  vy: 750, rot0: -40, rot1: 360, size: 40 },
+      { offset: 0.80, vx: -154, vy: 760, rot0: 55,  rot1: -320, size: 39 },
+      { offset: 0.84, vx: -78,  vy: 775, rot0: -30, rot1: 380, size: 41 },
+      { offset: 0.88, vx: -10,  vy: 700, rot0: 65,  rot1: -360, size: 37 },
+      { offset: 0.92, vx: -176, vy: 785, rot0: -75, rot1: 300, size: 38 },
+      { offset: 0.96, vx: -124, vy: 800, rot0: 25,  rot1: -340, size: 41 },
+      { offset: 1.00, vx: -54,  vy: 790, rot0: -55, rot1: 400, size: 39 },
+      { offset: 1.04, vx: -205, vy: 735, rot0: 50,  rot1: -280, size: 37 },
+      { offset: 1.08, vx: -94,  vy: 815, rot0: -15, rot1: 350, size: 40 }
     ];
 
     specs.forEach((sp, i) => {
@@ -1720,11 +1841,11 @@
       }
 
       const heroRect = hero.getBoundingClientRect();
-      const scrollDistance = Math.max(280, hero.offsetHeight * 0.72);
+      const scrollDistance = Math.max(360, hero.offsetHeight * 0.82);
       const rawScroll = window.scrollY || window.pageYOffset || 0;
-      const progress = Math.max(0, Math.min(1, rawScroll / scrollDistance));
+      const progress = Math.max(0, Math.min(1.35, rawScroll / scrollDistance));
 
-      if (prefersReduced || heroRect.bottom < -40 || !document.getElementById('heroTrio0')?.classList.contains('is-active')) {
+      if (prefersReduced || heroRect.bottom < -120 || !document.getElementById('heroTrio0')?.classList.contains('is-active')) {
         packet.style.transform = '';
         if (trioLeft) trioLeft.style.opacity = '';
         if (trioRight) trioRight.style.opacity = '';
@@ -1732,40 +1853,55 @@
         return;
       }
 
-      const isMobile = window.innerWidth <= 767;
-      // Tilt cleanly (-6deg -> -74deg) and follow scroll gently so pouch clears trio pills
+      const vw = window.innerWidth;
+      const isMobile = vw <= 767;
+      const isSplit = vw > 767 && vw <= 1120;
+      // Hungry Tiger smooth tilt (-5deg -> -76deg) + sticky follow-through down hero stage
       const tiltEase = Math.min(1, progress * 1.45);
-      const angle = -6 - tiltEase * 68;
-      const shiftX = -tiltEase * (isMobile ? 12 : 18);
+      const arc = Math.sin(tiltEase * Math.PI * 0.5);
+      const angle = -5 - arc * 71;
+      const shiftX = -arc * (isMobile ? 10 : isSplit ? 16 : 22);
       const shiftY = isMobile
-        ? Math.min(44, Math.max(0, rawScroll) * 0.14)
-        : Math.min(82, Math.max(0, rawScroll) * 0.22);
-      const scale = 1 - tiltEase * 0.08;
+        ? Math.min(42, Math.max(0, rawScroll) * 0.12)
+        : isSplit
+          ? Math.min(68, Math.max(0, rawScroll) * 0.18)
+          : Math.min(92, Math.max(0, rawScroll) * 0.22);
+      const scale = 1 - arc * 0.05;
       packet.style.transform = `translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
 
-      const sideFade = Math.max(0.28, 1 - progress * 1.25);
+      const sideFade = Math.max(0.22, 1 - tiltEase * 0.82);
       if (trioLeft) trioLeft.style.opacity = String(sideFade);
       if (trioRight) trioRight.style.opacity = String(sideFade);
 
-      // Spout coordinates in hero-local space (top-left tear rim of rotated packet)
-      const pRect = packet.getBoundingClientRect();
-      const mouthX = (pRect.left - heroRect.left) + pRect.width * (0.28 - tiltEase * 0.14);
-      const mouthY = (pRect.top - heroRect.top) + pRect.height * (0.18 + tiltEase * 0.26);
-      const spreadScale = isMobile ? 0.56 : 1;
+      // Exact rotated coordinates of the pouch scissor-tear opening via child anchor
+      let mouthX, mouthY;
+      if (spoutAnchor) {
+        const sRect = spoutAnchor.getBoundingClientRect();
+        mouthX = sRect.left - heroRect.left;
+        mouthY = sRect.top - heroRect.top;
+      } else {
+        const pRect = packet.getBoundingClientRect();
+        mouthX = (pRect.left - heroRect.left) + pRect.width * 0.18;
+        mouthY = (pRect.top - heroRect.top) + pRect.height * 0.36;
+      }
+      const spreadScale = isMobile ? 0.56 : isSplit ? 0.78 : 1;
+      const dropScale = isMobile ? 0.52 : isSplit ? 0.75 : 1;
 
       particles.forEach(p => {
-        if (progress <= p.delay + 0.01) {
+        // Continuous waterfall loop driven cleanly by scroll position
+        const stream = progress * 1.85 - p.offset;
+        if (stream <= 0.01) {
           p.el.style.opacity = '0';
           return;
         }
-        const localT = Math.min(1, (progress - p.delay) / Math.max(0.45, 0.90 - p.delay));
-        const gravityT = localT * localT;
-        const px = mouthX + p.vx * spreadScale * localT - (p.size / 2);
-        const py = mouthY + (18 * localT + p.vy * (0.48 * localT + 0.52 * gravityT)) * (isMobile ? 0.52 : 1);
-        const rot = p.rot0 + p.rot1 * localT;
-        const pScale = (isMobile ? 0.78 : 1) * (0.82 + Math.min(0.36, localT * 0.38));
-        const fadeIn = Math.min(1, localT * 10);
-        const fadeOut = localT > 0.88 ? Math.max(0, 1 - (localT - 0.88) / 0.12) : 1;
+        const cycleT = stream % 1;
+        const gravityT = cycleT * cycleT;
+        const px = mouthX + p.vx * spreadScale * Math.pow(cycleT, 0.84) - (p.size / 2);
+        const py = mouthY + (10 * cycleT + p.vy * (0.28 * cycleT + 0.72 * gravityT)) * dropScale;
+        const rot = p.rot0 + p.rot1 * cycleT;
+        const pScale = (isMobile ? 0.76 : isSplit ? 0.88 : 1) * (0.72 + Math.min(0.42, cycleT * 0.45));
+        const fadeIn = Math.min(1, cycleT * 9);
+        const fadeOut = cycleT > 0.84 ? Math.max(0, 1 - (cycleT - 0.84) / 0.16) : 1;
         p.el.style.opacity = String(fadeIn * fadeOut * 0.98);
         p.el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${pScale.toFixed(2)})`;
       });

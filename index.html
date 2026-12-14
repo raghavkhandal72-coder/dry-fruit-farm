@@ -33,7 +33,7 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="style.css">
   
@@ -260,7 +260,7 @@
       {
         "@type": "Product",
         "name": "Afghani Premium Anjeer (Dried Figs)",
-        "image": "https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/cat_anjeer.jpg",
+        "image": "https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/cat_dryfruits.png",
         "description": "Naturally dried round figs rich in dietary fiber, iron, and calcium.",
         "brand": { "@type": "Brand", "name": "Dry Fruit Farm" },
         "offers": {
@@ -443,13 +443,17 @@
 
     <!-- HERO SECTION -->
     <section class="hero" id="hero">
-      <!-- Subtle Edge-Framed Roasted Almonds -->
+      <!-- White-Framed Nut Cards + Roasted Almonds Perimeter Accent -->
       <div class="nut-field" aria-hidden="true" id="nutField">
-        <img src="assets/almond_1.webp" alt="" style="left:2%;top:16%;--br:-28deg;--bw:42px;--bd:3.1s;--bdel:0s">
-        <img src="assets/almond_2.webp" alt="" style="right:3%;top:14%;--br:22deg;--bw:44px;--bd:3.5s;--bdel:0.5s">
-        <img src="assets/almond_3.webp" alt="" style="left:4%;bottom:18%;--br:38deg;--bw:40px;--bd:2.8s;--bdel:1.1s">
-        <img src="assets/almond_4.webp" alt="" style="right:4%;bottom:18%;--br:-32deg;--bw:42px;--bd:3.3s;--bdel:0.7s">
-        <img src="assets/almond_1.webp" alt="" style="left:46%;top:9%;--br:14deg;--bw:36px;--bd:3.8s;--bdel:1.4s">
+        <img src="assets/cat_almonds.jpg" alt="" class="nut-card-tile" style="left:2.5%;top:13%;--br:-18deg;--bw:48px;--bd:3.0s;--bdel:0s">
+        <img src="assets/walnut_giri.webp" alt="" class="nut-card-tile nut-hide-mob" style="left:45%;top:10%;--br:12deg;--bw:46px;--bd:3.5s;--bdel:0.4s">
+        <img src="assets/cat_cashews.jpg" alt="" class="nut-card-tile" style="right:2.5%;top:12%;--br:18deg;--bw:52px;--bd:3.2s;--bdel:0.6s">
+        <img src="assets/melon_seeds.webp" alt="" class="nut-card-tile nut-hide-mob" style="right:1.5%;top:46%;--br:-14deg;--bw:46px;--bd:3.7s;--bdel:0.2s">
+        <img src="assets/pumpkin_seeds.webp" alt="" class="nut-card-tile nut-hide-mob" style="right:3.5%;bottom:13%;--br:22deg;--bw:48px;--bd:2.9s;--bdel:0.9s">
+        <img src="assets/cat_pistachios.jpg" alt="" class="nut-card-tile nut-hide-mob" style="left:3%;bottom:14%;--br:32deg;--bw:46px;--bd:2.6s;--bdel:1.2s">
+        <img src="assets/almond_1.webp" alt="" style="left:41%;bottom:15%;--br:-28deg;--bw:38px;--bd:3.1s;--bdel:0.3s">
+        <img src="assets/almond_2.webp" alt="" style="right:16%;top:10%;--br:22deg;--bw:40px;--bd:3.4s;--bdel:0.8s">
+        <img src="assets/almond_3.webp" alt="" style="right:12%;bottom:8%;--br:-20deg;--bw:38px;--bd:3.2s;--bdel:1.1s">
       </div>
 
       <!-- Scroll-Driven Falling Almonds Cascade Layer -->
@@ -495,6 +499,7 @@
               <img src="assets/walnut_hero.webp" alt="Walnut Giri Pouch" loading="eager">
             </a>
             <a id="heroPourPacket" class="hero__bag hero__bag--c hero__bag--pour quick-add-trigger" data-product="almonds-california" style="--lc:#F7AC32" title="Almonds California 200g Pack (₹270)">
+              <span id="almondSpoutAnchor" aria-hidden="true" style="position:absolute;left:18%;top:13%;width:2px;height:2px;pointer-events:none;"></span>
               <img src="assets/dff_almond_packet.webp" alt="Dry Fruit Farm California Almonds 200g Packet" loading="eager">
             </a>
           </div>

@@ -29,11 +29,11 @@
   --green-light: #165B45;
   --red-accent: #D84315;
   
-  --font-display: 'Bebas Neue', sans-serif;
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'DM Mono', monospace;
-  --font-script: 'Reenie Beanie', cursive;
+  --font-display: 'Bebas Neue', 'Noto Sans Devanagari', sans-serif;
+  --font-serif: 'Playfair Display', 'Noto Sans Devanagari', Georgia, serif;
+  --font-body: 'DM Sans', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'DM Mono', 'Noto Sans Devanagari', monospace;
+  --font-script: 'Reenie Beanie', 'Noto Sans Devanagari', cursive;
   
   --page-width: 1440px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -377,7 +377,8 @@ body[data-menu-status="open"] .underlay-nav__menu {
   color: var(--cream);
   padding: clamp(118px, 13vw, 156px) clamp(20px, 4vw, 56px) clamp(98px, 9.5vw, 136px);
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   min-height: min(920px, 95vh);
   display: flex;
   align-items: center;
@@ -398,7 +399,30 @@ body[data-menu-status="open"] .underlay-nav__menu {
   filter: drop-shadow(0 8px 14px rgba(24, 8, 2, 0.48));
   animation: floatNut var(--bd, 3.2s) ease-in-out infinite alternate;
   animation-delay: var(--bdel, 0s);
-  opacity: 0.88;
+  opacity: 0.9;
+}
+
+.nut-field img.nut-card-tile {
+  background: #FFF7EB;
+  padding: 3px;
+  border: 2px solid #FFF7EB;
+  border-radius: 12px;
+  box-shadow: 4px 5px 0px #1A0802;
+  filter: none;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+  opacity: 0.94;
+}
+
+body.lang-hi .hero__title {
+  line-height: 1.08;
+}
+
+#langToggleBtn.is-hindi-active {
+  background: linear-gradient(135deg, #FFF7EB 0%, #FFE09E 100%);
+  color: #281006;
+  border-color: #1A0802;
+  box-shadow: 0 0 0 2px rgba(247, 172, 50, 0.6), 4px 4px 0px #1A0802;
 }
 
 @keyframes floatNut {
@@ -506,12 +530,13 @@ body[data-menu-status="open"] .underlay-nav__menu {
 
 .almond-cascade {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(100% + 120px);
   pointer-events: none;
-  z-index: 12;
-  overflow: hidden;
+  z-index: 14;
+  overflow: visible;
 }
 
 .falling-almond {
@@ -1944,15 +1969,43 @@ body[data-cart-status="open"] .cart-drawer {
   opacity: 1;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1120px) {
+  .hero {
+    padding: clamp(104px, 11vw, 128px) clamp(18px, 3vw, 32px) 92px;
+  }
   .hero__grid {
-    grid-template-columns: 1fr;
-    gap: 36px;
+    grid-template-columns: 1.04fr 0.96fr;
+    gap: 22px;
+  }
+  .hero__title {
+    font-size: clamp(2.55rem, 5.4vw, 4.1rem);
+  }
+  .hero__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 2.2px;
+  }
+  .hero__text {
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
+  .chip {
+    font-size: 0.68rem;
+    padding: 5px 11px;
   }
   .hero__stage {
-    height: 360px;
-    margin-bottom: 44px;
+    height: clamp(320px, 42vw, 420px);
+    margin-bottom: 38px;
   }
+  .hero__trio-tab {
+    font-size: 0.7rem;
+    padding: 5px 10px;
+  }
+  .nut-field img.nut-card-tile {
+    width: 38px;
+  }
+}
+
+@media (max-width: 1023px) {
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     row-gap: 40px;
@@ -1960,6 +2013,17 @@ body[data-cart-status="open"] .cart-drawer {
 }
 
 @media (max-width: 767px) {
+  .hero__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .nut-field img.nut-card-tile {
+    width: 34px;
+    border-radius: 9px;
+  }
+  .nut-field img.nut-hide-mob {
+    display: none;
+  }
   .vp__grid {
     grid-template-columns: 1fr;
     row-gap: 32px;
