@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet"></noscript>
-<link id="dffMainCss" rel="stylesheet" href="style.css?v=20261215p" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/style.css?v=20261215p';">
+<link id="dffMainCss" rel="stylesheet" href="style.css?v=20261215r" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/style.css?v=20261215r';">
 <script>
 (function () {
 var isGh = location.hostname.endsWith('github.io');
@@ -71,7 +71,7 @@ window.addEventListener('scroll', function () { clearTimeout(scrollT); scrollT =
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dry Fruit Farm">
 <link rel="apple-touch-icon" href="assets/dff_logo.png">
-<script defer src="script.js?v=20261215p" onerror="this.onerror=null;if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/script.js?v=20261215p';document.head.appendChild(s);}"></script>
+<script defer src="script.js?v=20261215r" onerror="this.onerror=null;if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/script.js?v=20261215r';document.head.appendChild(s);}"></script>
 </head>
 <body data-menu-status="closed" data-cart-status="closed">
 <div class="top-announcement-bar" aria-label="Announcements">
@@ -531,7 +531,7 @@ Power your mind and body with nature’s most concentrated nutrient sources. Sou
 </section>
 <section class="story-sec" id="gifting" style="background:var(--dark-surface);">
 <div class="shell">
-<div style="background:linear-gradient(135deg,#0E1B2E 0%,#182B46 100%);border:2px solid var(--ac);border-radius:32px;overflow:hidden;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;">
+<div class="gifting-showcase-card" style="background:linear-gradient(135deg,#0E1B2E 0%,#182B46 100%);border:2px solid var(--ac);border-radius:32px;overflow:hidden;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;">
 <div>
 <div class="chip" style="margin-bottom:16px;">✨ Exclusive Hamper Collection</div>
 <h2 style="font-family:var(--font-serif);font-size:clamp(2rem,3.5vw,3rem);color:#fff;line-height:1.15;margin-bottom:16px;">
@@ -921,9 +921,15 @@ GMP Quality
 <div class="checkout-order-strip">
 <div>
 <div style="font-weight:700;color:#fff;font-size:0.86rem;" id="payStripItems">Order Summary</div>
-<div style="font-size:0.72rem;color:#4ADE80;font-weight:600;" id="payStripShip">Free Express Pan-India Shipping</div>
+<div class="coupon-inline-row">
+<span style="font-size:0.71rem;color:#4ADE80;font-weight:600;" id="payStripShip">Free Express Pan-India Shipping</span>
+<button type="button" class="coupon-pill-btn" id="prepaidCouponBtn" onclick="window.DFF.togglePrepaidCoupon()">Apply PREPAID5 (5% UPI Off)</button>
 </div>
-<div style="font-family:var(--font-mono);font-size:1.3rem;font-weight:900;color:var(--ac);font-variant-numeric:tabular-nums;" id="payStripTotal">₹0</div>
+</div>
+<div style="text-align:right;">
+<div style="font-family:var(--font-mono);font-size:1.28rem;font-weight:900;color:var(--ac);font-variant-numeric:tabular-nums;" id="payStripTotal">₹0</div>
+<div style="font-size:0.64rem;color:#4ADE80;display:none;" id="payDiscountNote"></div>
+</div>
 </div>
 <div class="payment-methods-grid">
 <label class="payment-option-card selected" id="optUpi">
@@ -961,13 +967,16 @@ GMP Quality
 <div class="upi-workspace__qr-col">
 <div class="upi-workspace__label">1 · Scan QR Code</div>
 <div class="upi-qr-frame">
-<img id="dynamicUpiQr" src="assets/user_upi_qr.png" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@2fa6c0d5e2eba10bdfa0070f93339c2394b04960/assets/user_upi_qr.png';}" alt="Dry Fruit Farm UPI QR" width="118" height="118" loading="eager" decoding="async">
+<img id="dynamicUpiQr" src="assets/user_upi_qr.png" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@2fa6c0d5e2eba10bdfa0070f93339c2394b04960/assets/user_upi_qr.png';}" alt="Dry Fruit Farm UPI QR" width="108" height="108" loading="eager" decoding="async">
 </div>
 <div class="upi-amount-pill" id="qrAmountDisplay">₹0</div>
 <div class="upi-vpa-row">
 <span class="upi-vpa-text" id="upiMerchantText" title="dryfruitfarm179351.rzp@rxairtel">dryfruitfarm179351.rzp@rxairtel</span>
 <button type="button" class="upi-copy-btn" id="copyUpiBtn" onclick="window.DFF.copyUpiId()">Copy</button>
 </div>
+<button type="button" class="upi-save-btn" id="saveQrBtn" onclick="window.DFF.downloadUpiQr()">
+<span>⬇ Save QR PNG (Gallery)</span>
+</button>
 </div>
 <div class="upi-workspace__apps-col">
 <div>
@@ -1053,6 +1062,16 @@ Thank you, <span id="confirmedCustName" style="color:#fff;font-weight:700;">Cust
 <div class="thankyou-preview-card" id="thankYouPreviewBox">
 <div style="font-weight:800;color:#4ADE80;margin-bottom:4px;">Customer Thank-You Notification Ready:</div>
 <div id="thankYouMsgText"></div>
+<div class="step3-rate-row">
+<span id="ratePromptText">How was your experience?</span>
+<div class="rate-stars-wrap" id="rateStarsWrap">
+<button type="button" class="rate-star-btn" data-star="1" onclick="window.DFF.rateCheckout(1)">★</button>
+<button type="button" class="rate-star-btn" data-star="2" onclick="window.DFF.rateCheckout(2)">★</button>
+<button type="button" class="rate-star-btn" data-star="3" onclick="window.DFF.rateCheckout(3)">★</button>
+<button type="button" class="rate-star-btn" data-star="4" onclick="window.DFF.rateCheckout(4)">★</button>
+<button type="button" class="rate-star-btn" data-star="5" onclick="window.DFF.rateCheckout(5)">★ 5</button>
+</div>
+</div>
 </div>
 <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(243,198,104,0.28);border-radius:14px;padding:12px 14px;text-align:left;margin-bottom:14px;font-family:var(--font-mono);font-size:0.8rem;">
 <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
