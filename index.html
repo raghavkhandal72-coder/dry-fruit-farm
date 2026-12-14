@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Noto+Sans+Devanagari:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&family=Reenie+Beanie&display=swap" rel="stylesheet"></noscript>
-<link id="dffMainCss" rel="stylesheet" href="style.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/style.css';">
+<link id="dffMainCss" rel="stylesheet" href="style.css?v=20261215p" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/style.css?v=20261215p';">
 <script>
 (function () {
 var isGh = location.hostname.endsWith('github.io');
@@ -71,7 +71,7 @@ window.addEventListener('scroll', function () { clearTimeout(scrollT); scrollT =
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dry Fruit Farm">
 <link rel="apple-touch-icon" href="assets/dff_logo.png">
-<script defer src="script.js" onerror="this.onerror=null;if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/script.js';document.head.appendChild(s);}"></script>
+<script defer src="script.js?v=20261215p" onerror="this.onerror=null;if(location.hostname.endsWith('github.io')){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@main/script.js?v=20261215p';document.head.appendChild(s);}"></script>
 </head>
 <body data-menu-status="closed" data-cart-status="closed">
 <div class="top-announcement-bar" aria-label="Announcements">
@@ -856,31 +856,45 @@ GMP Quality
 </aside>
 <div class="checkout-modal" id="checkoutModal">
 <div class="checkout-box" id="checkoutBox">
+<div class="checkout-brand-bar">
+<div class="checkout-brand-id">
+<img src="assets/dff_logo.webp" alt="Dry Fruit Farm" width="34" height="34">
+<div>
+<div class="checkout-brand-name">DRY FRUIT <span style="color:var(--ac)">FARM</span></div>
+<div class="checkout-brand-sub">
+<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+<span>Verified Merchant · 256-Bit SSL</span>
+</div>
+</div>
+</div>
 <button type="button" class="checkout-box__close" id="checkoutCloseBtn" aria-label="Close">✕</button>
+</div>
 <div class="checkout-step-nav">
-<div class="checkout-step-pill active" id="pillStep1"></div>
-<div class="checkout-step-pill" id="pillStep2"></div>
-<div class="checkout-step-pill" id="pillStep3"></div>
+<div class="checkout-step-pill active" id="pillStep1">1. Delivery</div>
+<div class="checkout-step-pill" id="pillStep2">2. Payment</div>
+<div class="checkout-step-pill" id="pillStep3">3. Confirmed</div>
 </div>
 <div id="checkoutStep1">
-<div style="margin-bottom:18px;">
-<h3 style="font-family:var(--font-serif);font-size:1.8rem;color:#fff;margin-bottom:4px;">Delivery Details</h3>
-<p style="font-size:0.85rem;color:var(--cream-dim);">Enter your shipping address for priority doorstep dispatch.</p>
+<div style="margin-bottom:14px;">
+<h3 style="font-family:var(--font-serif);font-size:1.5rem;color:#fff;margin-bottom:3px;">Delivery Details</h3>
+<p style="font-size:0.8rem;color:var(--cream-dim);">Enter your shipping address for priority doorstep dispatch.</p>
 </div>
 <form id="deliveryForm" onsubmit="event.preventDefault(); window.DFF.goToPayment();">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
 <div class="checkout-input-group">
 <label for="custName">Full Name *</label>
 <input type="text" id="custName" class="checkout-input" placeholder="e.g. Rahul Sharma" required>
 </div>
 <div class="checkout-input-group">
-<label for="custPhone">Mobile Number (For WhatsApp Updates) *</label>
-<input type="tel" id="custPhone" class="checkout-input" placeholder="e.g. 9876543210" pattern="[0-9]{10}" required>
+<label for="custPhone">WhatsApp Mobile *</label>
+<input type="tel" id="custPhone" class="checkout-input" placeholder="10-digit number" pattern="[0-9]{10}" required>
+</div>
 </div>
 <div class="checkout-input-group">
 <label for="custAddress">Complete Street Address *</label>
 <input type="text" id="custAddress" class="checkout-input" placeholder="House/Flat No., Road, Landmark" required>
 </div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
 <div class="checkout-input-group">
 <label for="custCity">City *</label>
 <input type="text" id="custCity" class="checkout-input" placeholder="e.g. Jodhpur" required>
@@ -890,88 +904,79 @@ GMP Quality
 <input type="text" id="custPincode" class="checkout-input" placeholder="6-digit Pincode" pattern="[0-9]{6}" required>
 </div>
 </div>
-<div style="background:var(--dark-card);border:1px dashed rgba(229,196,131,0.25);border-radius:14px;padding:14px;margin-block:16px;display:flex;justify-content:space-between;align-items:center;">
-<span style="font-family:var(--font-mono);font-size:0.85rem;color:var(--cream-dim);">Order Amount:</span>
-<span style="font-family:var(--font-display);font-size:1.8rem;color:var(--ac);" id="chkSummaryTotal">₹0</span>
+<div class="checkout-order-strip" style="margin-top:4px;">
+<span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--cream-dim);">Order Total Payable</span>
+<span style="font-family:var(--font-mono);font-size:1.25rem;font-weight:900;color:var(--ac);" id="chkSummaryTotal">₹0</span>
 </div>
-<button type="submit" class="button-039" style="width:100%;padding:14px;font-size:1.2rem;">
+<button type="submit" class="button-039" style="width:100%;padding:13px;font-size:1.05rem;">
 <span>Continue To Payment →</span>
 </button>
 </form>
 </div>
 <div id="checkoutStep2" style="display:none;">
-<div style="margin-bottom:14px;">
-<h3 style="font-family:var(--font-serif);font-size:1.75rem;color:#fff;margin-bottom:4px;" id="step2Title">Select Payment Mode</h3>
-<p style="font-size:0.84rem;color:var(--cream-dim);" id="step2Subtitle">100% Safe Checkout · Choose UPI QR / Direct App, COD, or Corporate Billing</p>
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+<h3 style="font-family:var(--font-serif);font-size:1.3rem;color:#fff;" id="step2Title">Select Payment Mode</h3>
+<span style="font-size:0.72rem;color:var(--cream-dim);" id="step2Subtitle">Instant UPI QR, Direct Apps, COD &amp; GST</span>
 </div>
 <div class="checkout-order-strip">
 <div>
-<div style="font-weight:700;color:#fff;" id="payStripItems">Order Summary</div>
-<div style="font-size:0.74rem;color:var(--cream-dim);" id="payStripShip">Free Delivery Unlocked</div>
+<div style="font-weight:700;color:#fff;font-size:0.86rem;" id="payStripItems">Order Summary</div>
+<div style="font-size:0.72rem;color:#4ADE80;font-weight:600;" id="payStripShip">Free Express Pan-India Shipping</div>
 </div>
-<div style="font-family:var(--font-display);font-size:1.6rem;color:var(--ac);" id="payStripTotal">₹0</div>
+<div style="font-family:var(--font-mono);font-size:1.3rem;font-weight:900;color:var(--ac);font-variant-numeric:tabular-nums;" id="payStripTotal">₹0</div>
 </div>
 <div class="payment-methods-grid">
 <label class="payment-option-card selected" id="optUpi">
+<div class="payment-option-card__top">
 <input type="radio" name="payMethod" value="UPI" checked class="payment-option-radio">
-<div style="flex:1;">
-<div style="font-weight:700;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-<span>📱 UPI / QR Code &amp; Direct Apps</span>
-<span class="chip" style="padding:2px 8px;font-size:0.65rem;background:#0E1B2E;color:var(--ac);border-color:var(--ac);">INSTANT · 0% FEE</span>
+<span class="pay-mode-tag">INSTANT · 0% FEE</span>
 </div>
-<div style="font-size:0.78rem;color:var(--cream-dim);margin-top:2px;">First scan live QR code or open Google Pay, PhonePe &amp; Paytm directly</div>
+<div class="pay-mode-title">UPI / QR &amp; Apps</div>
 <div class="pay-app-badges" aria-label="Supported UPI Apps">
-<span class="pay-app-pill" title="Google Pay">
-<svg viewBox="0 0 74 24" aria-label="Google Pay"><path d="M18.2 12.2c0-.6-.1-1.2-.2-1.8H11v3.4h4c-.2.9-.7 1.7-1.5 2.2v1.8h2.4c1.4-1.3 2.3-3.2 2.3-5.6z" fill="#4285F4"/><path d="M11 19.5c2 0 3.7-.7 4.9-1.8l-2.4-1.8c-.7.4-1.5.7-2.5.7-1.9 0-3.6-1.3-4.2-3.1H4.3v1.9c1.2 2.4 3.7 4.1 6.7 4.1z" fill="#34A853"/><path d="M6.8 13.5c-.2-.5-.2-1-.2-1.5s.1-1 .2-1.5V8.6H4.3C3.8 9.6 3.5 10.8 3.5 12s.3 2.4.8 3.4l2.5-1.9z" fill="#FBBC05"/><path d="M11 7.4c1.1 0 2.1.4 2.9 1.1l2.1-2.1C14.7 5.2 13 4.5 11 4.5c-3 0-5.5 1.7-6.7 4.1l2.5 1.9c.6-1.8 2.3-3.1 4.2-3.1z" fill="#EA4335"/><text x="23" y="16" font-family="Arial, sans-serif" font-weight="700" font-size="12" fill="#3C4043">G Pay</text></svg>
-</span>
-<span class="pay-app-pill" title="Paytm">
-<svg viewBox="0 0 70 24" aria-label="Paytm"><text x="4" y="16.5" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#002970">Pay</text><text x="29" y="16.5" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#00BAF2">tm</text><rect x="29" y="18.5" width="18" height="2" rx="1" fill="#00BAF2"/></svg>
-</span>
-<span class="pay-app-pill" title="PhonePe">
-<svg viewBox="0 0 88 24" aria-label="PhonePe"><circle cx="11" cy="12" r="9.5" fill="#5F259F"/><text x="11" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#FFFFFF">पे</text><text x="24" y="16" font-family="Arial, sans-serif" font-weight="700" font-size="11.5" fill="#5F259F">PhonePe</text></svg>
-</span>
-<span class="pay-app-pill" title="BHIM UPI">
-<svg viewBox="0 0 64 24" aria-label="BHIM UPI"><path d="M16 4L22 12L14 20H9L16 12L11 4H16Z" fill="#ED752E"/><path d="M22 4L28 12L20 20H15L22 12L17 4H22Z" fill="#097939"/><text x="31" y="16.5" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#0E1B2E">UPI</text></svg>
-</span>
-</div>
+<span class="pay-app-pill" title="Google Pay"><svg viewBox="0 0 74 24" aria-hidden="true"><path d="M18.2 12.2c0-.6-.1-1.2-.2-1.8H11v3.4h4c-.2.9-.7 1.7-1.5 2.2v1.8h2.4c1.4-1.3 2.3-3.2 2.3-5.6z" fill="#4285F4"/><path d="M11 19.5c2 0 3.7-.7 4.9-1.8l-2.4-1.8c-.7.4-1.5.7-2.5.7-1.9 0-3.6-1.3-4.2-3.1H4.3v1.9c1.2 2.4 3.7 4.1 6.7 4.1z" fill="#34A853"/><path d="M6.8 13.5c-.2-.5-.2-1-.2-1.5s.1-1 .2-1.5V8.6H4.3C3.8 9.6 3.5 10.8 3.5 12s.3 2.4.8 3.4l2.5-1.9z" fill="#FBBC05"/><path d="M11 7.4c1.1 0 2.1.4 2.9 1.1l2.1-2.1C14.7 5.2 13 4.5 11 4.5c-3 0-5.5 1.7-6.7 4.1l2.5 1.9c.6-1.8 2.3-3.1 4.2-3.1z" fill="#EA4335"/><text x="23" y="16.2" font-family="Arial, sans-serif" font-weight="800" font-size="13" fill="#1F2937">GPay</text></svg></span>
+<span class="pay-app-pill" title="Paytm"><svg viewBox="0 0 70 24" aria-hidden="true"><text x="4" y="16.5" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#002970">Pay</text><text x="29" y="16.5" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#00BAF2">tm</text><rect x="29" y="18.5" width="18" height="2" rx="1" fill="#00BAF2"/></svg></span>
+<span class="pay-app-pill" title="PhonePe"><svg viewBox="0 0 88 24" aria-hidden="true"><circle cx="11" cy="12" r="9.5" fill="#5F259F"/><text x="11" y="16" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="12" fill="#FFFFFF">पे</text><text x="24" y="16.2" font-family="Arial, sans-serif" font-weight="800" font-size="12.5" fill="#5F259F">PhonePe</text></svg></span>
+<span class="pay-app-pill" title="BHIM UPI"><svg viewBox="0 0 64 24" aria-hidden="true"><path d="M16 4L22 12L14 20H9L16 12L11 4H16Z" fill="#ED752E"/><path d="M22 4L28 12L20 20H15L22 12L17 4H22Z" fill="#097939"/><text x="31" y="16.5" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#0E1B2E">UPI</text></svg></span>
 </div>
 </label>
 <label class="payment-option-card" id="optCod">
+<div class="payment-option-card__top">
 <input type="radio" name="payMethod" value="COD" class="payment-option-radio">
-<div style="flex:1;">
-<div style="font-weight:700;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-<span>💵 Cash / UPI on Delivery (COD)</span>
-<span style="font-size:0.68rem;color:#4ADE80;font-weight:700;">DOORSTEP PAY</span>
+<span class="pay-mode-tag pay-mode-tag--green">DOORSTEP</span>
 </div>
-<div style="font-size:0.78rem;color:var(--cream-dim);margin-top:2px;">Pay via cash or scan delivery QR when fresh dry fruits arrive</div>
-</div>
+<div class="pay-mode-title">Cash / UPI on Delivery</div>
+<div class="pay-mode-sub">Pay cash or scan rider QR upon delivery</div>
 </label>
 <label class="payment-option-card" id="optCorp">
+<div class="payment-option-card__top">
 <input type="radio" name="payMethod" value="CORPORATE" class="payment-option-radio">
-<div style="flex:1;">
-<div style="font-weight:700;color:#fff;font-size:1rem;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-<span>🏢 Corporate / Bulk Gift GST Order</span>
-<span style="font-size:0.68rem;color:var(--ac);font-weight:700;">GST BILL</span>
+<span class="pay-mode-tag">GST BILL</span>
 </div>
-<div style="font-size:0.78rem;color:var(--cream-dim);margin-top:2px;">Custom branding, NEFT/RTGS invoice &amp; dedicated dispatch support</div>
-</div>
+<div class="pay-mode-title">Corporate / Bulk</div>
+<div class="pay-mode-sub">NEFT/RTGS, custom branding &amp; GST invoice</div>
 </label>
 </div>
 <div id="upiDetailsBox">
-<div class="upi-qr-box">
-<div style="font-weight:800;font-size:0.86rem;letter-spacing:0.04em;margin-bottom:8px;color:#0E1B2E;">STEP 1: SCAN QR CODE IN ANY UPI APP</div>
-<img id="dynamicUpiQr" src="assets/user_upi_qr.png" alt="UPI QR Code" loading="eager" decoding="async" style="width:180px;height:180px;object-fit:contain;border-radius:12px;display:block;margin:0 auto 10px;border:1px solid #ddd;">
-<div style="font-size:1.25rem;font-weight:900;color:#0E1B2E;margin-bottom:4px;" id="qrAmountDisplay">₹0</div>
+<div class="upi-workspace">
+<div class="upi-workspace__qr-col">
+<div class="upi-workspace__label">1 · Scan QR Code</div>
+<div class="upi-qr-frame">
+<img id="dynamicUpiQr" src="assets/user_upi_qr.png" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://cdn.jsdelivr.net/gh/raghavkhandal72-coder/dry-fruit-farm@2fa6c0d5e2eba10bdfa0070f93339c2394b04960/assets/user_upi_qr.png';}" alt="Dry Fruit Farm UPI QR" width="118" height="118" loading="eager" decoding="async">
+</div>
+<div class="upi-amount-pill" id="qrAmountDisplay">₹0</div>
 <div class="upi-vpa-row">
-<span>UPI ID: <b id="upiMerchantText">dryfruitfarm179351.rzp@rxairtel</b></span>
+<span class="upi-vpa-text" id="upiMerchantText" title="dryfruitfarm179351.rzp@rxairtel">dryfruitfarm179351.rzp@rxairtel</span>
 <button type="button" class="upi-copy-btn" id="copyUpiBtn" onclick="window.DFF.copyUpiId()">Copy</button>
 </div>
-<div style="font-weight:800;font-size:0.76rem;color:#475569;margin-top:14px;text-transform:uppercase;letter-spacing:0.05em;">Step 2: Or Tap App Directly to Pay</div>
+</div>
+<div class="upi-workspace__apps-col">
+<div>
+<div class="upi-workspace__label" style="margin-bottom:7px;">2 · Or Open UPI App Directly</div>
 <div class="upi-apps-grid">
 <a id="upiBtnGpay" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('gpay', event)">
 <span class="upi-app-btn__left">
 <span class="upi-app-logo">
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4c-.2 1.2-.9 2.2-2 2.9v2.4h3.2c1.9-1.7 3-4.3 3-7.2z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.4c-.9.6-2 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H3v2.5C4.7 19.8 8.1 22 12 22z" fill="#34A853"/><path d="M6.3 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.5H3C2.4 8.9 2 10.4 2 12s.4 3.1 1 4.5L6.3 14z" fill="#FBBC05"/><path d="M12 5.8c1.5 0 2.8.5 3.9 1.5l2.9-2.9C17 2.8 14.7 2 12 2 8.1 2 4.7 4.2 3 7.5L6.3 10c.8-2.4 3.1-4.2 5.7-4.2z" fill="#EA4335"/></svg>
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.4c-.2 1.2-.9 2.2-2 2.9v2.4h3.2c1.9-1.7 3-4.3 3-7.2z" fill="#4285F4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.4c-.9.6-2 1-3.4 1-2.6 0-4.9-1.8-5.7-4.2H3v2.5C4.7 19.8 8.1 22 12 22z" fill="#34A853"/><path d="M6.3 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.5H3C2.4 8.9 2 10.4 2 12s.4 3.1 1 4.5L6.3 14z" fill="#FBBC05"/><path d="M12 5.8c1.5 0 2.8.5 3.9 1.5l2.9-2.9C17 2.8 14.7 2 12 2 8.1 2 4.7 4.2 3 7.5L6.3 10c.8-2.4 3.1-4.2 5.7-4.2z" fill="#EA4335"/></svg>
 </span>
 <span>Google Pay</span>
 </span>
@@ -980,7 +985,7 @@ GMP Quality
 <a id="upiBtnPaytm" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('paytm', event)">
 <span class="upi-app-btn__left">
 <span class="upi-app-logo" style="background:#002970;border-color:#002970;">
-<svg width="24" height="14" viewBox="0 0 50 18" aria-hidden="true"><text x="2" y="13" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#FFFFFF">Pay</text><text x="24" y="13" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#00BAF2">tm</text><rect x="24" y="15" width="16" height="2" rx="1" fill="#00BAF2"/></svg>
+<svg width="22" height="13" viewBox="0 0 50 18" aria-hidden="true"><text x="2" y="13" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#FFFFFF">Pay</text><text x="24" y="13" font-family="Arial, sans-serif" font-weight="900" font-size="11.5" fill="#00BAF2">tm</text><rect x="24" y="15" width="16" height="2" rx="1" fill="#00BAF2"/></svg>
 </span>
 <span>Paytm</span>
 </span>
@@ -989,7 +994,7 @@ GMP Quality
 <a id="upiBtnPhonepe" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('phonepe', event)">
 <span class="upi-app-btn__left">
 <span class="upi-app-logo" style="background:#5F259F;border-color:#5F259F;">
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF">पे</text></svg>
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="15" fill="#FFFFFF">पे</text></svg>
 </span>
 <span>PhonePe</span>
 </span>
@@ -998,22 +1003,24 @@ GMP Quality
 <a id="upiBtnAny" href="upi://pay?pa=dryfruitfarm179351.rzp@rxairtel&pn=DRYFRUITFARM&mc=5411&cu=INR" class="upi-app-btn" onclick="return window.DFF.launchUpiApp('any', event)">
 <span class="upi-app-btn__left">
 <span class="upi-app-logo">
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L15 12L7 20H3L9 12L5 4H9Z" fill="#ED752E"/><path d="M15 4L21 12L13 20H9L15 12L11 4H15Z" fill="#097939"/></svg>
+<svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L15 12L7 20H3L9 12L5 4H9Z" fill="#ED752E"/><path d="M15 4L21 12L13 20H9L15 12L11 4H15Z" fill="#097939"/></svg>
 </span>
-<span>BHIM / Any UPI</span>
+<span>BHIM UPI</span>
 </span>
 <span class="upi-app-btn__arrow">›</span>
 </a>
 </div>
-<div id="upiLaunchStatus" style="font-size:0.74rem;color:#0E1B2E;font-weight:600;display:none;background:#FEF3C7;border-radius:8px;padding:6px 10px;margin-top:6px;"></div>
+<div id="upiLaunchStatus" class="upi-launch-note"></div>
 </div>
-<div class="checkout-input-group" style="margin-bottom:14px;">
-<label for="custUtrInput">UPI Ref / 12-Digit UTR No. (Optional — For Faster Verification)</label>
-<input type="text" id="custUtrInput" class="checkout-input" placeholder="e.g. 432198765432 (optional after payment)" maxlength="24">
+<div class="upi-utr-box">
+<label for="custUtrInput">UPI Ref / 12-Digit UTR No. (Optional)</label>
+<input type="text" id="custUtrInput" class="upi-utr-input" placeholder="e.g. 432198765432 (optional after payment)" maxlength="24">
+</div>
+</div>
 </div>
 </div>
 <div id="codDetailsBox" class="pay-extra-box" style="display:none;">
-<b style="color:#fff;">✔ Priority COD Dispatch:</b> Our team dispatches fresh vacuum-packed lots within 24 hours. Pay cash or scan rider UPI QR on delivery.
+<b style="color:#fff;">Priority COD Dispatch:</b> Fresh vacuum-packed batches ship within 24 hours. Pay cash or scan the delivery executive's UPI QR at your doorstep.
 </div>
 <div id="corpDetailsBox" class="pay-extra-box" style="display:none;">
 <div class="checkout-input-group" style="margin-bottom:8px;">
@@ -1026,52 +1033,60 @@ GMP Quality
 <button type="button" class="button-039" data-theme="dark" style="flex:1;padding:12px;" onclick="window.DFF.backToStep1()">
 <span>← Back</span>
 </button>
-<button type="button" class="button-039" style="flex:2;padding:14px;" id="confirmPayBtn" onclick="window.DFF.completePayment()">
-<span id="confirmPayBtnText">I Have Paid — Complete Order ⚡</span>
+<button type="button" class="button-039" style="flex:2;padding:13px;" id="confirmPayBtn" onclick="window.DFF.completePayment()">
+<span id="confirmPayBtnText">Verify &amp; Complete Order</span>
 </button>
+</div>
+<div class="checkout-trust-foot">
+<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+<span>256-Bit SSL Encrypted · Verified VPA dryfruitfarm179351.rzp@rxairtel · FSSAI Certified</span>
 </div>
 </div>
 <div id="checkoutStep3" style="display:none;text-align:center;">
-<div style="font-size:3.4rem;line-height:1;margin-bottom:10px;">🎉</div>
-<h3 style="font-family:var(--font-serif);font-size:1.95rem;color:var(--ac);margin-bottom:6px;">Order Confirmed!</h3>
-<p style="font-size:0.9rem;color:var(--cream-dim);margin-bottom:14px;">
-Thank you, <span id="confirmedCustName" style="color:#fff;font-weight:700;">Customer</span>! Fresh dry fruits booked for <b id="confirmedCustPhone" style="color:var(--ac);">+91</b>.
+<div style="width:52px;height:52px;border-radius:50%;background:rgba(34,197,94,0.16);border:2px solid #22C55E;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;color:#4ADE80;">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+</div>
+<h3 style="font-family:var(--font-serif);font-size:1.7rem;color:var(--ac);margin-bottom:4px;">Order Confirmed</h3>
+<p style="font-size:0.86rem;color:var(--cream-dim);margin-bottom:12px;">
+Thank you, <span id="confirmedCustName" style="color:#fff;font-weight:700;">Customer</span>! Order updates queued for <b id="confirmedCustPhone" style="color:var(--ac);">+91</b>.
 </p>
 <div class="thankyou-preview-card" id="thankYouPreviewBox">
-<div style="font-weight:800;color:#4ADE80;margin-bottom:4px;">📩 Thank You Message Prepared for Customer Phone:</div>
+<div style="font-weight:800;color:#4ADE80;margin-bottom:4px;">Customer Thank-You Notification Ready:</div>
 <div id="thankYouMsgText"></div>
 </div>
-<div style="background:var(--dark-card);border:1px solid rgba(229,196,131,0.25);border-radius:18px;padding:14px 16px;text-align:left;margin-bottom:16px;font-family:var(--font-mono);font-size:0.83rem;">
-<div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-<span style="color:var(--cream-dim);">Order ID:</span>
+<div style="background:rgba(255,255,255,0.04);border:1px solid rgba(243,198,104,0.28);border-radius:14px;padding:12px 14px;text-align:left;margin-bottom:14px;font-family:var(--font-mono);font-size:0.8rem;">
+<div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+<span style="color:var(--cream-dim);">Order ID</span>
 <b style="color:var(--ac);" id="confirmedOrderId">DFF-2026-9842</b>
 </div>
-<div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-<span style="color:var(--cream-dim);">Payment Status:</span>
-<b style="color:#25D366;" id="confirmedPaymentStatus">PAID (UPI)</b>
+<div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+<span style="color:var(--cream-dim);">Payment Status</span>
+<b style="color:#4ADE80;" id="confirmedPaymentStatus">PAID (UPI)</b>
 </div>
-<div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-<span style="color:var(--cream-dim);">Total Amount:</span>
+<div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+<span style="color:var(--cream-dim);">Total Amount</span>
 <b style="color:#fff;" id="confirmedTotal">₹0</b>
 </div>
 <div style="display:flex;justify-content:space-between;">
-<span style="color:var(--cream-dim);">Estimated Delivery:</span>
+<span style="color:var(--cream-dim);">Estimated Delivery</span>
 <b style="color:#fff;">3 - 5 Working Days</b>
 </div>
 </div>
-<div style="display:flex;flex-direction:column;gap:9px;">
-<button type="button" class="button-039" style="width:100%;padding:13px;background:#25D366;border-color:#128C7E;color:#fff;" id="sendCustomerThankYouBtn" onclick="window.DFF.sendThankYouToCustomer()">
-<span>💬 Send Thank You Msg to Customer No.</span>
+<div style="display:flex;flex-direction:column;gap:8px;">
+<button type="button" class="button-039" style="width:100%;padding:12px;background:#25D366;border-color:#128C7E;color:#fff;" id="sendCustomerThankYouBtn" onclick="window.DFF.sendThankYouToCustomer()">
+<span>Send Thank You Msg to Customer No.</span>
 </button>
-<button type="button" class="button-039" style="width:100%;padding:12px;background:#128C7E;border-color:#075E54;color:#fff;" onclick="window.DFF.sendOrderToWhatsApp()">
-<span>📲 Send Order Copy to DFF Store (+91 94608 12233)</span>
+<button type="button" class="button-039" style="width:100%;padding:11px;background:#128C7E;border-color:#075E54;color:#fff;" onclick="window.DFF.sendOrderToWhatsApp()">
+<span>Send Order Copy to DFF Store (+91 94608 12233)</span>
 </button>
-<button type="button" class="button-039" style="width:100%;padding:12px;background:#0E1B2E;color:#fff;" onclick="window.DFF.downloadReceiptPDF()">
-<span>🖨️ Download / Print Receipt (PDF)</span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+<button type="button" class="button-039" style="padding:10px;background:#0E1B2E;color:#fff;font-size:0.82rem;" onclick="window.DFF.downloadReceiptPDF()">
+<span>Download PDF</span>
 </button>
-<button type="button" class="button-039" data-theme="dark" style="width:100%;padding:11px;" onclick="window.DFF.viewReceiptFromOrder()">
-<span>📸 View 78mm Thermal Bill</span>
+<button type="button" class="button-039" data-theme="dark" style="padding:10px;font-size:0.82rem;" onclick="window.DFF.viewReceiptFromOrder()">
+<span>78mm Thermal Bill</span>
 </button>
+</div>
 <button type="button" class="button-039" data-theme="link" style="color:var(--cream-dim);" onclick="window.DFF.closeCheckoutModal()">
 <span>Continue Shopping</span>
 </button>
