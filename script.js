@@ -1652,6 +1652,173 @@
     }
   };
 
+
+  /* --------------------------------------------------------------------------
+     12. SCROLL-DRIVEN POURING ALMOND PACKET & STORE GALLERY INTERACTIVITY
+     -------------------------------------------------------------------------- */
+  (function initAlmondPourScroll() {
+    const hero = document.getElementById('hero');
+    const packet = document.getElementById('heroPourPacket');
+    const cascade = document.getElementById('almondCascade');
+    if (!hero || !packet || !cascade) return;
+
+    const prefersReduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const kernelSprites = [
+      'assets/almond_1.webp',
+      'assets/almond_2.webp',
+      'assets/almond_3.webp',
+      'assets/almond_4.webp'
+    ];
+
+    const particles = [];
+    const specs = [
+      { delay: 0.00, vx: -58,  vy: 390, rot0: -25, rot1: 260, size: 42 },
+      { delay: 0.02, vx: -135, vy: 430, rot0: 15,  rot1: -300, size: 45 },
+      { delay: 0.04, vx: -18,  vy: 410, rot0: 45,  rot1: 350, size: 38 },
+      { delay: 0.06, vx: -195, vy: 470, rot0: -45, rot1: 280, size: 43 },
+      { delay: 0.08, vx: -92,  vy: 500, rot0: 80,  rot1: -260, size: 40 },
+      { delay: 0.10, vx: 22,   vy: 440, rot0: -10, rot1: 380, size: 36 },
+      { delay: 0.12, vx: -162, vy: 530, rot0: 60,  rot1: -340, size: 43 },
+      { delay: 0.14, vx: -46,  vy: 560, rot0: -70, rot1: 320, size: 41 },
+      { delay: 0.16, vx: -220, vy: 510, rot0: 20,  rot1: -290, size: 39 },
+      { delay: 0.18, vx: -118, vy: 590, rot0: -35, rot1: 390, size: 46 },
+      { delay: 0.20, vx: -8,   vy: 550, rot0: 95,  rot1: -330, size: 39 },
+      { delay: 0.22, vx: -178, vy: 610, rot0: -50, rot1: 280, size: 42 },
+      { delay: 0.24, vx: -82,  vy: 640, rot0: 30,  rot1: -410, size: 38 },
+      { delay: 0.26, vx: -242, vy: 580, rot0: -85, rot1: 340, size: 37 },
+      { delay: 0.28, vx: -145, vy: 670, rot0: 45,  rot1: -290, size: 43 },
+      { delay: 0.30, vx: -38,  vy: 650, rot0: -20, rot1: 420, size: 40 },
+      { delay: 0.32, vx: -202, vy: 690, rot0: 70,  rot1: -350, size: 38 },
+      { delay: 0.34, vx: -98,  vy: 710, rot0: -60, rot1: 310, size: 44 },
+      { delay: 0.36, vx: 8,    vy: 620, rot0: 35,  rot1: -280, size: 37 },
+      { delay: 0.38, vx: -162, vy: 730, rot0: -40, rot1: 360, size: 42 },
+      { delay: 0.40, vx: -64,  vy: 745, rot0: 55,  rot1: -320, size: 40 },
+      { delay: 0.42, vx: -186, vy: 760, rot0: -30, rot1: 380, size: 41 }
+    ];
+
+    specs.forEach((sp, i) => {
+      const img = document.createElement('img');
+      img.src = kernelSprites[i % kernelSprites.length];
+      img.alt = '';
+      img.className = 'falling-almond';
+      img.style.width = sp.size + 'px';
+      cascade.appendChild(img);
+      particles.push({ el: img, ...sp });
+    });
+
+    const trioLeft = document.querySelector('#heroTrio0 .hero__bag--l');
+    const trioRight = document.querySelector('#heroTrio0 .hero__bag--r');
+    const siteNav = document.querySelector('.site-nav');
+    const topBar = document.querySelector('.top-announcement-bar');
+
+    let rafPending = false;
+    function updatePour() {
+      rafPending = false;
+      if (siteNav) {
+        const barBottom = topBar ? Math.max(0, Math.ceil(topBar.getBoundingClientRect().bottom)) : 0;
+        siteNav.style.top = barBottom + 'px';
+      }
+
+      const heroRect = hero.getBoundingClientRect();
+      const scrollDistance = Math.max(280, hero.offsetHeight * 0.72);
+      const rawScroll = window.scrollY || window.pageYOffset || 0;
+      const progress = Math.max(0, Math.min(1, rawScroll / scrollDistance));
+
+      if (prefersReduced || heroRect.bottom < -40 || !document.getElementById('heroTrio0')?.classList.contains('is-active')) {
+        packet.style.transform = '';
+        if (trioLeft) trioLeft.style.opacity = '';
+        if (trioRight) trioRight.style.opacity = '';
+        particles.forEach(p => { p.el.style.opacity = '0'; });
+        return;
+      }
+
+      const isMobile = window.innerWidth <= 767;
+      // Tilt cleanly (-6deg -> -74deg) and follow scroll gently so pouch clears trio pills
+      const tiltEase = Math.min(1, progress * 1.45);
+      const angle = -6 - tiltEase * 68;
+      const shiftX = -tiltEase * (isMobile ? 12 : 18);
+      const shiftY = isMobile
+        ? Math.min(44, Math.max(0, rawScroll) * 0.14)
+        : Math.min(82, Math.max(0, rawScroll) * 0.22);
+      const scale = 1 - tiltEase * 0.08;
+      packet.style.transform = `translate3d(${shiftX.toFixed(1)}px, ${shiftY.toFixed(1)}px, 0) rotate(${angle.toFixed(1)}deg) scale(${scale.toFixed(3)})`;
+
+      const sideFade = Math.max(0.28, 1 - progress * 1.25);
+      if (trioLeft) trioLeft.style.opacity = String(sideFade);
+      if (trioRight) trioRight.style.opacity = String(sideFade);
+
+      // Spout coordinates in hero-local space (top-left tear rim of rotated packet)
+      const pRect = packet.getBoundingClientRect();
+      const mouthX = (pRect.left - heroRect.left) + pRect.width * (0.28 - tiltEase * 0.14);
+      const mouthY = (pRect.top - heroRect.top) + pRect.height * (0.18 + tiltEase * 0.26);
+      const spreadScale = isMobile ? 0.56 : 1;
+
+      particles.forEach(p => {
+        if (progress <= p.delay + 0.01) {
+          p.el.style.opacity = '0';
+          return;
+        }
+        const localT = Math.min(1, (progress - p.delay) / Math.max(0.45, 0.90 - p.delay));
+        const gravityT = localT * localT;
+        const px = mouthX + p.vx * spreadScale * localT - (p.size / 2);
+        const py = mouthY + (18 * localT + p.vy * (0.48 * localT + 0.52 * gravityT)) * (isMobile ? 0.52 : 1);
+        const rot = p.rot0 + p.rot1 * localT;
+        const pScale = (isMobile ? 0.78 : 1) * (0.82 + Math.min(0.36, localT * 0.38));
+        const fadeIn = Math.min(1, localT * 10);
+        const fadeOut = localT > 0.88 ? Math.max(0, 1 - (localT - 0.88) / 0.12) : 1;
+        p.el.style.opacity = String(fadeIn * fadeOut * 0.98);
+        p.el.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${rot.toFixed(1)}deg) scale(${pScale.toFixed(2)})`;
+      });
+    }
+
+    function schedulePour() {
+      if (!rafPending) {
+        rafPending = true;
+        window.requestAnimationFrame(updatePour);
+      }
+    }
+
+    if (typeof window !== 'undefined' && window.addEventListener) {
+      window.addEventListener('scroll', schedulePour, { passive: true });
+      window.addEventListener('resize', schedulePour, { passive: true });
+      document.querySelectorAll('.hero__trio-tab').forEach(tab => {
+        tab.addEventListener('click', schedulePour);
+      });
+      updatePour();
+    }
+  })();
+
+  /* Storefront City Filter & Photo Gallery Switcher */
+  (function initStoresInteractive() {
+    const storeFilterBtns = document.querySelectorAll('.store-filter-btn');
+    const storeCards = document.querySelectorAll('#storesGrid .loc-card');
+    if (storeFilterBtns.length && storeCards.length) {
+      storeFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          storeFilterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const city = btn.getAttribute('data-store-city') || 'all';
+          storeCards.forEach(card => {
+            const match = city === 'all' || card.getAttribute('data-city') === city;
+            card.style.display = match ? 'flex' : 'none';
+          });
+        });
+      });
+    }
+
+    document.querySelectorAll('.loc-card__thumb').forEach(thumb => {
+      thumb.addEventListener('click', () => {
+        const card = thumb.closest('.loc-card');
+        if (!card) return;
+        const mainImg = card.querySelector('.loc-card__main-img');
+        const fullSrc = thumb.getAttribute('data-full');
+        if (mainImg && fullSrc) mainImg.src = fullSrc;
+        card.querySelectorAll('.loc-card__thumb').forEach(t => t.classList.remove('is-active'));
+        thumb.classList.add('is-active');
+      });
+    });
+  })();
+
   // Initial load
   renderProducts('all');
   updateCartUI();
