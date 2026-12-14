@@ -10,134 +10,718 @@
      -------------------------------------------------------------------------- */
   const products = [
     {
-      id: 'pistachio-iranian',
-      name: 'Pistachio Iranian',
-      category: 'nuts',
+      id: "pistachio-iranian",
+      name: "Pistachio Iranian",
+      category: "nuts",
       rating: 5,
-      reviewCount: '1,400',
-      description: 'Authentic Iranian pistachios with a distinct aroma and naturally sweet crunch.',
-      img: 'assets/pistachio_iranian.webp',
-      badge: '-28% OFF',
+      reviewCount: "1,256",
+      description: "Authentic Iranian pistachios with a distinct aroma and naturally sweet taste.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pistachio-iranian-671583.webp",
+      badge: "-28% OFF",
       variants: {
-        '200g': { price: 429, mrp: 600, discount: '28% off' },
-        '400g': { price: 849, mrp: 1200, discount: '29% off' },
-        '1kg': { price: 2099, mrp: 3000, discount: '30% off' },
-        '2kg': { price: 3997, mrp: 5000, discount: '20% off' }
+        "200g": { price: 429, mrp: 600, discount: "28% off" },
+        "400g": { price: 849, mrp: 1200, discount: "29% off" },
+        "1kg": { price: 2099, mrp: 3000, discount: "30% off" },
+        "2kg": { price: 3997, mrp: 5000, discount: "20% off" }
       }
     },
     {
-      id: 'walnut-giri',
-      name: 'Chilean Walnut Giri',
-      category: 'nuts',
+      id: "pistachio-akhabri",
+      name: "Pistachio Akhabri",
+      category: "nuts",
       rating: 5,
-      reviewCount: '600',
-      description: 'Premium walnut kernels with a rich, earthy taste and brain-boosting Omega-3.',
-      img: 'assets/walnut_giri.webp',
-      badge: '-38% OFF',
+      reviewCount: "1,256",
+      description: "High-grade Akhabri pistachios known for their bold flavor and rich crunch.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pistachio-akhabri-967973.webp",
+      badge: "-24% OFF",
       variants: {
-        '200g': { price: 499, mrp: 800, discount: '38% off' },
-        '400g': { price: 949, mrp: 1600, discount: '40% off' },
-        '1kg': { price: 2299, mrp: 4000, discount: '42% off' },
-        '2kg': { price: 4499, mrp: 8000, discount: '44% off' }
+        "200g": { price: 459, mrp: 600, discount: "24% off" },
+        "400g": { price: 899, mrp: 1000, discount: "10% off" },
+        "1kg": { price: 2199, mrp: 2500, discount: "12% off" },
+        "2kg": { price: 4299, mrp: 5000, discount: "14% off" }
       }
     },
     {
-      id: 'melon-seeds',
-      name: 'Raw Melon Seeds',
-      category: 'seeds',
+      id: "almonds-california",
+      name: "Almonds California",
+      category: "nuts",
       rating: 5,
-      reviewCount: '2,300',
-      description: 'Light, crunchy melon seeds rich in plant protein and essential minerals.',
-      img: 'assets/melon_seeds.webp',
-      badge: '-17% OFF',
+      reviewCount: "1,256",
+      description: "High-quality California almonds, crunchy and nutritious, perfect for daily snacking.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/almonds-california-624172.webp",
+      badge: "-32% OFF",
       variants: {
-        '200g': { price: 289, mrp: 350, discount: '17% off' },
-        '400g': { price: 569, mrp: 750, discount: '24% off' },
-        '1kg': { price: 1399, mrp: 1800, discount: '22% off' },
-        '2kg': { price: 2699, mrp: 3200, discount: '15% off' }
+        "200g": { price: 270, mrp: 400, discount: "32% off" },
+        "400g": { price: 520, mrp: 800, discount: "35% off" },
+        "1kg": { price: 1200, mrp: 2000, discount: "40% off" },
+        "2kg": { price: 2250, mrp: 3000, discount: "25% off" }
       }
     },
     {
-      id: 'pumpkin-seeds',
-      name: 'Raw Pumpkin Seeds',
-      category: 'seeds',
+      id: "almonds-mamra-jambo",
+      name: "Almonds Mamra Jambo",
+      category: "nuts",
       rating: 5,
-      reviewCount: '2,200',
-      description: 'Superfood seeds rich in zinc, magnesium, and plant-based protein.',
-      img: 'assets/pumpkin_seeds.webp',
-      badge: '-45% OFF',
+      reviewCount: "1,256",
+      description: "Extra-large Mambra almonds known for their bold crunch and superior taste.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/8f181022-748c-4e17-84e3-a45f87183097/1786189726639_0.webp",
+      badge: "-22% OFF",
       variants: {
-        '200g': { price: 220, mrp: 400, discount: '45% off' },
-        '400g': { price: 420, mrp: 800, discount: '47% off' },
-        '1kg': { price: 999, mrp: 1800, discount: '44% off' },
-        '2kg': { price: 1899, mrp: 3500, discount: '45% off' }
+        "200g": { price: 1399, mrp: 1800, discount: "22% off" },
+        "400g": { price: 2599, mrp: 3600, discount: "28% off" },
+        "1kg": { price: 5170, mrp: 7000, discount: "26% off" },
+        "2kg": { price: 9999, mrp: 14000, discount: "29% off" }
       }
     },
     {
-      id: 'sunflower-seeds',
-      name: 'Raw Sunflower Seeds',
-      category: 'seeds',
+      id: "almonds-mamra-medium",
+      name: "Almonds Mamra Medium",
+      category: "nuts",
       rating: 5,
-      reviewCount: '800',
-      description: 'Light and crispy sunflower seeds with a mild nutty flavor and vitamin E.',
-      img: 'assets/sunflower_seeds.webp',
-      badge: '-26% OFF',
+      reviewCount: "1,256",
+      description: "Medium-sized Mambra almonds offering a balanced crunch and rich nutty flavor.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/almonds-mambra-medium-190587.webp",
+      badge: "-14% OFF",
       variants: {
-        '200g': { price: 149, mrp: 200, discount: '26% off' },
-        '400g': { price: 289, mrp: 400, discount: '27% off' },
-        '1kg': { price: 699, mrp: 950, discount: '26% off' },
-        '2kg': { price: 1299, mrp: 1800, discount: '27% off' }
+        "200g": { price: 1199, mrp: 1393, discount: "14% off" },
+        "400g": { price: 2299, mrp: 2900, discount: "21% off" },
+        "1kg": { price: 4599, mrp: 6000, discount: "23% off" },
+        "2kg": { price: 8999, mrp: 10977, discount: "18% off" }
       }
     },
     {
-      id: 'gourmet-cashews',
-      name: 'Gourmet Cashews (W240)',
-      category: 'nuts',
+      id: "cashew-jumbo",
+      name: "Cashew Jumbo",
+      category: "nuts",
       rating: 5,
-      reviewCount: '3,100',
-      description: 'King-size crunchy whole cashews, rich in healthy fats and buttery aroma.',
-      img: 'assets/cat_cashews.jpg',
-      badge: 'Best Seller',
+      reviewCount: "1,256",
+      description: "Large, premium cashews with a rich buttery taste and satisfying crunch.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/307d6a7f-38b9-4cd9-95d1-d06429a5e8bc/1785561583234_0.webp",
+      badge: "-20% OFF",
       variants: {
-        '200g': { price: 380, mrp: 500, discount: '24% off' },
-        '400g': { price: 740, mrp: 1000, discount: '26% off' },
-        '1kg': { price: 1750, mrp: 2300, discount: '23% off' },
-        '2kg': { price: 3399, mrp: 4500, discount: '24% off' }
+        "200g": { price: 399, mrp: 500, discount: "20% off" },
+        "400g": { price: 799, mrp: 1000, discount: "20% off" },
+        "1kg": { price: 1999, mrp: 2500, discount: "20% off" },
+        "2kg": { price: 3999, mrp: 5000, discount: "20% off" }
       }
     },
     {
-      id: 'premium-almonds',
-      name: 'Premium California Almonds',
-      category: 'nuts',
+      id: "cashew-medium",
+      name: "Cashew Medium",
+      category: "nuts",
       rating: 5,
-      reviewCount: '4,200',
-      description: 'Hand-selected 100% natural badam giri, packed with vitamin E and antioxidants.',
-      img: 'assets/cat_almonds.jpg',
-      badge: 'Top Choice',
+      reviewCount: "1,256",
+      description: "Medium-sized cashews ideal for cooking, snacking, and desserts.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/307d6a7f-38b9-4cd9-95d1-d06429a5e8bc/1785561583234_0.webp",
+      badge: "-15% OFF",
       variants: {
-        '200g': { price: 349, mrp: 480, discount: '27% off' },
-        '400g': { price: 680, mrp: 950, discount: '28% off' },
-        '1kg': { price: 1599, mrp: 2200, discount: '27% off' },
-        '2kg': { price: 3099, mrp: 4200, discount: '26% off' }
+        "200g": { price: 340, mrp: 400, discount: "15% off" },
+        "400g": { price: 599, mrp: 800, discount: "25% off" },
+        "1kg": { price: 1468, mrp: 2000, discount: "27% off" },
+        "2kg": { price: 2999, mrp: 4000, discount: "25% off" }
       }
     },
     {
-      id: 'afghani-raisins',
-      name: 'Afghani Green Raisins (Kishmish)',
-      category: 'dryfruits',
+      id: "cashew-regular",
+      name: "Cashew Regular",
+      category: "nuts",
       rating: 5,
-      reviewCount: '1,800',
-      description: 'Long sweet seedless green raisins, naturally sun-dried without chemicals.',
-      img: 'assets/cat_dryfruits.png',
-      badge: 'Natural Sweet',
+      reviewCount: "1,256",
+      description: "Medium-sized cashews ideal for cooking, snacking, and desserts.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/307d6a7f-38b9-4cd9-95d1-d06429a5e8bc/1785561583234_0.webp",
+      badge: "-7% OFF",
       variants: {
-        '200g': { price: 249, mrp: 350, discount: '28% off' },
-        '400g': { price: 480, mrp: 700, discount: '31% off' },
-        '1kg': { price: 1150, mrp: 1600, discount: '28% off' },
-        '2kg': { price: 2199, mrp: 3000, discount: '26% off' }
+        "200g": { price: 280, mrp: 300, discount: "7% off" },
+        "400g": { price: 549, mrp: 600, discount: "8% off" },
+        "1kg": { price: 1399, mrp: 1600, discount: "13% off" },
+        "2kg": { price: 2899, mrp: 3191, discount: "9% off" }
       }
     },
     {
+      id: "walnut-giri",
+      name: "Walnut Giri",
+      category: "nuts",
+      rating: 5,
+      reviewCount: "1,256",
+      description: "Premium walnut kernels with a rich, earthy taste and brain-boosting nutrients.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/walnut-giri-331613.webp",
+      badge: "-38% OFF",
+      variants: {
+        "200g": { price: 499, mrp: 800, discount: "38% off" },
+        "400g": { price: 949, mrp: 1600, discount: "41% off" },
+        "1kg": { price: 2299, mrp: 4000, discount: "43% off" },
+        "2kg": { price: 4499, mrp: 8000, discount: "44% off" }
+      }
+    },
+    {
+      id: "pecan-nuts",
+      name: "Pecan Nuts",
+      category: "nuts",
+      rating: 5,
+      reviewCount: "1,256",
+      description: "Premium pecan nuts with a soft crunch and naturally sweet, buttery taste.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/426e2e8c-73cb-4bb5-a1ff-94a2bb4f6a55/1786191573977_0.webp",
+      badge: "-42% OFF",
+      variants: {
+        "200g": { price: 699, mrp: 1200, discount: "42% off" },
+        "400g": { price: 1299, mrp: 2000, discount: "35% off" },
+        "1kg": { price: 3199, mrp: 4500, discount: "29% off" },
+        "2kg": { price: 6299, mrp: 8000, discount: "21% off" }
+      }
+    },
+    {
+      id: "brazil-nut",
+      name: "Brazil Nut",
+      category: "nuts",
+      rating: 5,
+      reviewCount: "1,256",
+      description: "Creamy, buttery Brazil nuts packed with selenium and healthy fats.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/541f0cc3-a786-49dc-b9b9-7dd1326b823e/1786190030595_0.webp",
+      badge: "-20% OFF",
+      variants: {
+        "200g": { price: 799, mrp: 999, discount: "20% off" },
+        "400g": { price: 1599, mrp: 1999, discount: "20% off" },
+        "1kg": { price: 3999, mrp: 6000, discount: "33% off" },
+        "2kg": { price: 7999, mrp: 9999, discount: "20% off" }
+      }
+    },
+    {
+      id: "macadamia",
+      name: "Macadamia",
+      category: "nuts",
+      rating: 5,
+      reviewCount: "1,256",
+      description: "Luxuriously creamy macadamia nuts with a mild, buttery flavor.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/438f3550-f695-4ecf-b42e-544e9824a62d/1785560888990_0.webp",
+      badge: "-24% OFF",
+      variants: {
+        "200g": { price: 759, mrp: 1000, discount: "24% off" },
+        "400g": { price: 1499, mrp: 1800, discount: "17% off" },
+        "1kg": { price: 3599, mrp: 4500, discount: "20% off" },
+        "2kg": { price: 6999, mrp: 8000, discount: "13% off" }
+      }
+    },
+    {
+      id: "afghani-raisin",
+      name: "Afghani Raisin",
+      category: "dryfruits",
+      rating: 5,
+      reviewCount: "1,256",
+      description: "Premium sun-dried raisins with a rich, naturally sweet flavor and soft chewy texture.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/e8db2e51-efd7-434a-918a-04dbe40d22a6/1786189494484_0.webp",
+      badge: "-33% OFF",
+      variants: {
+        "200g": { price: 400, mrp: 600, discount: "33% off" },
+        "400g": { price: 699, mrp: 999, discount: "30% off" },
+        "1kg": { price: 1799, mrp: 2000, discount: "10% off" },
+        "2kg": { price: 3400, mrp: 4000, discount: "15% off" }
+      }
+    },
+    {
+      id: "indian-long-raisin",
+      name: "Indian Long Raisin",
+      category: "dryfruits",
+      rating: 5,
+      reviewCount: "1,256",
+      description: "Naturally elongated Indian raisins with deep sweetness and chewy texture.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/indian-long-raisin-845906.webp",
+      badge: "-30% OFF",
+      variants: {
+        "200g": { price: 210, mrp: 299, discount: "30% off" },
+        "400g": { price: 399, mrp: 599, discount: "33% off" },
+        "1kg": { price: 999, mrp: 1500, discount: "33% off" },
+        "2kg": { price: 1998, mrp: 2500, discount: "20% off" }
+      }
+    },
+    {
+      id: "basil-seeds",
+      name: "Basil Seeds",
+      category: "seeds",
+      rating: 5,
+      reviewCount: "2,300",
+      description: "Naturally sourced basil seeds that swell when soaked, refreshing and nutrient-rich.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/852d7d16-f022-4d14-920f-4d7cbca77c24/1785561238271_0.webp",
+      badge: "-40% OFF",
+      variants: {
+        "200g": { price: 149, mrp: 250, discount: "40% off" },
+        "400g": { price: 299, mrp: 500, discount: "40% off" },
+        "1kg": { price: 549, mrp: 999, discount: "45% off" },
+        "2kg": { price: 1099, mrp: 1600, discount: "31% off" }
+      }
+    },
+    {
+      id: "chia-seeds",
+      name: "Chia Seeds",
+      category: "seeds",
+      rating: 5,
+      reviewCount: "3,300",
+      description: "Tiny nutrient-dense chia seeds rich in fiber, omega-3, and plant protein.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/chia-seeds-901440.webp",
+      badge: "-20% OFF",
+      variants: {
+        "200g": { price: 159, mrp: 200, discount: "20% off" },
+        "400g": { price: 319, mrp: 400, discount: "20% off" },
+        "1kg": { price: 799, mrp: 1000, discount: "20% off" },
+        "2kg": { price: 1599, mrp: 2000, discount: "20% off" }
+      }
+    },
+    {
+      id: "flax-seed",
+      name: "Flax Seed",
+      category: "seeds",
+      rating: 5,
+      reviewCount: "1,200",
+      description: "Natural roasted-ready flax seeds rich in plant Omega-3, dietary fiber, and antioxidants.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/flax-seed-398397.webp",
+      badge: "-26% OFF",
+      variants: {
+        "200g": { price: 149, mrp: 200, discount: "26% off" },
+        "400g": { price: 289, mrp: 400, discount: "28% off" },
+        "1kg": { price: 699, mrp: 1000, discount: "30% off" },
+        "2kg": { price: 1349, mrp: 2000, discount: "33% off" }
+      }
+    },
+    {
+      id: "melon-seeds",
+      name: "Melon Seeds",
+      category: "seeds",
+      rating: 5,
+      reviewCount: "2,300",
+      description: "Light, crunchy melon seeds rich in plant protein and minerals.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/melon-seeds-502391.webp",
+      badge: "-17% OFF",
+      variants: {
+        "200g": { price: 289, mrp: 350, discount: "17% off" },
+        "400g": { price: 569, mrp: 750, discount: "24% off" },
+        "1kg": { price: 1399, mrp: 1800, discount: "22% off" },
+        "2kg": { price: 2699, mrp: 3200, discount: "16% off" }
+      }
+    },
+    {
+      id: "pumpkin-seeds",
+      name: "Pumpkin Seeds",
+      category: "seeds",
+      rating: 5,
+      reviewCount: "2,200",
+      description: "Superfood green pumpkin seeds rich in zinc, magnesium, and plant-based protein.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/pumpkin-seeds-990462.webp",
+      badge: "-45% OFF",
+      variants: {
+        "200g": { price: 220, mrp: 400, discount: "45% off" },
+        "400g": { price: 419, mrp: 800, discount: "48% off" },
+        "1kg": { price: 999, mrp: 1400, discount: "29% off" },
+        "2kg": { price: 1899, mrp: 2500, discount: "24% off" }
+      }
+    },
+    {
+      id: "sunflower-seeds",
+      name: "Sunflower Seeds",
+      category: "seeds",
+      rating: 5,
+      reviewCount: "800",
+      description: "Light and crispy sunflower seeds with a mild nutty flavor.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/sunflower-seeds-160791.webp",
+      badge: "-26% OFF",
+      variants: {
+        "200g": { price: 149, mrp: 200, discount: "26% off" },
+        "400g": { price: 279, mrp: 400, discount: "30% off" },
+        "1kg": { price: 689, mrp: 800, discount: "14% off" },
+        "2kg": { price: 1349, mrp: 1600, discount: "16% off" }
+      }
+    },
+    {
+      id: "watermelon-seeds",
+      name: "Watermelon Seeds",
+      category: "seeds",
+      rating: 5,
+      reviewCount: "1,300",
+      description: "Crunchy watermelon seeds rich in protein, minerals, and healthy fats.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/watermelon-seeds-950215.webp",
+      badge: "-12% OFF",
+      variants: {
+        "200g": { price: 219, mrp: 250, discount: "12% off" },
+        "400g": { price: 429, mrp: 500, discount: "14% off" },
+        "1kg": { price: 999, mrp: 1250, discount: "20% off" },
+        "2kg": { price: 1899, mrp: 2500, discount: "24% off" }
+      }
+    },
+    {
+      id: "blueberry-dried",
+      name: "Blueberry Dried",
+      category: "berries",
+      rating: 5,
+      reviewCount: "1,600",
+      description: "Soft, chewy dried blueberries with a tangy-sweet taste and antioxidant benefits.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/5e613c49-d332-4b18-bcbf-fb571751da50/1785557246870_2.webp",
+      badge: "-56% OFF",
+      variants: {
+        "200g": { price: 399, mrp: 900, discount: "56% off" },
+        "400g": { price: 789, mrp: 1200, discount: "34% off" },
+        "1kg": { price: 1899, mrp: 2400, discount: "21% off" },
+        "2kg": { price: 3799, mrp: 4500, discount: "16% off" }
+      }
+    },
+    {
+      id: "cranberry-dried",
+      name: "Cranberry Dried",
+      category: "berries",
+      rating: 5,
+      reviewCount: "1,300",
+      description: "Sweet and slightly tart dried cranberries, perfect for snacking and baking.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/cranberry-dried-509203.webp",
+      badge: "-43% OFF",
+      variants: {
+        "200g": { price: 229, mrp: 400, discount: "43% off" },
+        "400g": { price: 449, mrp: 800, discount: "44% off" },
+        "1kg": { price: 1099, mrp: 1600, discount: "31% off" },
+        "2kg": { price: 2149, mrp: 3000, discount: "28% off" }
+      }
+    },
+    {
+      id: "6-part-gift-box",
+      name: "6-Part Gift Box",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "1,900",
+      description: "6-Grid Box (1.2kg) • Almonds, Raisins, Cashews, Pistachios, Apricot, Custom.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/6-part-gift-box-077025.webp",
+      badge: "-10% OFF",
+      variants: {
+        "Option A (Healthy Mix)": { price: 1899, mrp: 2099, discount: "10% off" },
+        "Option B (Cranberry)": { price: 1899, mrp: 2099, discount: "10% off" },
+        "Option C (Protein Beans)": { price: 1899, mrp: 2099, discount: "10% off" }
+      }
+    },
+    {
+      id: "8-part-gift-box",
+      name: "8-Part Gift Box",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "1,200",
+      description: "8-Grid Box (1kg) • Almonds, Raisins, Pistachios, Cashews, Apricot, Walnut Giri, Cranberry.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/8-part-gift-box-006974.webp",
+      badge: "-10% OFF",
+      variants: {
+        "Option A (Healthy Mix)": { price: 1799, mrp: 1999, discount: "10% off" },
+        "Option B (Dates Kami)": { price: 1799, mrp: 1999, discount: "10% off" },
+        "Option C (Raisin Munakka)": { price: 1799, mrp: 1999, discount: "10% off" },
+        "Option D (Protein Beans)": { price: 1799, mrp: 1999, discount: "10% off" }
+      }
+    },
+    {
+      id: "gift-box-10-x-10-pink",
+      name: "Gift Box 10 x 10 Pink",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "1,256",
+      description: "Premium Gift Box (300g) • Almond, Pistachio, Cashew, Raisin.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/10-x-10-gift-box-red-662539.webp",
+      badge: "-25% OFF",
+      variants: {
+        "300g": { price: 599, mrp: 799, discount: "25% off" }
+      }
+    },
+    {
+      id: "gift-box-10-x-10-red",
+      name: "Gift Box 10 x 10 Red",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "1,256",
+      description: "Premium Gift Box (300g) • Almond, Pistachio, Raisin, Cashew.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/gift-box-10-x-10-red-377658.webp",
+      badge: "-22% OFF",
+      variants: {
+        "300g": { price: 699, mrp: 899, discount: "22% off" }
+      }
+    },
+    {
+      id: "magnetic-gift-box-blue",
+      name: "Magnetic Gift Box Blue",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "2,000",
+      description: "Premium Gift Box (600g) • Almond, Cashew, Pistachio, Raisin.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/magnetic-gift-box-blue-926642.webp",
+      badge: "-13% OFF",
+      variants: {
+        "600g": { price: 1299, mrp: 1499, discount: "13% off" }
+      }
+    },
+    {
+      id: "magnetic-gift-box-cream",
+      name: "Magnetic Gift Box Cream",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "1,700",
+      description: "Magnetic Box (600g) • Almonds, Cashews, Pistachios, Raisins.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/magnetic-gift-box-cream-249916.webp",
+      badge: "-13% OFF",
+      variants: {
+        "600g": { price: 1299, mrp: 1499, discount: "13% off" }
+      }
+    },
+    {
+      id: "magnetic-gift-box-pink",
+      name: "Magnetic Gift Box Pink",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "2,300",
+      description: "Magnetic Box (600g) • Almonds, Cashews, Healthy Mix, Raisins.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/magnetic-gift-box-pink-409978.webp",
+      badge: "-13% OFF",
+      variants: {
+        "600g": { price: 1299, mrp: 1499, discount: "13% off" }
+      }
+    },
+    {
+      id: "mdf-3-jar-gift-box-pink",
+      name: "MDF 3-Jar Gift Box Pink",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "700",
+      description: "Premium Gift Box (600g) • Almond, Pistachio, Cashew.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-3-jar-gift-box-pink-196513.webp",
+      badge: "-14% OFF",
+      variants: {
+        "600g": { price: 1199, mrp: 1399, discount: "14% off" }
+      }
+    },
+    {
+      id: "mdf-3-jar-gift-box-white",
+      name: "MDF 3-JAR Gift Box White",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "1,256",
+      description: "This curated Premium Gift Hamper features a wholesome assortment of Dry Fruits.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-3-jar-gift-box-231226.webp",
+      badge: "-14% OFF",
+      variants: {
+        "600g": { price: 1199, mrp: 1399, discount: "14% off" }
+      }
+    },
+    {
+      id: "mdf-4-jar-gift-box-blue-peacock",
+      name: "MDF 4-Jar Gift Box Blue Peacock",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "1,100",
+      description: "MDF Box (800g) • Almonds, Walnut Giri, Cashews, Raisins.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-4-jar-gift-box-blue-peacock-625841.webp",
+      badge: "-11% OFF",
+      variants: {
+        "800g": { price: 1699, mrp: 1899, discount: "11% off" }
+      }
+    },
+    {
+      id: "mdf-4-jar-gift-box-traditional-green",
+      name: "MDF 4-Jar Gift Box Traditional Green",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "1,300",
+      description: "MDF Box (800g) • Almonds, Pistachios, Raisins, Cashews.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-4-jar-gift-box-traditional-green-077827.webp",
+      badge: "-11% OFF",
+      variants: {
+        "800g": { price: 1699, mrp: 1899, discount: "11% off" }
+      }
+    },
+    {
+      id: "mdf-4-jar-gift-box-white-lotus",
+      name: "MDF 4-JAR Gift Box White Lotus",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "2,500",
+      description: "MDF Box (800g) • Almonds, Blueberry, Cashews, Raisins.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-4-jar-gift-box-white-lotus-987048.webp",
+      badge: "-11% OFF",
+      variants: {
+        "800g": { price: 1699, mrp: 1899, discount: "11% off" }
+      }
+    },
+    {
+      id: "mdf-4-jar-gift-box-wooden-heritage",
+      name: "MDF 4-Jar Gift Box Wooden Heritage",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "1,400",
+      description: "MDF Box (800g) • Almonds, Raisins, Cashews, Panchratan.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-4-jar-gift-box-wooden-331192.webp",
+      badge: "-11% OFF",
+      variants: {
+        "800g": { price: 1699, mrp: 1899, discount: "11% off" }
+      }
+    },
+    {
+      id: "mdf-6-jar-gift-box",
+      name: "MDF 6-JAR Gift Box Blue",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "2,000",
+      description: "MDF Trunk (1.2kg) • Almonds, Cashews, Pistachios, Raisins, Apricot, Walnut Giri.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-6-jar-gift-box-blue-925335.webp",
+      badge: "-8% OFF",
+      variants: {
+        "1.2kg": { price: 2299, mrp: 2499, discount: "8% off" }
+      }
+    },
+    {
+      id: "mdf-6-jar-gift-box-white",
+      name: "MDF 6-JAR Gift Box White",
+      category: "hampers",
+      rating: 5,
+      reviewCount: "1,100",
+      description: "MDF Trunk (1.2kg) • Almonds, Raisins, Pistachios, Cashews, Apricot, Healthy Mix.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/mdf-6-jar-gift-box-white-542459.webp",
+      badge: "-8% OFF",
+      variants: {
+        "1.2kg": { price: 2299, mrp: 2499, discount: "8% off" }
+      }
+    },
+    {
+      id: "berry-raisin-delight-combo-kit",
+      name: "Berry & Raisin Delight Combo Kit",
+      category: "combos",
+      rating: 5,
+      reviewCount: "2,000",
+      description: "A premium blend of crunchy walnut, rich berries and naturally sweet raisins, carefully selected for a delicious mix of flavours and textures.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/berry-raisin-delight-combo-kit-076541.webp",
+      badge: "-18% OFF",
+      variants: {
+        "1kg": { price: 1799, mrp: 2199, discount: "18% off" }
+      }
+    },
+    {
+      id: "cashew-berry-indulgence-combo",
+      name: "Cashew & Berry Indulgence Combo",
+      category: "combos",
+      rating: 5,
+      reviewCount: "2,400",
+      description: "Jumbo cashews and California almonds meet luscious berries and premium raisins in a rich, indulgent dry fruit selection.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/cashew-berry-indulgence-combo-235593.webp",
+      badge: "-23% OFF",
+      variants: {
+        "1kg": { price: 1699, mrp: 2199, discount: "23% off" }
+      }
+    },
+    {
+      id: "classic-5-seed-combo-kit",
+      name: "Classic 5 Seed Combo Kit",
+      category: "combos",
+      rating: 5,
+      reviewCount: "2,300",
+      description: "A wholesome assortment of five favourite seeds, carefully selected to bring variety, crunch and natural goodness to your everyday snacking.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/classic-5-seed-combo-kit-283479.webp",
+      badge: "-23% OFF",
+      variants: {
+        "1kg": { price: 999, mrp: 1299, discount: "23% off" }
+      }
+    },
+    {
+      id: "daily-5-super-seeds-combo-kit",
+      name: "Daily 5 Super Seeds Combo Kit",
+      category: "combos",
+      rating: 5,
+      reviewCount: "700",
+      description: "A versatile five-seed assortment bringing together chia, flax, pumpkin, sunflower and basil seeds for everyday mindful snacking.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/daily-5-super-seeds-combo-kit-923363.webp",
+      badge: "-20% OFF",
+      variants: {
+        "1kg": { price: 799, mrp: 999, discount: "20% off" }
+      }
+    },
+    {
+      id: "gourmet-5-nut-selection-combo-kit",
+      name: "Gourmet 5-Nut Selection Combo Kit",
+      category: "combos",
+      rating: 5,
+      reviewCount: "600",
+      description: "An exquisite selection of gourmet nuts featuring Mamra almonds, Iranian pistachios, macadamias, hazelnuts and cashews.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/gourmet-5-nut-selection-combo-kit-281926.webp",
+      badge: "-17% OFF",
+      variants: {
+        "1kg": { price: 2499, mrp: 3000, discount: "17% off" }
+      }
+    },
+    {
+      id: "gourmet-nut-pecan-combo-kit",
+      name: "Gourmet Nut & Pecan Combo Kit",
+      category: "combos",
+      rating: 5,
+      reviewCount: "2,100",
+      description: "A refined mix of creamy macadamias, Mamra almonds, walnuts, pecans and cashews, crafted for a rich and satisfying snacking experience.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/gourmet-nut-pecan-combo-kit-822976.webp",
+      badge: "-14% OFF",
+      variants: {
+        "1kg": { price: 3599, mrp: 4200, discount: "14% off" }
+      }
+    },
+    {
+      id: "royal-5-nut-selection-combo-kit",
+      name: "Royal 5-Nut Selection Combo Kit",
+      category: "combos",
+      rating: 5,
+      reviewCount: "1,600",
+      description: "A rich five-nut assortment combining Mamra almonds, Brazil nuts, walnuts, pecans and premium cashews for a beautifully balanced crunch.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/royal-5-nut-selection-combo-kit-525964.webp",
+      badge: "-18% OFF",
+      variants: {
+        "1kg": { price: 3300, mrp: 4000, discount: "18% off" }
+      }
+    },
+    {
+      id: "signature-5-nut-selection-combo-kit",
+      name: "Signature 5-Nut Selection Combo Kit",
+      category: "combos",
+      rating: 5,
+      reviewCount: "1,700",
+      description: "A thoughtfully balanced selection of five premium nuts, bringing together cashews, almonds, walnuts, pistachios and Brazil nuts.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/signature-5-nut-selection-combo-kit-115131.webp",
+      badge: "-17% OFF",
+      variants: {
+        "1kg": { price: 2499, mrp: 3000, discount: "17% off" }
+      }
+    },
+    {
+      id: "ultimate-almond-nuts-combo-kit",
+      name: "Ultimate Almond & Nuts Combo Kit",
+      category: "combos",
+      rating: 5,
+      reviewCount: "1,200",
+      description: "An indulgent assortment of jumbo cashews, premium pistachios, hazelnuts and two distinctive varieties of almonds.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/ultimate-almond-nuts-combo-kit-688304.webp",
+      badge: "-18% OFF",
+      variants: {
+        "1kg": { price: 3300, mrp: 4000, discount: "18% off" }
+      }
+    },
+    {
+      id: "wellness-5-seed-combo-kit",
+      name: "Wellness 5 Seed Combo Kit",
+      category: "combos",
+      rating: 5,
+      reviewCount: "2,300",
+      description: "A thoughtfully curated blend of five popular seeds, offering a delicious variety of textures and natural goodness for everyday routines.",
+      img: "https://cpstzrefhwjievvxnakz.supabase.co/storage/v1/object/public/product-images/gallery/wellness-5-seed-combo-kit-082910.webp",
+      badge: "-25% OFF",
+      variants: {
+        "1kg": { price: 899, mrp: 1199, discount: "25% off" }
+      }
+    }
+  ];
+
+  // Aliases so existing Hero / UFO / Gifting quick-add buttons map cleanly to live catalog items
+  const idAliases = {
+    'gourmet-cashews': 'cashew-jumbo',
+    'premium-almonds': 'almonds-california',
+    'afghani-raisins': 'afghani-raisin',
+    'dried-berries': 'blueberry-dried',
+    'luxury-gift-hamper': 'mdf-6-jar-gift-box',
+    'corporate-gift-box': '6-part-gift-box'
+  };
+
+  // Fallback item strictly for legacy Hero quick-add button outside #shop
+  const legacyQuickAddItems = {
+    'imported-dates': {
       id: 'imported-dates',
       name: 'Imported Medjool Dates',
       category: 'dates',
@@ -145,67 +729,19 @@
       reviewCount: '2,900',
       description: 'Soft, moist, caramel-like royal dates imported from premier desert palm groves.',
       img: 'assets/cat_dates.png',
-      badge: 'Royal Grade',
+      badge: '-33% OFF',
       variants: {
-        '200g': { price: 299, mrp: 450, discount: '33% off' },
-        '400g': { price: 580, mrp: 900, discount: '35% off' },
-        '1kg': { price: 1399, mrp: 2000, discount: '30% off' },
-        '2kg': { price: 2699, mrp: 3800, discount: '29% off' }
-      }
-    },
-    {
-      id: 'dried-berries',
-      name: 'Dried Berries Mix',
-      category: 'berries',
-      rating: 5,
-      reviewCount: '1,100',
-      description: 'Plump, tangy sweet dried cranberries and blueberries loaded with antioxidants.',
-      img: 'assets/cat_berries.png',
-      badge: 'Superfood',
-      variants: {
-        '200g': { price: 329, mrp: 450, discount: '26% off' },
-        '400g': { price: 640, mrp: 900, discount: '28% off' },
-        '1kg': { price: 1499, mrp: 2100, discount: '28% off' },
-        '2kg': { price: 2899, mrp: 4000, discount: '27% off' }
-      }
-    },
-    {
-      id: 'luxury-gift-hamper',
-      name: 'Royal Wooden Gift Hamper',
-      category: 'hampers',
-      rating: 5,
-      reviewCount: '950',
-      description: 'Handcrafted luxury wooden box with 4 premium containers of Pistachio, Walnut, Cashew & Almond.',
-      img: 'assets/gift_boxes_banner.jpg',
-      badge: 'Festive Special',
-      variants: {
-        '200g': { price: 1999, mrp: 2500, discount: '20% off' },
-        '400g': { price: 2999, mrp: 3800, discount: '21% off' },
-        '1kg': { price: 4999, mrp: 6500, discount: '23% off' },
-        '2kg': { price: 8999, mrp: 11500, discount: '21% off' }
-      }
-    },
-    {
-      id: 'corporate-gift-box',
-      name: 'DFF Executive Corporate Box',
-      category: 'hampers',
-      rating: 5,
-      reviewCount: '650',
-      description: 'Elegant gold-embossed presentation box with assorted dry fruits and custom branding.',
-      img: 'assets/hero_dff_art.jpg',
-      badge: 'Corporate Choice',
-      variants: {
-        '200g': { price: 1299, mrp: 1800, discount: '27% off' },
-        '400g': { price: 2199, mrp: 2900, discount: '24% off' },
-        '1kg': { price: 3899, mrp: 5000, discount: '22% off' },
-        '2kg': { price: 6999, mrp: 9000, discount: '22% off' }
+        '200g': { price: 299, mrp: 450, discount: '33% off' }
       }
     }
-  ];
+  };
 
-  // Selected weight cache per product in catalog
+  // Selected weight/option cache per product in catalog
   const selectedWeights = {};
-  products.forEach(p => selectedWeights[p.id] = '200g');
+  products.forEach(p => {
+    const keys = Object.keys(p.variants);
+    selectedWeights[p.id] = keys[0] || '200g';
+  });
 
   /* --------------------------------------------------------------------------
      2. CART STATE & LOCALSTORAGE
@@ -226,11 +762,14 @@
   }
 
   function addToCart(productId, weight = '200g') {
-    const prod = products.find(p => p.id === productId);
+    const resolvedId = idAliases[productId] || productId;
+    const prod = products.find(p => p.id === resolvedId) || legacyQuickAddItems[resolvedId];
     if (!prod) return;
 
-    const variant = prod.variants[weight] || prod.variants['200g'];
-    const existing = cart.find(item => item.id === productId && item.weight === weight);
+    const variantKeys = Object.keys(prod.variants);
+    const effectiveWeight = prod.variants[weight] ? weight : (variantKeys[0] || weight);
+    const variant = prod.variants[effectiveWeight];
+    const existing = cart.find(item => item.id === prod.id && item.weight === effectiveWeight);
 
     if (existing) {
       existing.qty += 1;
@@ -241,13 +780,13 @@
         price: variant.price,
         mrp: variant.mrp,
         img: prod.img,
-        weight: weight,
+        weight: effectiveWeight,
         qty: 1
       });
     }
 
     saveCart();
-    showToast(`Added ${prod.name} (${weight}) to your bag!`);
+    showToast(`Added ${prod.name} (${effectiveWeight}) to your bag!`);
     openCart();
   }
 
@@ -480,26 +1019,36 @@
   let currentSearchQuery = '';
 
   const searchSynonyms = {
-    'badam': ['almond', 'badam', 'बादाम'],
-    'बादाम': ['almond', 'badam', 'बादाम'],
+    'badam': ['almond', 'mamra', 'badam', 'बादाम'],
+    'बादाम': ['almond', 'mamra', 'badam', 'बादाम'],
     'kaju': ['cashew', 'kaju', 'काजू'],
     'काजू': ['cashew', 'kaju', 'काजू'],
-    'pista': ['pistachio', 'pista', 'पिस्ता'],
-    'पिस्ता': ['pistachio', 'pista', 'पिस्ता'],
+    'pista': ['pistachio', 'akhabri', 'iranian', 'pista', 'पिस्ता'],
+    'पिस्ता': ['pistachio', 'akhabri', 'iranian', 'pista', 'पिस्ता'],
     'akhrot': ['walnut', 'akhrot', 'अखरोट'],
     'अखरोट': ['walnut', 'akhrot', 'अखरोट'],
-    'khajoor': ['date', 'khajoor', 'खजूर', 'medjool', 'kalmi'],
-    'खजूर': ['date', 'khajoor', 'खजूर', 'medjool', 'kalmi'],
-    'kishmish': ['raisin', 'kishmish', 'किशमिश', 'munakka'],
-    'किशमिश': ['raisin', 'kishmish', 'किशमिश', 'munakka'],
-    'anjeer': ['anjeer', 'fig', 'अंजीर'],
-    'अंजीर': ['anjeer', 'fig', 'अंजीर'],
-    'seed': ['seed', 'pumpkin', 'melon', 'sunflower', 'chia', 'बीज'],
-    'बीज': ['seed', 'pumpkin', 'melon', 'sunflower', 'chia', 'बीज'],
-    'gift': ['hamper', 'box', 'gift', 'गिफ्ट', 'बॉक्स'],
-    'hamper': ['hamper', 'box', 'gift', 'गिफ्ट', 'बॉक्स'],
-    'गिफ्ट': ['hamper', 'box', 'gift', 'गिफ्ट', 'बॉक्स']
+    'khajoor': ['date', 'khajoor', 'खजूर', 'dates kami'],
+    'खजूर': ['date', 'khajoor', 'खजूर', 'dates kami'],
+    'kishmish': ['raisin', 'munakka', 'kishmish', 'किशमिश'],
+    'किशमिश': ['raisin', 'munakka', 'kishmish', 'किशमिश'],
+    'alsi': ['flax', 'alsi', 'अलसी'],
+    'sabja': ['basil', 'sabja', 'सब्जा'],
+    'seed': ['seed', 'pumpkin', 'melon', 'watermelon', 'sunflower', 'chia', 'flax', 'basil', 'बीज'],
+    'बीज': ['seed', 'pumpkin', 'melon', 'watermelon', 'sunflower', 'chia', 'flax', 'basil', 'बीज'],
+    'berry': ['berry', 'berries', 'blueberry', 'cranberry'],
+    'combo': ['combo', 'kit', 'selection'],
+    'gift': ['hamper', 'box', 'gift', 'mdf', 'magnetic', 'trunk', 'jar', 'गिफ्ट', 'बॉक्स'],
+    'hamper': ['hamper', 'box', 'gift', 'mdf', 'magnetic', 'trunk', 'jar', 'गिफ्ट', 'बॉक्स'],
+    'गिफ्ट': ['hamper', 'box', 'gift', 'mdf', 'magnetic', 'trunk', 'jar', 'गिफ्ट', 'बॉक्स']
   };
+
+  function escHtml(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function escAttr(str) {
+    return String(str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  }
 
   function renderProducts(filter = 'all', searchQuery = '') {
     if (!productsGrid) return;
@@ -522,7 +1071,8 @@
         const pName = p.name.toLowerCase();
         const pDesc = p.description.toLowerCase();
         const pCat = p.category.toLowerCase();
-        return searchTerms.some(term => pName.includes(term) || pDesc.includes(term) || pCat.includes(term));
+        const pVars = Object.keys(p.variants).join(' ').toLowerCase();
+        return searchTerms.some(term => pName.includes(term) || pDesc.includes(term) || pCat.includes(term) || pVars.includes(term));
       });
     }
 
@@ -530,10 +1080,10 @@
       productsGrid.innerHTML = `
         <div style="grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--cream-dim);">
           <div style="font-size:3rem;margin-bottom:12px;">🔍</div>
-          <h3 style="font-family:var(--font-serif);font-size:1.8rem;color:#fff;margin-bottom:8px;">No Products Found for "${searchQuery}"</h3>
-          <p style="font-size:0.9rem;">Showing 0 products. Tap below to see all items.</p>
+          <h3 style="font-family:var(--font-serif);font-size:1.8rem;color:#fff;margin-bottom:8px;">No Products Found${searchQuery ? ` for "${escHtml(searchQuery)}"` : ''}</h3>
+          <p style="font-size:0.9rem;">Showing 0 products. Tap below to see all ${products.length} items.</p>
           <button type="button" class="button-039" style="margin-top:16px;padding:10px 20px;" onclick="window.DFF.clearSearch()">
-            <span>Show All 16 Products</span>
+            <span>Show All ${products.length} Products</span>
           </button>
         </div>
       `;
@@ -541,24 +1091,40 @@
     }
 
     productsGrid.innerHTML = filtered.map(p => {
-      const currentWeight = selectedWeights[p.id] || '200g';
-      const variant = p.variants[currentWeight] || p.variants['200g'];
+      const weightKeys = Object.keys(p.variants);
+      const currentWeight = p.variants[selectedWeights[p.id]] ? selectedWeights[p.id] : weightKeys[0];
+      const variant = p.variants[currentWeight];
+      const pct = variant.mrp > variant.price ? Math.round(((variant.mrp - variant.price) / variant.mrp) * 100) : 0;
+      const badgeLabel = pct > 0 ? `-${pct}% OFF` : p.badge;
+
+      const hasLongLabel = weightKeys.some(w => w.length > 8);
+      const cols = hasLongLabel ? Math.min(weightKeys.length, 2) : Math.min(weightKeys.length, 4);
+      const gridStyle = weightKeys.length === 1 && !hasLongLabel
+        ? 'grid-template-columns: minmax(110px, 160px); justify-content: center;'
+        : `grid-template-columns: repeat(${cols}, 1fr);`;
+      const btnStyle = hasLongLabel
+        ? 'font-size:0.7rem;padding:6px 6px;white-space:normal;line-height:1.25;'
+        : '';
 
       return `
         <div class="prod-card" id="card_${p.id}">
-          <span class="chip" style="position:absolute;top:16px;left:16px;font-size:0.7rem;padding:4px 10px;background:#E53935;color:#fff;border-color:#fff;">${p.badge}</span>
+          <span class="chip" style="position:absolute;top:16px;left:16px;font-size:0.7rem;padding:4px 10px;background:#E53935;color:#fff;border-color:#fff;z-index:2;">${badgeLabel}</span>
           <div class="prod-card__img-wrap">
-            <img src="${p.img}" alt="${p.name}" loading="lazy">
+            <img src="${p.img}" alt="${escHtml(p.name)}" loading="lazy">
           </div>
-          <h3 class="prod-card__title">${p.name}</h3>
-          <div class="prod-card__notes">${p.description}</div>
+          <div style="font-size:0.75rem;color:#F3C668;margin-bottom:4px;font-weight:700;letter-spacing:1px;">
+            ★★★★★ <span style="color:var(--cream-dim);letter-spacing:0;font-weight:600;">(${p.reviewCount})</span>
+          </div>
+          <h3 class="prod-card__title">${escHtml(p.name)}</h3>
+          <div class="prod-card__notes">${escHtml(p.description)}</div>
           
-          <!-- Weight selector pills -->
-          <div class="prod-card__weights">
-            ${['200g', '400g', '1kg', '2kg'].map(w => `
+          <!-- Weight / Variant selector pills -->
+          <div class="prod-card__weights" style="${gridStyle}">
+            ${weightKeys.map(w => `
               <button type="button" 
                 class="prod-card__weight-btn ${w === currentWeight ? 'active' : ''}" 
-                onclick="window.DFF.selectWeight('${p.id}', '${w}')">${w}</button>
+                style="${btnStyle}"
+                onclick="window.DFF.selectWeight('${escAttr(p.id)}', '${escAttr(w)}')">${escHtml(w)}</button>
             `).join('')}
           </div>
 
@@ -571,7 +1137,7 @@
             <span class="prod-card__discount">${variant.discount}</span>
           </div>
 
-          <button type="button" class="button-039" style="width:100%;font-size:1.1rem;padding:12px 16px;" onclick="window.DFF.addFromCatalog('${p.id}')">
+          <button type="button" class="button-039" style="width:100%;font-size:1.1rem;padding:12px 16px;" onclick="window.DFF.addFromCatalog('${escAttr(p.id)}')">
             <span>+ Add To Cart</span>
           </button>
         </div>
@@ -1057,14 +1623,16 @@
     selectWeight: function (productId, weight) {
       selectedWeights[productId] = weight;
       const activeFilter = document.querySelector('.shop-filter-btn.active')?.getAttribute('data-filter') || 'all';
-      renderProducts(activeFilter);
+      renderProducts(activeFilter, currentSearchQuery);
     },
     addFromCatalog: function (productId) {
-      const weight = selectedWeights[productId] || '200g';
+      const prod = products.find(p => p.id === productId);
+      const fallback = prod ? Object.keys(prod.variants)[0] : '200g';
+      const weight = (prod && prod.variants[selectedWeights[productId]]) ? selectedWeights[productId] : fallback;
       addToCart(productId, weight);
     },
     addCustomGiftBox: function () {
-      addToCart('luxury-gift-hamper', '200g');
+      addToCart('mdf-6-jar-gift-box', '1.2kg');
     },
     openCheckoutModal,
     closeCheckoutModal,
@@ -1079,8 +1647,8 @@
       currentSearchQuery = '';
       const inp = document.getElementById('catalogSearchInput');
       if (inp) inp.value = '';
-      const activeFilter = document.querySelector('.shop-filter-btn.active')?.getAttribute('data-filter') || 'all';
-      renderProducts(activeFilter, '');
+      filterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === 'all'));
+      renderProducts('all', '');
     }
   };
 
