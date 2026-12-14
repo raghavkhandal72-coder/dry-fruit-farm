@@ -1955,18 +1955,24 @@ body[data-cart-status="open"] .cart-drawer {
 .pay-app-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 7px;
+  gap: 7px;
+  margin-top: 9px;
 }
 .pay-app-pill {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 27px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #E2D9C8;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+.pay-app-pill svg {
+  display: block;
+  height: 17px;
+  width: auto;
 }
 
 .upi-qr-box {
@@ -2011,15 +2017,15 @@ body[data-cart-status="open"] .cart-drawer {
 .upi-apps-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 9px;
   margin: 12px 0 10px;
 }
 .upi-app-btn {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 10px 10px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
   border-radius: 12px;
   border: 1.5px solid #E2D9C8;
   background: #FAF7F2;
@@ -2029,18 +2035,35 @@ body[data-cart-status="open"] .cart-drawer {
   font-weight: 800;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 }
 .upi-app-btn:hover {
   transform: translateY(-2px);
   border-color: #0E1B2E;
-  background: #F3C668;
+  background: #FFF6DC;
+  box-shadow: 0 4px 12px rgba(14, 27, 46, 0.12);
 }
-.upi-app-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
+.upi-app-btn__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.upi-app-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+.upi-app-btn__arrow {
+  font-size: 0.78rem;
+  color: #64748B;
+  font-weight: 700;
 }
 .pay-extra-box {
   background: rgba(14, 27, 46, 0.7);
