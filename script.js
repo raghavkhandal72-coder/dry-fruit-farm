@@ -728,7 +728,7 @@
       rating: 5,
       reviewCount: '2,900',
       description: 'Soft, moist, caramel-like royal dates imported from premier desert palm groves.',
-      img: 'assets/cat_dates.png',
+      img: 'assets/cat_dates.webp',
       badge: '-33% OFF',
       variants: {
         '200g': { price: 299, mrp: 450, discount: '33% off' }
