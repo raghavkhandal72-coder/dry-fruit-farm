@@ -1,4 +1,40 @@
 User-agent: *
 Allow: /
 
+# Major Search & Image Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# Generative Engine Optimization (GEO / AI Search)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
 Sitemap: https://raghavkhandal72-coder.github.io/dry-fruit-farm/sitemap.xml
+# AI Context Guide: https://raghavkhandal72-coder.github.io/dry-fruit-farm/llms.txt

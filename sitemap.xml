@@ -1,48 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/</loc>
-    <lastmod>2026-09-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://raghavkhandal72-coder.github.io/dry-fruit-farm/"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://raghavkhandal72-coder.github.io/dry-fruit-farm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://raghavkhandal72-coder.github.io/dry-fruit-farm/"/>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/#shop</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/#superfoods</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/#benefits</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/#gifting</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/#reviews</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/#stores</loc>
-    <lastmod>2026-09-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/gift_boxes_banner.webp</image:loc>
+      <image:title>Dry Fruit Farm Luxury Festive &amp; Corporate Gift Hampers</image:title>
+      <image:caption>Handcrafted dry fruit gift hampers and wooden keepsake boxes by Dry Fruit Farm Jaipur &amp; Jodhpur</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/dff_almond_packet.webp</image:loc>
+      <image:title>Dry Fruit Farm California Jumbo Almonds (Badam Giri)</image:title>
+      <image:caption>100% natural vacuum-sealed California almonds rich in Vitamin E</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/pistachio_iranian.webp</image:loc>
+      <image:title>Dry Fruit Farm Authentic Iranian Pistachios (Pista)</image:title>
+      <image:caption>Roasted &amp; lightly salted natural open-shell Iranian pistachios</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/walnut_giri.webp</image:loc>
+      <image:title>Dry Fruit Farm Chilean Walnut Kernels (Akhrot Giri)</image:title>
+      <image:caption>Extra light Omega-3 rich walnut halves with zero bitterness</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/cat_cashews.webp</image:loc>
+      <image:title>Dry Fruit Farm Gourmet Whole Cashews (Jumbo Kaju)</image:title>
+      <image:caption>Crispy graded jumbo cashews hand-selected for daily snacking &amp; gifting</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/cat_dates.webp</image:loc>
+      <image:title>Dry Fruit Farm Imported Medjool &amp; Kimia Dates (Khajoor)</image:title>
+      <image:caption>Soft naturally sweet imported dates rich in dietary fiber &amp; minerals</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/cat_dryfruits.webp</image:loc>
+      <image:title>Dry Fruit Farm Afghani Raisins &amp; Premium Anjeer</image:title>
+      <image:caption>Sun-dried Afghani kishmish and dried figs direct from harvest estates</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/corp_gift_hero.webp</image:loc>
+      <image:title>Dry Fruit Farm Custom Corporate &amp; Wedding Wooden Gift Trunk</image:title>
+      <image:caption>Bulk customized Diwali &amp; wedding hampers with GST invoice and Pan-India delivery</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/pumpkin_seeds.webp</image:loc>
+      <image:title>Dry Fruit Farm Raw Superfood Pumpkin, Chia &amp; Melon Seeds</image:title>
+      <image:caption>Protein-dense raw pepitas and daily super seeds mix</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://raghavkhandal72-coder.github.io/dry-fruit-farm/assets/newsletter_dryfruit_bowl.webp</image:loc>
+      <image:title>Dry Fruit Farm FSSAI Certified Dry Fruit Assortment Bowl</image:title>
+      <image:caption>Eat Natural, Live Healthy — Dry Fruit Farm Est. 2010</image:caption>
+    </image:image>
   </url>
 </urlset>

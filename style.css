@@ -3893,3 +3893,110 @@ body[data-cart-status="open"] .cart-drawer {
   }
 }
 
+/* ==========================================================================
+   SEO / GEO FAQ SECTION
+   ========================================================================== */
+.faq-sec {
+  background: var(--cream);
+  color: var(--ink);
+  padding: 72px 0 80px;
+  border-top: 2px solid rgba(14, 27, 46, 0.08);
+}
+
+.faq-sec .section-label {
+  color: var(--ac-dark);
+}
+
+.faq-sec .section-title {
+  color: var(--ink);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.faq-item {
+  background: var(--cream-light);
+  border: 1px solid rgba(14, 27, 46, 0.14);
+  border-radius: 14px;
+  padding: 0;
+  box-shadow: 0 6px 20px rgba(14, 27, 46, 0.05);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.faq-item[open] {
+  border-color: var(--ac-dark);
+  box-shadow: 0 10px 26px rgba(14, 27, 46, 0.1);
+}
+
+.faq-item__q {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 20px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.faq-item__q::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(243, 198, 104, 0.22);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 0.25s var(--ease), background-color 0.2s var(--ease);
+}
+
+.faq-item[open] .faq-item__icon {
+  transform: rotate(45deg);
+  background: var(--ac);
+}
+
+.faq-item__a {
+  padding: 0 20px 18px;
+  color: var(--ink-secondary);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  border-top: 1px solid rgba(14, 27, 46, 0.07);
+  padding-top: 12px;
+}
+
+@media (max-width: 768px) {
+  .faq-sec {
+    padding: 52px 0 60px;
+  }
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .faq-item__q {
+    padding: 15px 16px;
+    font-size: 0.92rem;
+  }
+  .faq-item__a {
+    padding: 10px 16px 15px;
+    font-size: 0.87rem;
+  }
+}
+
+

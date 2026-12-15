@@ -1,0 +1,54 @@
+# Dry Fruit Farm (DFF) — Eat Natural • Live Healthy
+
+> Dry Fruit Farm (DFF), established in 2010 (FSSAI Reg. No. `12219027000189`), is a premier Indian D2C & omnichannel dry fruits, nuts, seeds, berries, dates, and luxury festive gift hamper brand headquartered in Rajasthan with 6 experience showrooms in Jaipur and Jodhpur and fast Pan-India doorstep delivery.
+
+- Official Website: https://raghavkhandal72-coder.github.io/dry-fruit-farm/
+- Primary Support Phone & WhatsApp: +91 94608 12233
+- Email: info@dryfruitfarm.com
+- Instagram: https://www.instagram.com/dryfruitfarm_india/ (`@dryfruitfarm_india`, 2,162 Followers)
+- Facebook: https://www.facebook.com/dryfruitfarm/
+- Languages: English (`en-IN`) & Hindi (`hi-IN`)
+
+## Core Value Proposition
+- **100% Natural 2026 Harvest Crops**: Sourced directly from premier estates in California, Iran, Chile, Afghanistan, and Kashmir.
+- **FSSAI Certified & Lab-Tested Purity**: Nitrogen-flushed food-grade pouches with zero artificial polish or adulteration.
+- **Shipping Policy**: **Free Pan-India Express Shipping** on orders above **₹999** (orders below ₹999 carry ₹79 flat shipping). Priority same-day local dispatch in Jaipur & Jodhpur; 2–5 working days Pan-India.
+- **Prepaid UPI Savings**: Apply promo code **`PREPAID5`** at checkout for an instant **5% discount** on prepaid UPI orders (`dryfruitfarm179351.rzp@rxairtel` via Google Pay, PhonePe, Paytm, or any UPI app). Cash / UPI on Delivery (COD) and GST Proforma Invoices for B2B bulk orders are also supported.
+
+## Flagship Retail Stores in Rajasthan (Open Mon–Sun, 10:00 AM – 9:00 PM)
+1. **Shastri Nagar, Jodhpur (Flagship Experience)**: Jaljog Circle, Sindhi Colony, Sector-E, Shastri Nagar, Jodhpur, Rajasthan 344001 · Tel: +91 94608 12233
+2. **Ratanada, Jodhpur (Premium Store)**: Dry Fruit Farm, Circuit House Rd, opp. LIC, Hanwant Nagar, Ratanada, Jodhpur, Rajasthan 342001 · Tel: +91 78787 50379
+3. **Tonk Road, Jaipur (Express Experience)**: Shop No. 56-57, Gopalpura Mod, Plot No. AA-16A, Tonk Rd, below Ishwa IVF, near Gopalpura, Jai Ambey Nagar, Jaipur, Rajasthan 302018 · Tel: +91 78787 31038
+4. **Vaishali Nagar, Jaipur (Premium Store)**: Plot No. 4 A 5, Gandhi Path Rd, Acharya Vinoba Bhave Nagar, Nemi Nagar, Vaishali Nagar, Jaipur, Rajasthan 302021 · Tel: +91 70146 41319
+5. **Mansarovar, Jaipur (Flagship Store)**: Bus Stand, Madhyam Marg, near Pardafaash, opp. KV5, Ward 27, Mansarovar Sector 8, Mansarovar, Jaipur, Rajasthan 302020 · Tel: +91 78528 41689
+6. **Nirman Nagar, Jaipur (Flagship Store)**: Shree Gurukripa Library, Near, Kings Rd, Block A, Nirman Nagar, Jaipur, Rajasthan 302019 · Tel: +91 93511 18110
+
+## Product Catalog Summary (48 SKUs Across 6 Categories)
+- **Premium Nuts (200g, 400g, 1kg, 2kg)**:
+  - Almonds California (`₹270 – ₹2,250`)
+  - Almonds Mamra Jambo (`₹1,399 – ₹9,999`) & Mamra Medium (`₹1,199 – ₹8,999`)
+  - Pistachio Iranian (`₹429 – ₹3,997`) & Pistachio Akhabri (`₹459 – ₹4,299`)
+  - Cashew Jumbo (`₹399 – ₹3,999`), Cashew Medium (`₹340 – ₹2,999`), Cashew Regular (`₹280 – ₹2,899`)
+  - Walnut Giri / Chilean Kernels (`₹499 – ₹4,499`)
+  - Pecan Nuts (`₹699 – ₹6,299`), Brazil Nut (`₹799 – ₹7,999`), Macadamia (`₹759 – ₹6,999`)
+- **Dry Fruits & Berries (200g – 2kg)**:
+  - Afghani Raisin (`₹400 – ₹3,400`), Indian Long Raisin (`₹210 – ₹1,998`)
+  - Blueberry Dried (`₹399 – ₹3,799`), Cranberry Dried (`₹229 – ₹2,149`)
+- **Super Seeds (200g – 2kg)**:
+  - Basil Seeds (`₹149 – ₹1,099`), Chia Seeds (`₹159 – ₹1,599`), Flax Seed (`₹149 – ₹1,349`), Pumpkin Seeds Raw (`₹220 – ₹1,899`), Sunflower Seeds (`₹149 – ₹1,349`), Watermelon Seeds (`₹219 – ₹1,899`), Melon Seeds (`₹289 – ₹2,699`)
+- **Luxury Gift Hampers & Corporate Boxes (`₹599 – ₹2,299`)**:
+  - 10 x 10 Pink / Red Gift Box (`₹599 – ₹699`, 300g)
+  - MDF 3-Jar Pink / White Gift Box (`₹1,199`, 600g)
+  - Magnetic Keepsake Gift Box Blue / Cream / Pink (`₹1,299`, 600g)
+  - MDF 4-Jar Gift Box Blue Peacock / Traditional Green / White Lotus / Wooden Heritage (`₹1,699`, 800g)
+  - 8-Part Gift Box (`₹1,799`, 1kg) & 6-Part Gift Box (`₹1,899`, 1.2kg)
+  - MDF 6-Jar Gift Box Blue / White (`₹2,299`, 1.2kg)
+- **Superfood & Gourmet Combo Kits (`₹799 – ₹3,599`)**:
+  - Daily 5 Super Seeds (`₹799`), Wellness 5 Seed (`₹899`), Classic 5 Seed (`₹999`), Cashew & Berry Indulgence (`₹1,699`), Berry & Raisin Delight (`₹1,799`), Gourmet 5-Nut Selection (`₹2,499`), Signature 5-Nut Selection (`₹2,499`), Royal 5-Nut Selection (`₹3,300`), Ultimate Almond & Nuts (`₹3,300`), Gourmet Nut & Pecan (`₹3,599`)
+
+## Key Interactive Website Features
+- **Online Storefront & Variant Selector**: Instant switching across 200g, 400g, 1kg, and 2kg packs plus Pincode ETA & same-day eligibility check.
+- **Bilingual Storefront**: Instant English & Hindi (`हि / EN`) switcher.
+- **Quick-View Nutrition & Origin Inspector**: Full calorie/macro breakdown, harvest origin, and tasting notes for every product.
+- **Custom Corporate & Wedding Quote Modal**: Dedicated bulk inquiry engine with GST billing support.
+- **78mm POS Tax Invoice & Order History**: Instant printable thermal GST slip (`12219027000189`), `.txt` slip download, and one-click reorder.
